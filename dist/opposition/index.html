@@ -7,9 +7,10 @@
   <title>Local opposition & restrictions | U.S. Data Center Ecosystem Tracker</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M14 18h36v10H14zm0 18h36v10H14z' fill='%2314b8a6'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css?v=3.3">
-  <link rel="stylesheet" href="styles.css?v=1">
-  <script src="model.js?v=1" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="model.js?v=3" defer></script>
+  <script src="county-map.js?v=1" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body class="opposition-page">
   <a class="skip-link" href="#main">Skip to research</a>
@@ -28,17 +29,18 @@
       <section class="metrics" aria-label="Filtered research summary">
         <article><span>Research records</span><strong id="recordCount">—</strong><small id="recordShare"></small></article>
         <article><span>States represented</span><strong id="stateCount">—</strong><small>In the current selection</small></article>
-        <article><span>Source-checked records</span><strong id="reviewCount">—</strong><small>See each record’s review scope</small></article>
-        <article><span>Reported dates available</span><strong id="datedCount">—</strong><small id="snapshot"></small></article>
       </section>
       <section class="overview" aria-label="Research coverage">
         <article class="map-panel">
-          <div class="section-heading"><div><p class="eyebrow">Where records are collected</p><h2>Research coverage by state</h2></div><button id="clearState" type="button">All states</button></div>
-          <svg id="coverageMap" viewBox="0 0 1000 600" role="group" aria-label="Select a state to filter research records"></svg>
-          <div class="map-key"><span><i style="--swatch:#12354a"></i>1–9</span><span><i style="--swatch:#1d6572"></i>10–29</span><span><i style="--swatch:#24998e"></i>30–59</span><span><i style="--swatch:#56d9ba"></i>60+</span><span><i style="--swatch:#101e2b"></i>No matching records</span></div>
-          <p class="secondary">Counts reflect the collection and your filters. Use the state menu below for small states.</p>
+          <div class="section-heading"><div><p class="eyebrow">Geography of local restrictions</p><h2 id="mapTitle">County moratoria</h2></div><button id="clearState" type="button">All states</button></div>
+          <div class="map-controls"><div class="map-switch" role="group" aria-label="Geographic view"><button id="countyView" type="button" aria-pressed="true">County moratoria</button><button id="stateView" type="button" aria-pressed="false">State coverage</button></div><div class="map-filters"><label>Zoom to state <select id="mapState" aria-label="Map state"></select></label><label>Reported status <select id="mapStatus" aria-label="Map reported status"></select></label></div></div>
+          <div class="map-canvas"><svg id="coverageMap" viewBox="0 0 1000 600" role="group" aria-label="Select a county to explore its moratorium records"></svg><div class="map-zoom" role="group" aria-label="Map zoom"><button id="mapZoomOut" type="button" aria-label="Zoom out">−</button><button id="mapZoomReset" type="button">Fit view</button><button id="mapZoomIn" type="button" aria-label="Zoom in">+</button></div><div id="mapHover" class="map-hover" hidden></div></div>
+          <div id="mapLegend" class="map-key"></div>
+          <p id="mapSummary" class="secondary" aria-live="polite"></p>
+          <p id="mapNote" class="secondary">Reported enactments include historical records; current effect is not confirmed. Local or utility actions may cover only part of a county.</p>
+          <p class="map-help">Choose a state to zoom in · select a county for evidence · use +/− to zoom and drag to pan.</p>
         </article>
-        <article class="reading-panel">
+        <article id="mapEvidence" class="reading-panel">
           <p class="eyebrow">Read the evidence</p><h2>From a local action to its source</h2>
           <p>Open a record to see its reported status, date basis, original sources, and any documented connection to a facility.</p>
           <dl><dt>Research record</dt><dd>Collected for NSI’s research project. Its factual claims await an independent source check.</dd><dt>Source checked</dt><dd>Specified claims have been checked against the linked sources. This does not establish every claim or current legal status.</dd><dt>County context</dt><dd>A geographic connection, with no presumption that the action applies to a specific site.</dd></dl>
@@ -70,6 +72,7 @@
         <p id="coverageNote"></p><p id="credit"></p><p id="completeness"></p>
         <p>Matching a place or source URL identifies possible overlap with the older layers; it does not prove that two actions are identical. Successor ordinances and extensions remain separate research records. This view does not add its counts to the older county or facility aggregates.</p>
         <p>County labels may come from the workbook or the October 8 geographic layer. They provide context, not jurisdiction boundaries. Unresolved counties remain unknown. Undated records stay visible unless you exclude them.</p>
+        <p>The county map uses 2024 Census boundaries for the 50 states and District of Columbia. It distinguishes records naming a county-level jurisdiction from municipal or utility records located in a county. The default shows reported enacted moratoria, including historical records whose current effect is unverified. Change the status filter to see proposals or scheduled actions. Unresolved county matches remain in the table and are counted below the map.</p>
         <p>Historical expiration dates are carried over only when the jurisdiction, state, action type, and reported date match an older action. They are displayed with that older snapshot and do not establish current status. Source-checked future effective dates are labeled scheduled.</p>
         <p>Unverified intensity scores, organization names, meeting venues, inferred project names, concern tags, and automated pattern claims are omitted. Only explicitly reviewed facility associations and concerns are published.</p>
         <p><a href="../sources/#nsi-opposition">Source catalogue</a> · <a href="data.json" download>Download processed research JSON</a> · <a href="https://github.com/ntimbs/us-data-center-dashboard/blob/main/docs/opposition-integration.md">Methods & correction record</a></p>

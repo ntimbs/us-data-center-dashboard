@@ -12,7 +12,7 @@ The UVA National Security Institute’s U.S. Data Center Ecosystem Tracker maps 
 
 1. **[Explore facilities](https://ntimbs.github.io/us-data-center-dashboard/).** Filter by state, project status, or reported capacity. Select a map point for details, or export your selection as CSV.
 2. **Compare places.** Use the [U.S. hexagon explorer](https://ntimbs.github.io/us-data-center-dashboard/hex/) for national patterns or the [Virginia county explorer](https://ntimbs.github.io/us-data-center-dashboard/virginia/) for local comparisons.
-3. **[Explore local opposition](https://ntimbs.github.io/us-data-center-dashboard/opposition/).** Browse NSI’s opposition research, follow original sources, and distinguish reviewed project evidence from county context.
+3. **[Explore local opposition](https://ntimbs.github.io/us-data-center-dashboard/opposition/).** Map reported moratoria by county, select a county for its supporting records, and follow original sources. Colors distinguish county-level actions from municipal or utility actions within a county; current legal effect remains unverified.
 4. **[Check the sources](https://ntimbs.github.io/us-data-center-dashboard/sources/).** Review snapshot dates, definitions, and limitations before interpreting or sharing results.
 
 The tracker is designed to evolve with research and community feedback, and to support future comparative analysis of U.S. and Chinese capabilities.

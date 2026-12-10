@@ -37,3 +37,25 @@ test('CSV retains source provenance and neutralizes spreadsheet formulas', () =>
   assert.ok(csv.includes('"source_checked_at"'));
   assert.ok(csv.includes('"2026-12-10"'));
 });
+
+test('county map separates reported enactments from scheduled and proposed actions', () => {
+  const { eventAssociations } = JSON.parse(fs.readFileSync(new URL('../dist/opposition/counties.json', 'file://' + __filename)));
+  const defaults = model.filterEvents(events, { action: 'Moratorium', status: 'Enacted; current status unverified' });
+  assert.equal(defaults.length, 526);
+  assert.ok(!defaults.some(e => e.id === 'EVT_0146'));
+  const summary = model.countySummary(defaults, eventAssociations);
+  assert.equal(summary.mapped + summary.unmapped, defaults.length);
+  assert.equal([...summary.counties.values()].reduce((n, c) => n + c.county + c.local, 0), summary.mapped);
+  assert.equal(new Set([...summary.counties.values()].flatMap(c => c.ids)).size, summary.mapped);
+  const allStatuses = model.countySummary(events, eventAssociations);
+  assert.equal(allStatuses.mapped + allStatuses.unmapped, 595);
+  assert.ok(allStatuses.counties.get('26161').local > 0);
+});
+
+test('county counts keep municipal context separate and omit other action types', () => {
+  const rows = [{ id: 'a', action: 'Moratorium' }, { id: 'b', action: 'Moratorium' }, { id: 'c', action: 'Ban' }, { id: 'd', action: 'Moratorium' }];
+  const summary = model.countySummary(rows, { a: { countyId: '01043', scope: 'county' }, b: { countyId: '01043', scope: 'local' }, c: { countyId: '01043', scope: 'county' } });
+  assert.deepEqual(summary.counties.get('01043'), { county: 1, local: 1, ids: ['a', 'b'] });
+  assert.equal(summary.unmapped, 1);
+  assert.equal(summary.mapped, 2);
+});

@@ -27,11 +27,26 @@
     if (/^[\s]*[=+@-]/.test(text) || /^[\t\r]/.test(text)) text = "'" + text;
     return '"' + text.replaceAll('"', '""') + '"';
   }
+  function countySummary(events, associations) {
+    const counties = new Map();
+    let unmapped = 0, mapped = 0;
+    for (const event of events) {
+      if (event.action !== "Moratorium") continue;
+      const association = associations[event.id];
+      if (!association) { unmapped++; continue; }
+      mapped++;
+      const value = counties.get(association.countyId) || { county: 0, local: 0, ids: [] };
+      value[association.scope]++;
+      value.ids.push(event.id);
+      counties.set(association.countyId, value);
+    }
+    return { counties, mapped, unmapped };
+  }
   function toCsv(events, importedAt) {
     const headers = ["event_id", "jurisdiction", "state", "county", "county_basis", "action", "reported_date", "date_basis", "reported_status", "status_at_snapshot", "effective_date", "reviewed_end_date", "historical_end_dates_october_8", "source_checked_at", "review_scope", "source_checked_concerns", "documented_facility_ids", "source_urls", "review_source_urls", "research_notes", "research_workbook_row", "imported_at"];
     return [headers, ...events.map(e => [e.id, e.jurisdiction, e.state, e.county, e.countyBasis, e.action, e.eventDate, e.dateBasis, e.reportedStatus, e.lifecycle, e.effectiveDate, e.reviewedExpirationDate, e.previousExpirationDates.map(d => d.date).join(" | "), e.reviewedAt, e.reviewScope, e.concerns.join(" | "), e.facilityLinks.map(l => l.facilityId).join(" | "), e.sources.join(" | "), e.reviewSources.join(" | "), e.researchNotes, e.sourceRow, importedAt])].map(row => row.map(csvCell).join(",")).join("\r\n");
   }
-  const api = { countyKey, matchesFacility, filterEvents, sortEvents, toCsv };
+  const api = { countyKey, matchesFacility, filterEvents, sortEvents, toCsv, countySummary };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.OppositionModel = api;
 })(typeof window !== "undefined" ? window : globalThis);

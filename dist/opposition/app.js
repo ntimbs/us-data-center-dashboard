@@ -14,21 +14,32 @@
     return;
   }
   const { meta, events, states, facilities } = data;
+  let geography = null;
+  try {
+    const response = await fetch("counties.json?v=1");
+    if (response.ok) geography = await response.json();
+  } catch (error) { /* Keep the state view and research table available. */ }
   const stateNames = new Map(states.map(s => [s.abbr, s.name]));
+  stateNames.set("DC", "District of Columbia");
   const eventById = new Map(events.map(e => [e.id, e]));
-  let facility = null, page = 0, filtered = [], activeEvent = null;
+  let facility = null, page = 0, filtered = [], activeEvent = null, mapMode = geography ? "counties" : "states";
   const pageSize = 25;
   const keys = ["q", "state", "county", "action", "status", "review", "concern", "from", "through"];
   const form = $("filters");
   const option = (value, label = value) => `<option value="${esc(value)}">${esc(label)}</option>`;
   $("state").insertAdjacentHTML("beforeend", states.slice().sort((a, b) => a.name.localeCompare(b.name)).map(s => option(s.abbr, s.name)).join(""));
+  $("state").insertAdjacentHTML("beforeend", option("DC", "District of Columbia"));
   for (const [id, values] of [["action", events.map(e => e.action)], ["status", events.map(e => e.lifecycle)], ["concern", events.flatMap(e => e.concerns)]]) {
     $(id).insertAdjacentHTML("beforeend", [...new Set(values)].sort().map(v => option(v)).join(""));
   }
+  $("mapStatus").innerHTML = $("status").innerHTML;
+  $("mapState").innerHTML = $("state").innerHTML;
+  $("countyView").disabled = !geography;
   function updateCounties() {
     const previous = $("county").value;
     const state = $("state").value;
     const counties = new Map(events.filter(e => !state || e.state === state).map(e => [`${e.state}:${e.countyKey || "unknown"}`, `${e.county || "County unresolved"}${state ? "" : `, ${e.state}`}`]));
+    if (state) for (const county of geography?.counties || []) if (county.state === state) counties.set(`${state}:${county.key}`, county.name);
     $("county").innerHTML = option("", "All counties") + [...counties].sort((a, b) => a[1].localeCompare(b[1])).map(([value, label]) => option(value, label)).join("");
     if (counties.has(previous)) $("county").value = previous;
   }
@@ -43,50 +54,43 @@
     }
     if (facility) params.set("facility", facility.id);
     if (activeEvent) params.set("event", activeEvent);
+    params.set("map", mapMode);
+    if (mapMode === "counties" && !$("status").value) params.set("status", "");
     if ($("sort").value !== "newest") params.set("sort", $("sort").value);
     history.replaceState(null, "", location.pathname + (params.size ? "?" + params : ""));
   }
-  const color = count => count >= 60 ? "#56d9ba" : count >= 30 ? "#24998e" : count >= 10 ? "#1d6572" : count ? "#12354a" : "#101e2b";
-  for (const state of states) {
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", state.path);
-    path.dataset.state = state.abbr;
-    path.setAttribute("tabindex", "0");
-    path.setAttribute("role", "button");
-    const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
-    path.append(title);
-    const select = () => { facility = null; $("state").value = $("state").value === state.abbr ? "" : state.abbr; $("county").value = ""; updateCounties(); render(); };
-    path.addEventListener("click", select);
-    path.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(); } });
-    $("coverageMap").append(path);
+  const map = window.createOppositionMap({ svg: $("coverageMap"), geography, states,
+    onCounty(county) { facility = null; $("state").value = county.state; updateCounties(); $("county").value = `${county.state}:${county.key}`; render(); },
+    onState(state) { facility = null; $("state").value = $("state").value === state ? "" : state; $("county").value = ""; updateCounties(); render(); },
+    onRecord: openRecord
+  });
+  function changeMapMode(mode) {
+    if (mode === "counties" && !geography) return;
+    mapMode = mode;
+    $("action").value = mode === "counties" ? "Moratorium" : "";
+    $("status").value = mode === "counties" ? "Enacted; current status unverified" : "";
+    render();
   }
   function render(resetPage = true) {
     if (resetPage) page = 0;
     const filters = readFilters();
+    if (mapMode === "counties") { filters.action = "Moratorium"; $("action").value = "Moratorium"; }
+    $("action").disabled = mapMode === "counties";
+    $("countyView").setAttribute("aria-pressed", String(mapMode === "counties"));
+    $("stateView").setAttribute("aria-pressed", String(mapMode === "states"));
+    $("mapStatus").value = filters.status;
+    $("mapState").value = filters.state;
     const invalidDates = filters.from && filters.through && filters.from > filters.through;
     $("dateError").hidden = !invalidDates;
     filtered = sortEvents(filterEvents(events, filters, facility), $("sort").value);
     $("recordCount").textContent = filtered.length.toLocaleString();
     $("recordShare").textContent = `of ${meta.records.toLocaleString()} collected records`;
     $("stateCount").textContent = new Set(filtered.map(e => e.state)).size;
-    $("reviewCount").textContent = filtered.filter(e => e.reviewedAt).length;
-    $("datedCount").textContent = filtered.filter(e => e.eventDate).length.toLocaleString();
-    $("snapshot").textContent = `Imported ${displayDate(meta.importedAt)}`;
+    $("recordsTitle").textContent = mapMode === "counties" ? "Moratorium records" : "Local action records";
     $("facilityContext").hidden = !facility;
     if (facility) $("facilityContext").innerHTML = `<div><strong>${esc(facility.name)}</strong><p>Documented project links and same-county context. County records do not establish applicability to this facility.</p></div><button id="clearFacility" type="button">Clear facility context</button>`;
     $("clearFacility")?.addEventListener("click", () => { facility = null; render(); });
-    // State selection limits the map. The menu and All states control remain
-    // available to explore records outside the current geographic selection.
-    const counts = new Map();
-    filtered.forEach(e => counts.set(e.state, (counts.get(e.state) || 0) + 1));
-    $("coverageMap").querySelectorAll("path").forEach(path => {
-      const count = counts.get(path.dataset.state) || 0;
-      const label = `${stateNames.get(path.dataset.state)}: ${count} matching research records`;
-      path.setAttribute("fill", color(count));
-      path.setAttribute("aria-label", label);
-      path.setAttribute("aria-pressed", String(filters.state === path.dataset.state));
-      path.querySelector("title").textContent = label;
-    });
+    map.update({ mapMode, filtered, selectedState: filters.state, selectedCounty: filters.county, eventById });
     const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
     page = Math.min(page, pages - 1);
     const start = page * pageSize, shown = filtered.slice(start, start + pageSize);
@@ -131,7 +135,11 @@
   form.addEventListener("submit", e => e.preventDefault());
   form.addEventListener("input", e => { if (e.target.id === "state") { $("county").value = ""; updateCounties(); } render(); });
   $("sort").addEventListener("change", () => render());
-  $("resetFilters").addEventListener("click", () => { form.reset(); facility = null; $("sort").value = "newest"; updateCounties(); render(); });
+  $("resetFilters").addEventListener("click", () => { form.reset(); facility = null; $("sort").value = "newest"; updateCounties(); changeMapMode(mapMode); });
+  $("countyView").addEventListener("click", () => changeMapMode("counties"));
+  $("stateView").addEventListener("click", () => changeMapMode("states"));
+  $("mapStatus").addEventListener("change", () => { $("status").value = $("mapStatus").value; render(); });
+  $("mapState").addEventListener("change", () => { facility = null; $("state").value = $("mapState").value; $("county").value = ""; updateCounties(); render(); });
   $("clearState").addEventListener("click", () => { $("state").value = ""; $("county").value = ""; facility = null; updateCounties(); render(); });
   $("previous").addEventListener("click", () => { page--; render(false); });
   $("next").addEventListener("click", () => { page++; render(false); });
@@ -144,6 +152,8 @@
   $("credit").textContent = meta.credit;
   $("completeness").textContent = `${meta.records} records across ${meta.states} states. ${meta.recoveredCounty} county labels recovered from existing geography; ${meta.missingCounty} remain unresolved. ${meta.missingDate} records have no date. ${meta.sourceChecked} records have a documented source check. Imported ${displayDate(meta.importedAt)}; import date is not a claim that all records were verified on that date.`;
   const params = new URLSearchParams(location.search);
+  if (geography) mapMode = params.get("map") === "states" || (!params.has("map") && (params.has("facility") || params.has("event") || params.has("action") && params.get("action") !== "Moratorium")) ? "states" : "counties";
+  if (mapMode === "counties" && !params.has("status")) $("status").value = "Enacted; current status unverified";
   for (const key of keys.filter(k => k !== "county")) if (params.has(key)) form.elements.namedItem(key).value = params.get(key);
   updateCounties();
   if (params.has("county")) $("county").value = params.get("county");

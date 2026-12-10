@@ -229,7 +229,7 @@ Establishments are a broader business measure and should not be read as the dash
 
 **Version / snapshot:** 2023 state boundaries; 2024 county boundaries; 2026 Gazetteer files; Census TIGERweb fallback point
 
-**Used for:** State outlines, county assignments, area-based measures, Virginia’s 133 counties and independent cities, and the boundary framework for derived hexagons. Gazetteer internal points locate local-action jurisdictions.
+**Used for:** State outlines, the local-opposition county map, county assignments, area-based measures, Virginia’s 133 counties and independent cities, and the boundary framework for derived hexagons. Gazetteer internal points locate local-action jurisdictions.
 
 The 50 km and 100 km hexagon grids are project-generated in an equal-area projection. Gazetteer points represent jurisdictions, not data-center sites. County and state attributes assigned to cells remain contextual geographic measures. The local-action preparation also uses a Census TIGERweb federal-reservation internal point for Eastern Cherokee Reservation (code 0990). The exact service version was not saved.
 
@@ -323,7 +323,7 @@ Uses the project’s geocoded FracTracker local-action workbook. A county action
 
 **Version / snapshot:** DC_Opposition_Master.xlsx; imported 10 December 2026
 
-**Used for:** 879 source-linked research records across 48 states in the Local opposition explorer; reviewed project evidence and same-county context in facility cards.
+**Used for:** 879 source-linked research records across 48 states in the Local opposition explorer, including a county map of reported moratoria that distinguishes county-level from municipal or utility actions; reviewed project evidence and same-county context in facility cards.
 
 NSI opposition research collection, with 98 candidate additions identified by place/source-link comparison against existing layers. Three records have a documented, scoped source check; remaining records retain unverified research status. Recovered 448 missing county labels from the October 8 geography layer; one additional county assigned in a source review. Current legal status is not inferred from an Enacted label or older expiration dates. Unverified intensity, organization, project-name and concern classifications are omitted. Existing aggregate counts and facility inventory flags are not overwritten.
 
