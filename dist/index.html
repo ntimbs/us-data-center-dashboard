@@ -16,7 +16,7 @@
   <title>U.S. Data Center Ecosystem Tracker | National Facility View</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M14 18h36v10H14zm0 18h36v10H14z' fill='%2314b8a6'/%3E%3Ccircle cx='44' cy='23' r='2' fill='white'/%3E%3Ccircle cx='44' cy='41' r='2' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=3.3">
-  <link rel="stylesheet" href="layout.css?v=1">
+  <link rel="stylesheet" href="layout.css?v=2">
 </head>
 <body>
   <header class="topbar">
@@ -27,7 +27,7 @@
         <p>National facility view · grid, water, hazard, policy, and opposition context</p>
       </div>
     </div>
-    <div class="header-actions"><nav class="dashboard-nav" aria-label="Dashboard views"><a href="hex/">U.S. hex view</a><a href="virginia/">Virginia counties</a><a href="sources/">Sources</a></nav><div class="institutional-logos" aria-label="University of Virginia National Security Institute and Special Competitive Studies Project"><img src="assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div><div class="snapshot"><span>Inventory retrieved</span><strong>10 Dec 2026</strong></div></div>
+    <div class="header-actions"><nav class="dashboard-nav" aria-label="Dashboard views"><a href="hex/">U.S. hex view</a><a href="virginia/">Virginia counties</a><a href="opposition/">Local opposition</a><a href="sources/">Sources</a></nav><div class="institutional-logos" aria-label="University of Virginia National Security Institute and Special Competitive Studies Project"><img src="assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div><div class="snapshot"><span>Inventory retrieved</span><strong>10 Dec 2026</strong></div></div>
   </header>
 
   <main class="workspace">
@@ -96,7 +96,7 @@
         <article><span>Facilities</span><strong id="metricFacilities">1,733</strong><small id="metricShare">100% of inventory</small></article>
         <article><span>Reported capacity</span><strong id="metricMw">—</strong><small>Known MW, selected records</small></article>
         <article><span>Operating</span><strong id="metricOperating">—</strong><small>Share of selection</small></article>
-        <article><span>Direct opposition</span><strong id="metricOpposition">—</strong><small>Share with direct record</small></article>
+        <article><span>Direct opposition</span><strong id="metricOpposition">—</strong><small>Share flagged in facility inventory</small></article>
       </div>
 
       <div class="map-card">
@@ -150,6 +150,7 @@
               <option value="house2026">2026 U.S. House vote by congressional district</option>
             </select>
             <span id="voteStatus" class="transmission-status" aria-live="polite"></span>
+            <a class="research-view-link" href="opposition/">Explore local actions & sources</a>
           </div>
         </div>
 
@@ -194,7 +195,8 @@
   </main>
 
   <script src="dashboard-data.js?v=2.0"></script>
-  <script src="app.js?v=3.6"></script>
+  <script src="opposition/facility-evidence.js?v=1"></script>
+  <script src="app.js?v=3.7"></script>
   <script src="layout.js?v=1"></script>
 </body>
 </html>

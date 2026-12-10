@@ -1,0 +1,48 @@
+{
+  "EVT_0003": {
+    "reviewedAt": "2026-12-10",
+    "reviewScope": "Checked the June 22 moratorium, reported concerns, and distinction from a proposed ban. Current legal status not established.",
+    "reviewSources": ["https://www.cullmantribune.com/2026/06/23/cullman-city-council-imposes-temporary-moratorium-on-data-centers/"],
+    "summary": "Cullman adopted a temporary pause on data-center applications on June 22. A separate prohibition was discussed without action at that meeting.",
+    "dateBasis": "Reported adoption date",
+    "scope": "Jurisdiction-wide action",
+    "concerns": ["Grid and energy", "Water", "Noise and land use"]
+  },
+  "EVT_0048": {
+    "scope": "Jurisdiction record; project association unverified",
+    "reviewNote": "The workbook project-name field contains a description of a temporary rule, not a named facility. No project link is published."
+  },
+  "EVT_0132": {
+    "reviewNote": "The inferred project name describes zoning districts. This record is retained separately from Griffin's successor zoning ordinance; no facility link is inferred."
+  },
+  "EVT_0133": {
+    "reviewNote": "The inferred project name describes zoning districts. No facility link is inferred."
+  },
+  "EVT_0146": {
+    "reviewedAt": "2026-12-10",
+    "reviewScope": "Checked reported effective and end dates in local reporting. Executed resolution and precise adoption date were not retrieved.",
+    "reviewSources": ["https://www.fox5atlanta.com/news/marietta-extends-data-center-moratorium-through-2027"],
+    "summary": "Reporting describes a successor moratorium covering January 1 through December 31, 2027. It follows the existing pause and is scheduled at this snapshot.",
+    "dateBasis": "Reported effective date, not adoption date",
+    "effectiveDate": "2027-01-01",
+    "reviewedExpirationDate": "2027-12-31",
+    "scope": "Jurisdiction-wide action",
+    "concerns": ["Grid and energy", "Public trust and process"]
+  },
+  "EVT_0417": {
+    "county": "Washtenaw County",
+    "countyBasis": "Reviewed Ypsilanti location; county provides context only, not the utility service boundary",
+    "reviewedAt": "2026-12-10",
+    "reviewScope": "Checked the April 22 utility moratorium and reporting of opposition to the University of Michigan–Los Alamos project. Current project outcome and complete utility service boundary are not established.",
+    "reviewSources": ["https://ycua.org/customer_services/data_center_information.php", "https://www.easternecho.com/article/2026/04/ycua-passes-12-month-moratorium-on-water-and-sewage-services-for-data-centers"],
+    "summary": "YCUA approved a water-and-sewer service moratorium on April 22. Local reporting documents public opposition to the proposed University of Michigan–Los Alamos computing facility at the meeting.",
+    "dateBasis": "Adoption date confirmed by YCUA",
+    "effectiveDate": "2026-04-22",
+    "scope": "Utility action with documented project opposition",
+    "concerns": ["Water", "Infrastructure capacity"],
+    "facilityLinks": [{"facilityId": "dc_9b8142c8c671", "relationship": "Documented project opposition", "basis": "The Eastern Echo explicitly names the University of Michigan and Los Alamos National Laboratory facility and reports opposing community comments at the April 22 YCUA meeting."}]
+  },
+  "EVT_0665": {
+    "reviewNote": "Workbook notes explicitly exclude the Emaus proposal. The inferred direct-target label is suppressed; no facility link is published."
+  }
+}

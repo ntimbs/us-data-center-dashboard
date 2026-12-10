@@ -55,7 +55,7 @@ def main():
     markdown = [
         "# Sources",
         "[Repository overview](README.md) · [Searchable source directory](https://ntimbs.github.io/us-data-center-dashboard/sources/)",
-        f"The {len(sources)} source entries below cover the published national facility, U.S. hexagon, and Virginia county views. Each entry identifies the publisher, the snapshot used, its contribution to the dashboard, and the original source links.",
+        f"The {len(sources)} source entries below cover the published national facility, U.S. hexagon, Virginia county, and local opposition views. Each entry identifies the publisher, the snapshot used, its contribution to the dashboard, and the original source links.",
         f"Facility inventory retrieved: **{dashboard['meta']['facilitySnapshot']}**. Spatial and policy context reviewed: **{dashboard['meta']['contextSnapshot']}**. Preliminary 2026 House results retrieved: **{house['meta']['snapshot']}**. Source websites may show newer data; these dates describe the versions used by the dashboard.",
         "[Source links CSV](dist/sources/source-links.csv) · [Legislative source register CSV](dist/sources/legislation-sources.csv)",
         "**Publicly accessible does not mean openly licensed.** Sources include public-domain data, open licenses, noncommercial restrictions, and files whose exact reuse terms remain unverified. Each entry below records the evidence reviewed. See the [coverage, link, and licensing audit](SOURCE_AUDIT.md) and [individual URL check results](dist/sources/link-checks.csv). Link checks are a dated snapshot, not a guarantee of continued access.",
@@ -133,12 +133,12 @@ def main():
   <header class="topbar">
     <div class="brand"><div class="brand-mark" aria-hidden="true"><span></span><span></span></div><div><p class="brand-title">U.S. Data Center Ecosystem Tracker</p><p>Sources &amp; provenance</p></div></div>
     <nav class="header-actions" aria-label="Dashboard views">
-      <a href="../">Facility view</a><a href="../hex/">U.S. hex view</a><a href="../virginia/">Virginia counties</a><a href="./" aria-current="page">Sources</a>
+      <a href="../">Facility view</a><a href="../hex/">U.S. hex view</a><a href="../virginia/">Virginia counties</a><a href="../opposition/">Local opposition</a><a href="./" aria-current="page">Sources</a>
     </nav>
   </header>
   <main id="main" class="sources-main">
     <div class="sources-intro">
-      <div><p class="eyebrow">Data &amp; documentation</p><h1>Sources behind the tracker</h1><p class="lede">Explore the datasets used across the national facility, U.S. hexagon, and Virginia county views. Each entry explains what it contributes, the snapshot used, and where to find the original source.</p></div>
+      <div><p class="eyebrow">Data &amp; documentation</p><h1>Sources behind the tracker</h1><p class="lede">Explore the datasets used across the national facility, U.S. hexagon, Virginia county, and local opposition views. Each entry explains what it contributes, the snapshot used, and where to find the original source.</p></div>
       <div class="institutional-logos"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
     </div>
     <div class="snapshot-grid" aria-label="Data snapshots">

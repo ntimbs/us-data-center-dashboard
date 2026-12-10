@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore source-linked local data-center restrictions and opposition research, with reported dates, evidence reviews and facility context.">
+  <title>Local opposition & restrictions | U.S. Data Center Ecosystem Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M14 18h36v10H14zm0 18h36v10H14z' fill='%2314b8a6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css?v=3.3">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="model.js?v=1" defer></script>
+  <script src="app.js?v=1" defer></script>
+</head>
+<body class="opposition-page">
+  <a class="skip-link" href="#main">Skip to research</a>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><span></span><span></span></div><div><p class="brand-title">U.S. Data Center Ecosystem Tracker</p><p>Community evidence & local policy</p></div></div>
+    <nav aria-label="Dashboard views"><a href="../">Facilities</a><a href="../hex/">U.S. hex view</a><a href="../virginia/">Virginia counties</a><a href="./" aria-current="page">Local opposition</a><a href="../sources/">Sources</a></nav>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <div><p class="eyebrow">Student research collection</p><h1>Local opposition & restrictions</h1><p class="lede">Explore the decisions, concerns, and source material behind local data-center debates.</p></div>
+      <div class="institutional-logos"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
+    </div>
+    <p class="collection-note">These are reported local actions and research leads. Coverage varies; record counts do not measure public sentiment. A local rule does not establish opposition to every facility in its county.</p>
+    <div id="loadStatus" class="load-status" role="status">Loading research records…</div>
+    <div id="explorer" hidden>
+      <section class="metrics" aria-label="Filtered research summary">
+        <article><span>Research records</span><strong id="recordCount">—</strong><small id="recordShare"></small></article>
+        <article><span>States represented</span><strong id="stateCount">—</strong><small>In the current selection</small></article>
+        <article><span>Source-checked records</span><strong id="reviewCount">—</strong><small>See each record’s review scope</small></article>
+        <article><span>Reported dates available</span><strong id="datedCount">—</strong><small id="snapshot"></small></article>
+      </section>
+      <section class="overview" aria-label="Research coverage">
+        <article class="map-panel">
+          <div class="section-heading"><div><p class="eyebrow">Where records are collected</p><h2>Research coverage by state</h2></div><button id="clearState" type="button">All states</button></div>
+          <svg id="coverageMap" viewBox="0 0 1000 600" role="group" aria-label="Select a state to filter research records"></svg>
+          <div class="map-key"><span><i style="--swatch:#12354a"></i>1–9</span><span><i style="--swatch:#1d6572"></i>10–29</span><span><i style="--swatch:#24998e"></i>30–59</span><span><i style="--swatch:#56d9ba"></i>60+</span><span><i style="--swatch:#101e2b"></i>No matching records</span></div>
+          <p class="secondary">Counts reflect the collection and your filters. Use the state menu below for small states.</p>
+        </article>
+        <article class="reading-panel">
+          <p class="eyebrow">Read the evidence</p><h2>From a local action to its source</h2>
+          <p>Open a record to see its reported status, date basis, original sources, and any documented connection to a facility.</p>
+          <dl><dt>Research record</dt><dd>Imported from the student workbook. Its factual claims await an independent source check.</dd><dt>Source checked</dt><dd>Specified claims have been checked against the linked sources. This does not establish every claim or current legal status.</dd><dt>County context</dt><dd>A geographic connection, with no presumption that the action applies to a specific site.</dd></dl>
+          <a href="#methodology">Collection notes & attribution</a>
+        </article>
+      </section>
+      <section class="records-panel" aria-labelledby="recordsTitle">
+        <div class="section-heading"><div><p class="eyebrow">Browse the collection</p><h2 id="recordsTitle">Local action records</h2></div><button id="export" type="button">Export selection CSV</button></div>
+        <div id="facilityContext" class="context-banner" hidden></div>
+        <form id="filters" class="filters-grid" role="search" aria-label="Filter local action records">
+          <label class="search-field"><span>Search places or notes</span><input id="search" name="q" type="search" placeholder="e.g. Ypsilanti, water, zoning" autocomplete="off"></label>
+          <label><span>State</span><select id="state" name="state"><option value="">All states</option></select></label>
+          <label><span>County</span><select id="county" name="county"><option value="">All counties</option></select></label>
+          <label><span>Action type</span><select id="action" name="action"><option value="">All actions</option></select></label>
+          <label><span>Status at snapshot</span><select id="status" name="status"><option value="">All statuses</option></select></label>
+          <label><span>Evidence review</span><select id="review" name="review"><option value="">All records</option><option value="checked">Source checked</option><option value="unreviewed">Research records</option></select></label>
+          <label><span>Source-checked concern</span><select id="concern" name="concern"><option value="">All concerns / unreviewed</option></select></label>
+          <label><span>Reported date from</span><input id="from" name="from" type="date"></label>
+          <label><span>Reported date through</span><input id="through" name="through" type="date"></label>
+          <div class="filter-actions"><label class="checkbox"><input id="undated" name="undated" type="checkbox" checked> Include undated records</label><button id="resetFilters" type="button">Reset filters</button></div>
+        </form>
+        <p id="dateError" class="error" role="alert" hidden>Choose an end date on or after the start date.</p>
+        <div class="results-heading"><p id="resultsSummary" role="status" aria-live="polite"></p><label>Sort <select id="sort"><option value="newest">Latest reported date</option><option value="oldest">Earliest reported date</option><option value="place">Place name</option></select></label></div>
+        <div class="table-scroll"><table><caption class="sr-only">Filtered local opposition and restriction records</caption><thead><tr><th scope="col">Place</th><th scope="col">Action</th><th scope="col">Reported date</th><th scope="col">Status at snapshot</th><th scope="col">Evidence</th></tr></thead><tbody id="records"></tbody></table></div>
+        <p id="empty" class="empty" hidden>No records match these filters. Try another place or reset the filters. Missing coverage does not indicate support for development.</p>
+        <div class="pagination"><button id="previous" type="button">Previous</button><span id="pageLabel"></span><button id="next" type="button">Next</button></div>
+      </section>
+      <details id="methodology" class="methodology"><summary>Collection notes, dates & attribution</summary><div>
+        <p id="coverageNote"></p><p id="credit"></p><p id="completeness"></p>
+        <p>Matching a place or source URL identifies possible overlap with the older layers; it does not prove that two actions are identical. Successor ordinances and extensions remain separate research records. This view does not add its counts to the older county or facility aggregates.</p>
+        <p>County labels may come from the workbook or the October 8 geographic layer. They provide context, not jurisdiction boundaries. Unresolved counties remain unknown. Undated records stay visible unless you exclude them.</p>
+        <p>Historical expiration dates are carried over only when the jurisdiction, state, action type, and reported date match an older action. They are displayed with that older snapshot and do not establish current status. Source-checked future effective dates are labeled scheduled.</p>
+        <p>Unverified intensity scores, organization names, meeting venues, inferred project names, concern tags, and automated pattern claims are omitted. Only explicitly reviewed facility associations and concerns are published.</p>
+        <p><a href="../sources/#student-opposition">Source catalogue</a> · <a href="data.json" download>Download processed research JSON</a> · <a href="https://github.com/ntimbs/us-data-center-dashboard/blob/main/docs/opposition-integration.md">Methods & correction record</a></p>
+      </div></details>
+    </div>
+  </main>
+  <dialog id="recordDialog" aria-labelledby="recordTitle"><div id="recordDetail"></div></dialog>
+  <noscript><p>This explorer requires JavaScript. <a href="data.json">Download the processed research records.</a></p></noscript>
+</body>
+</html>

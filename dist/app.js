@@ -1161,11 +1161,13 @@
       ${detailSection("Power and grid", [detailItem("Candidate utility", f.utility), detailItem("Utility match", f.utilityMatch), detailItem("eGRID subregion", f.subregion), detailItem("State industrial price", statePrice ? `${priceFmt.format(statePrice.industrial)} ¢/kWh (${statePrice.year})` : "Unknown"), detailItem("200+ kV line", f.txKm == null ? "Unknown" : `${fmt.format(f.txKm)} km`), detailItem("Nearest substation", f.substationKm == null ? "Unknown" : `${fmt.format(f.substationKm)} km`), detailItem("Active queue MW", f.queueActiveMw == null ? "Unknown" : `${fmt.format(f.queueActiveMw)} MW`)])}
       ${detailSection("Water", [detailItem("Water scarcity", f.waterClass), detailItem("AWARE factor", f.waterFactor)])}
       ${detailSection("Hazards", [detailItem("Overall hazard", f.risk), detailItem("Drought", f.drought), detailItem("Riverine flood", f.flood), detailItem("Heat wave", f.heat), detailItem("Wildfire", f.wildfire)])}
-      ${detailSection("Policy and opposition", [detailItem("Dedicated incentive", f.incentive ? "Yes" : "No"), detailItem("Tracked state bills", f.billCount), detailItem("Moratorium entries", f.moratoriumCount), detailItem("Opposition evidence", f.oppositionClass), detailItem("County events", f.countyEvents), detailItem("Local actions", f.localActions)])}
+      ${detailSection("Policy and opposition", [detailItem("Dedicated incentive", f.incentive ? "Yes" : "No"), detailItem("Tracked state bills", f.billCount), detailItem("Moratorium entries", f.moratoriumCount), detailItem("Inventory opposition evidence", f.oppositionClass), detailItem("County events (Oct 8)", f.countyEvents), detailItem("Local actions (Oct 8)", f.localActions)])}
+      <section id="facilityOppositionEvidence" class="detail-section facility-research" aria-live="polite"></section>
       ${detailSection("Evidence", [detailItem("Location confidence", f.locationConfidence), detailItem("Inventory source", f.source)])}
     </div>`;
     els.detailPanel.classList.add("open");
     els.detailPanel.querySelector(".close-detail")?.addEventListener("click", clearSelection);
+    window.FacilityEvidence?.mount(f, document.getElementById("facilityOppositionEvidence"));
     renderFacilities();
     renderPlants();
   }
@@ -1522,4 +1524,10 @@
   }
 
   renderStates(); renderLegend(); applyFilters(); registerWebMcp();
+  const linkedFacility = facilities.find(f => f.id === new URLSearchParams(location.search).get("facility"));
+  if (linkedFacility) {
+    els.stateFilter.value = linkedFacility.state;
+    applyFilters();
+    selectFacility(linkedFacility.id);
+  }
 })();

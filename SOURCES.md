@@ -2,7 +2,7 @@
 
 [Repository overview](README.md) · [Searchable source directory](https://ntimbs.github.io/us-data-center-dashboard/sources/)
 
-The 23 source entries below cover the published national facility, U.S. hexagon, and Virginia county views. Each entry identifies the publisher, the snapshot used, its contribution to the dashboard, and the original source links.
+The 24 source entries below cover the published national facility, U.S. hexagon, Virginia county, and local opposition views. Each entry identifies the publisher, the snapshot used, its contribution to the dashboard, and the original source links.
 
 Facility inventory retrieved: **10 December 2026**. Spatial and policy context reviewed: **8 October 2026**. Preliminary 2026 House results retrieved: **10 December 2026**. Source websites may show newer data; these dates describe the versions used by the dashboard.
 
@@ -316,6 +316,24 @@ Uses the project’s geocoded FracTracker local-action workbook. A county action
 **Reuse: Unverified workbook; provider has noncommercial terms.** FracTracker’s tracker page permits noncommercial sharing with credit. The exact local-action workbook did not carry a separately recorded license, so unrestricted reuse of that workbook is not verified.
 
 - [FracTracker data and local-action sources](https://fractracker.org/data-centers/)
+
+### Student local opposition and restriction research
+
+**Publisher:** Student research team; source publications credited per record
+
+**Version / snapshot:** DC_Opposition_Master.xlsx; imported 10 December 2026
+
+**Used for:** 879 source-linked research records across 48 states in the Local opposition explorer; reviewed project evidence and same-county context in facility cards.
+
+Separate research collection, with 98 candidate additions identified by place/source-link comparison against existing layers. Three records have a documented, scoped source check; remaining records retain unverified research status. Recovered 448 missing county labels from the October 8 geography layer; one additional county assigned in a source review. Current legal status is not inferred from an Enacted label or older expiration dates. Unverified intensity, organization, project-name and concern classifications are omitted. Existing aggregate counts and facility inventory flags are not overwritten.
+
+**Reuse: Contributed research; underlying source terms apply.** Student research was supplied for inclusion in this dashboard. Attribution is retained for the team and each underlying source; no blanket open-data license is asserted. FracTracker context carries its noncommercial sharing terms. The existing opposition tracker is credited under CC BY 4.0. The original workbook and inferred organization/venue tables are not redistributed.
+
+- [Browse records and original source links](dist/sources/../opposition/)
+- [Processed research data and provenance](dist/sources/../opposition/data.json)
+- [Methods and correction record](https://github.com/ntimbs/us-data-center-dashboard/blob/main/docs/opposition-integration.md)
+- [Underlying FracTracker local-action collection](https://fractracker.org/data-centers/)
+- [Existing opposition tracker and attribution](https://github.com/Georgeingebretsen/datacenter-opposition-tracker)
 
 ## Elections
 

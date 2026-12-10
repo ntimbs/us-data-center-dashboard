@@ -601,6 +601,41 @@
         "status": "Federal geographic data; Census acknowledgement",
         "notes": "TIGER/Line metadata permits reuse with Census acknowledgement and says the shapefiles are not copyrighted. Boundaries are statistical products, not legal land descriptions."
       }
+    },
+    {
+      "id": "student-opposition",
+      "category": "Policy & opposition",
+      "title": "Student local opposition and restriction research",
+      "publisher": "Student research team; source publications credited per record",
+      "vintage": "DC_Opposition_Master.xlsx; imported 10 December 2026",
+      "use": "879 source-linked research records across 48 states in the Local opposition explorer; reviewed project evidence and same-county context in facility cards.",
+      "notes": "Separate research collection, with 98 candidate additions identified by place/source-link comparison against existing layers. Three records have a documented, scoped source check; remaining records retain unverified research status. Recovered 448 missing county labels from the October 8 geography layer; one additional county assigned in a source review. Current legal status is not inferred from an Enacted label or older expiration dates. Unverified intensity, organization, project-name and concern classifications are omitted. Existing aggregate counts and facility inventory flags are not overwritten.",
+      "links": [
+        {
+          "label": "Browse records and original source links",
+          "url": "../opposition/"
+        },
+        {
+          "label": "Processed research data and provenance",
+          "url": "../opposition/data.json"
+        },
+        {
+          "label": "Methods and correction record",
+          "url": "https://github.com/ntimbs/us-data-center-dashboard/blob/main/docs/opposition-integration.md"
+        },
+        {
+          "label": "Underlying FracTracker local-action collection",
+          "url": "https://fractracker.org/data-centers/"
+        },
+        {
+          "label": "Existing opposition tracker and attribution",
+          "url": "https://github.com/Georgeingebretsen/datacenter-opposition-tracker"
+        }
+      ],
+      "reuse": {
+        "status": "Contributed research; underlying source terms apply",
+        "notes": "Student research was supplied for inclusion in this dashboard. Attribution is retained for the team and each underlying source; no blanket open-data license is asserted. FracTracker context carries its noncommercial sharing terms. The existing opposition tracker is credited under CC BY 4.0. The original workbook and inferred organization/venue tables are not redistributed."
+      }
     }
   ],
   "refreshed": "10 December 2026"

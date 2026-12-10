@@ -1,4 +1,12 @@
 /* Shared layout for the three map explorers. */
+.research-view-link { color:#8fe9db; font-size:.875rem; }
+.facility-research p,.facility-research small { display:block; color:var(--muted); font-size:.8125rem; line-height:1.6; }
+.facility-research > a,.facility-research-card a { color:#91eddf; font-size:.875rem; text-underline-offset:3px; }
+.facility-research-card { margin:12px 0; padding:12px; border:1px solid #345466; border-radius:8px; background:#102332; }
+.facility-research-card > span { display:block; color:#c2dbe2; font-size:.8125rem; margin-bottom:6px; }
+.facility-research-card > a { display:block; }
+.facility-research-card p { margin:6px 0; }
+.facility-research-card .research-source { font-size:.8125rem; }
 body { display:grid; grid-template-rows:auto minmax(0,1fr); height:100dvh; }
 .topbar { display:grid; grid-template-columns:minmax(0,1fr) auto; height:auto; min-height:0; padding:14px 24px; gap:12px 24px; }
 .brand { min-width:0; grid-column:1; grid-row:1; }
