@@ -1,15 +1,20 @@
 # U.S. Data Center Ecosystem Tracker
 
-| [Dashboard](https://ntimbs.github.io/us-data-center-dashboard/) | [Sources](SOURCES.md) |
-| --- | --- |
-| Interactive maps and explorers | Source catalogue, original links, and snapshot notes |
+The UVA National Security Institute’s U.S. Data Center Ecosystem Tracker maps the infrastructure behind AI alongside power, water, climate, policy, and community context. It helps researchers and the public explore how material constraints and community concerns may shape U.S. AI infrastructure.
 
-The UVA National Security Institute’s U.S. Data Center Dashboard is a living ecosystem tracker of the infrastructure behind AI. Currently, we map data centers alongside a variety of energy, water, climate, and policy considerations. Its interactive interface helps researchers and the public explore how material constraints and community concerns may shape U.S. AI infrastructure. 
+**[Live dashboard](https://ntimbs.github.io/us-data-center-dashboard/)** · **[Sources](SOURCES.md)** · [Source audit](SOURCE_AUDIT.md)
 
-Designed to be a living and customizable tool ,the U.S. Data Center Ecosystem Tracker can evolve with feedback from researchers, community organizers, and others working to understand these impacts. The project will also provide a foundation for future comparative analysis of U.S. and Chinese capabilities as that work develops. 
+[![National dashboard showing 1,730 data-center records, map themes, summary metrics, and timeline filters.](docs/images/dashboard-national.jpg)](https://ntimbs.github.io/us-data-center-dashboard/)
 
-**Live dashboard:** https://ntimbs.github.io/us-data-center-dashboard/
+*National facility view, captured 10 December 2026. Facility inventory: 27 October 2026. Click the image to explore the dashboard.*
 
+## Start here
+
+1. **[Explore facilities](https://ntimbs.github.io/us-data-center-dashboard/).** Filter by state, project status, or reported capacity. Select a map point for details, or export your selection as CSV.
+2. **Compare places.** Use the [U.S. hexagon explorer](https://ntimbs.github.io/us-data-center-dashboard/hex/) for national patterns or the [Virginia county explorer](https://ntimbs.github.io/us-data-center-dashboard/virginia/) for local comparisons.
+3. **[Check the sources](https://ntimbs.github.io/us-data-center-dashboard/sources/).** Review snapshot dates, definitions, and limitations before interpreting or sharing results.
+
+The tracker is designed to evolve with research and community feedback, and to support future comparative analysis of U.S. and Chinese capabilities.
 
 ## Dashboard views
 
