@@ -16,6 +16,7 @@
   <title>U.S. Data Center Ecosystem Tracker | National Facility View</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M14 18h36v10H14zm0 18h36v10H14z' fill='%2314b8a6'/%3E%3Ccircle cx='44' cy='23' r='2' fill='white'/%3E%3Ccircle cx='44' cy='41' r='2' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=3.3">
+  <link rel="stylesheet" href="layout.css?v=1">
 </head>
 <body>
   <header class="topbar">
@@ -26,11 +27,12 @@
         <p>National facility view · grid, water, hazard, policy, and opposition context</p>
       </div>
     </div>
-    <div class="header-actions"><a href="hex/">U.S. hex view</a><a href="virginia/">Virginia counties</a><a href="sources/">Sources</a><div class="institutional-logos" aria-label="University of Virginia National Security Institute and Special Competitive Studies Project"><img src="assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div><div class="snapshot"><span>Facilities</span><strong>27 Oct 2026</strong></div></div>
+    <div class="header-actions"><nav class="dashboard-nav" aria-label="Dashboard views"><a href="hex/">U.S. hex view</a><a href="virginia/">Virginia counties</a><a href="sources/">Sources</a></nav><div class="institutional-logos" aria-label="University of Virginia National Security Institute and Special Competitive Studies Project"><img src="assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div><div class="snapshot"><span>Facilities</span><strong>27 Oct 2026</strong></div></div>
   </header>
 
   <main class="workspace">
-    <aside class="filters" aria-label="Dashboard filters">
+    <div class="workspace-toolbar"><button id="controlsToggle" class="controls-toggle" type="button" aria-expanded="true" aria-controls="explorerControls" data-label="filters">Hide filters</button><p>Select a facility on the map to explore its details.</p></div>
+    <aside id="explorerControls" class="filters" aria-label="Dashboard filters">
       <div class="panel-heading">
         <div><span class="eyebrow">Explore</span><h2>Filter facilities</h2></div>
         <button id="resetFilters" class="text-button" type="button">Reset</button>
@@ -149,14 +151,14 @@
             </select>
             <span id="voteStatus" class="transmission-status" aria-live="polite"></span>
           </div>
+        </div>
+
+        <div id="mapShell" class="map-shell">
           <div class="map-actions">
             <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
             <button id="zoomReset" type="button">Reset view</button>
             <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
           </div>
-        </div>
-
-        <div id="mapShell" class="map-shell">
           <svg id="map" viewBox="0 0 1000 600" role="img" aria-label="Map of U.S. data-center facilities">
             <defs><filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
             <g id="mapViewport"><g id="stateLayer"></g><g id="transmissionLayer"></g><g id="voteLayer"></g><g id="facilityLayer"></g><g id="plantLayer"></g></g>
@@ -193,5 +195,6 @@
 
   <script src="dashboard-data.js?v=1.9"></script>
   <script src="app.js?v=3.5"></script>
+  <script src="layout.js?v=1"></script>
 </body>
 </html>

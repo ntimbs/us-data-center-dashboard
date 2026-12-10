@@ -16,6 +16,7 @@
   <title>U.S. Data Center Ecosystem Tracker | Hexagon Spatial Explorer</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M32 9l19 11v22L32 53 13 42V20z' fill='none' stroke='%232dd4bf' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=3.3">
+  <link rel="stylesheet" href="../layout.css?v=1">
 </head>
 <body>
   <header class="topbar">
@@ -23,16 +24,17 @@
       <div class="hex-mark" aria-hidden="true"></div>
       <div><h1>U.S. Data Center Ecosystem Tracker</h1><p>U.S. hexagon spatial explorer · 50 km equal-area cells</p></div>
     </div>
-    <div class="header-actions">
+    <div class="header-actions"><nav class="dashboard-nav" aria-label="Dashboard views">
       <a href="../virginia/">Virginia counties</a>
       <a href="../index.html">Facility view</a>
-      <a href="../sources/">Sources</a><div class="institutional-logos" aria-label="University of Virginia National Security Institute and Special Competitive Studies Project"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
+      <a href="../sources/">Sources</a></nav><div class="institutional-logos" aria-label="University of Virginia National Security Institute and Special Competitive Studies Project"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
       <div class="snapshot"><span>Facilities</span><strong>27 Oct 2026</strong></div>
     </div>
   </header>
 
   <main class="workspace">
-    <aside class="controls" aria-label="Spatial analysis controls">
+    <div class="workspace-toolbar"><button id="controlsToggle" class="controls-toggle" type="button" aria-expanded="true" aria-controls="explorerControls" data-label="controls">Hide controls</button><p>Select a hexagon on the map to explore its details.</p></div>
+    <aside id="explorerControls" class="controls" aria-label="Spatial analysis controls">
       <div class="panel-heading">
         <div><span class="eyebrow">Model setup</span><h2>Compare variables</h2></div>
         <div class="panel-actions"><button id="guideButton" class="text-button" type="button">Measure guide</button><button id="resetButton" class="text-button" type="button">Reset</button></div>
@@ -106,9 +108,9 @@
       <article class="map-card">
         <div class="map-toolbar">
           <div><span class="eyebrow">Equal-area grid</span><h2 id="mapTitle">Data-center count</h2></div>
-          <div class="map-actions"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomReset" type="button">Reset view</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button></div>
         </div>
         <div id="mapShell" class="map-shell">
+          <div class="map-actions"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomReset" type="button">Reset view</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button></div>
           <svg id="map" viewBox="0 0 1000 600" role="img" aria-label="Hexagonal grid map of the United States">
             <g id="mapViewport"><g id="stateLayer"></g><g id="hexLayer"></g><g id="facilityLayer"></g><g id="outlineLayer"></g></g>
           </svg>
@@ -171,6 +173,7 @@
 
   <script src="../dashboard-data.js?v=1.9"></script>
   <script src="hex-data.js?v=1.8"></script>
-  <script src="app.js?v=1.8"></script>
+  <script src="app.js?v=1.9"></script>
+  <script src="../layout.js?v=1"></script>
 </body>
 </html>

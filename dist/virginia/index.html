@@ -16,6 +16,7 @@
   <title>U.S. Data Center Ecosystem Tracker | Virginia County Explorer</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M14 13h36v38H14z' fill='none' stroke='%232dd4bf' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=3.3">
+  <link rel="stylesheet" href="../layout.css?v=1">
 </head>
 <body>
   <header class="topbar">
@@ -23,16 +24,17 @@
       <div class="hex-mark county-mark" aria-hidden="true"></div>
       <div><h1>U.S. Data Center Ecosystem Tracker</h1><p>Virginia county explorer · 133 counties and independent cities</p></div>
     </div>
-    <div class="header-actions">
+    <div class="header-actions"><nav class="dashboard-nav" aria-label="Dashboard views">
       <a href="../hex/">U.S. hex view</a>
       <a href="../index.html">Facility view</a>
-      <a href="../sources/">Sources</a><div class="institutional-logos" aria-label="University of Virginia National Security Institute and Special Competitive Studies Project"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
+      <a href="../sources/">Sources</a></nav><div class="institutional-logos" aria-label="University of Virginia National Security Institute and Special Competitive Studies Project"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
       <div class="snapshot"><span>Facilities</span><strong>27 Oct 2026</strong></div>
     </div>
   </header>
 
   <main class="workspace">
-    <aside class="controls" aria-label="Virginia county analysis controls">
+    <div class="workspace-toolbar"><button id="controlsToggle" class="controls-toggle" type="button" aria-expanded="true" aria-controls="explorerControls" data-label="controls">Hide controls</button><p>Select a county on the map to explore its details.</p></div>
+    <aside id="explorerControls" class="controls" aria-label="Virginia county analysis controls">
       <div class="panel-heading">
         <div><span class="eyebrow">Model setup</span><h2>Compare variables</h2></div>
         <div class="panel-actions"><button id="guideButton" class="text-button" type="button">Measure guide</button><button id="resetButton" class="text-button" type="button">Reset</button></div>
@@ -74,8 +76,9 @@
       </div>
 
       <article class="map-card">
-        <header><div><span class="eyebrow">Virginia counties</span><h2 id="mapTitle">Data-center count</h2></div><div class="map-actions"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomReset" type="button">Reset view</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button></div></header>
+        <header><div><span class="eyebrow">Virginia counties</span><h2 id="mapTitle">Data-center count</h2></div></header>
         <div id="mapShell" class="map-shell">
+          <div class="map-actions"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomReset" type="button">Reset view</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button></div>
           <svg id="map" viewBox="0 0 1000 600" role="img" aria-label="County map of Virginia">
             <g id="mapViewport"><g id="countyLayer"></g><g id="facilityLayer"></g></g>
           </svg>
@@ -121,6 +124,7 @@
   </div>
 
   <script src="county-data.js?v=1.5"></script>
-  <script src="app.js?v=1.4"></script>
+  <script src="app.js?v=1.5"></script>
+  <script src="../layout.js?v=1"></script>
 </body>
 </html>
