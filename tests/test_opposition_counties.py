@@ -35,20 +35,37 @@ class CountyMap(unittest.TestCase):
         mapped = self.data["eventAssociations"]
         unmapped = self.data["meta"]["unmappedEventIds"]
         self.assertFalse(set(mapped) & set(unmapped))
-        self.assertEqual(set(mapped) | set(unmapped), set(self.events))
-        for id, join in mapped.items():
-            e, c = self.events[id], self.counties[join["countyId"]]
-            self.assertEqual((e["state"], e["countyKey"]), (c["state"], c["key"]))
-            self.assertEqual(join["scope"], scope_for(e, c))
+        statewide = set(self.data["meta"]["statewideEventIds"])
+        self.assertFalse(statewide & (set(mapped) | set(unmapped)))
+        self.assertEqual(set(mapped) | set(unmapped) | statewide, set(self.events))
+        for id, joins in mapped.items():
+            e = self.events[id]
+            for join in joins:
+                c = self.counties[join["countyId"]]
+                self.assertEqual(e["state"], c["state"])
+                self.assertIn(c["key"], [x["key"] for x in e["counties"]])
+                self.assertEqual(join["scope"], scope_for(e, c))
         self.assertNotEqual(self.counties["29189"]["key"], self.counties["29510"]["key"])
 
     def test_municipal_and_utility_records_do_not_imply_county_authority(self):
         for id in ("EVT_0003", "EVT_0146", "EVT_0417"):
-            self.assertEqual(self.data["eventAssociations"][id]["scope"], "local")
+            self.assertEqual(self.data["eventAssociations"][id][0]["scope"], "local")
         county = {"name": "Morgan County", "shortName": "Morgan"}
         self.assertEqual(scope_for({"jurisdiction": "Morgan County"}, county), "county")
         self.assertEqual(scope_for({"jurisdiction": "County of Morgan"}, county), "county")
         self.assertEqual(scope_for({"jurisdiction": "Decatur"}, county), "local")
+
+    def test_all_42_targeted_locations_resolved_without_inventing_county_scope(self):
+        reviewed = json.loads((ROOT / "scripts/opposition-geography-reviewed.json").read_text())["records"]
+        self.assertEqual(len(reviewed), 42)
+        self.assertEqual(sum(bool(r["counties"]) for r in reviewed.values()), 39)
+        self.assertFalse(set(reviewed) & set(self.data["meta"]["unmappedEventIds"]))
+        for id, expected in (("EVT_0056", {"08001", "08059"}), ("EVT_0497", {"37063", "37183"})):
+            joins = self.data["eventAssociations"][id]
+            self.assertEqual({j["countyId"] for j in joins}, expected)
+            self.assertTrue(all(j["scope"] == "local" for j in joins))
+        self.assertEqual(reviewed["EVT_0855"]["counties"][0]["id"], "55009")
+        self.assertIn("town", reviewed["EVT_0585"]["matchedName"].lower())
 
 
 if __name__ == "__main__":

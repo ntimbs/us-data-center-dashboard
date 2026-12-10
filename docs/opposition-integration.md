@@ -13,10 +13,14 @@ The `DC_Opposition_Master.xlsx` workbook extends the University of Virginia Nati
 | Candidate additions with neither a matching place nor matching source URL in older layers | 98 |
 | County labels recovered from unambiguous same-state jurisdiction matches | 448 |
 | Additional county assignment from a documented source review | 1 |
-| County unresolved after processing | 122 |
+| Records with reviewed geography | 42 |
+| Statewide records, kept outside county shading | 3 |
+| Records without county labels | 81 |
+| Records without a map association, excluding statewide | 82 |
 | Reported date missing | 130 |
-| Records with a scoped source check | 3 |
-| Reviewed project associations | 1 |
+| Records with a scoped source check | 17 |
+| Moratorium records with a dated status review | 16 |
+| Reviewed project associations | 2 |
 
 Workbook SHA-256: `25b7d38da1e7899978a1e8c202779446bbde6bcc10ff3a3cbd4c0c0b3352c0ba`.
 
@@ -44,21 +48,21 @@ The explorer and source catalogue identify this as a University of Virginia Nati
 | EVT_0048, Riverside; EVT_0132/0133, Griffin | Rule descriptions in the inferred project-name field are not published as facility names. | Internal consistency review of workbook fields; factual claims still await source checks. |
 | EVT_0665, Allentown | Suppressed the inferred direct-target association: the notes expressly exclude the Emaus proposal. | Internal consistency review of workbook fields; factual claims still await source checks. |
 
-Only the first three records are labeled source checked. Checks cover the stated claims, not every sentence in the original notes or current legal applicability. No end date is inferred solely from a stated minimum duration.
+These initial reviews are supplemented by the [16 dated moratorium status reviews](moratorium-review-2026-12-10.md). Seventeen records in total have a scoped source check. Checks cover the stated claims, not every sentence in the original notes or current legal applicability. No end date is inferred solely from a stated minimum duration.
 
 Unverified intensity scores, organization and venue tables, inferred project names, concern tags and automatic pattern claims are omitted. Concern filters use only the explicitly reviewed tags. A source publisher is not treated as an organizer, and same-day actions are not presented as proof of coordination.
 
 ## County moratorium map
 
-The county moratorium map uses the existing 2024 Census county and county-equivalent boundaries for the 50 states and District of Columbia (3,144 features). County names and state abbreviations must match uniquely: 755 records map to a county; 124 remain in the table without a map assignment, including two consolidated-government county labels that do not match the Census names. No fuzzy or point-based geography is inferred.
+The county moratorium map uses the existing 2024 Census county and county-equivalent boundaries for the 50 states and District of Columbia (3,144 features). It now has county associations for 794 records; 82 remain unresolved and three are explicitly statewide. Reviewed Census place-to-county and county-subdivision identities account for all 42 formerly unmapped enacted-moratorium records. Arvada and Raleigh retain both associated counties. No fuzzy or point-based geography is inferred.
 
-The default map shows 526 moratorium records labeled enacted with current status unverified. Scheduled, proposed, defeated, and retracted actions are available through the status filter; all statuses total 595 moratorium records. County-level color requires the named jurisdiction to match the county name. Municipal and utility actions use a separate color and provide county context only. County-level actions may apply only to unincorporated areas. Neither an enacted record nor a colored county establishes that a moratorium is currently in force. An uncolored county indicates no matching record in this collection, not absence of a restriction.
+The default selection includes 521 moratorium records: eight official-source in-effect findings, one reported in-effect finding, and 512 enacted records whose current status remains unverified. The map colors reflect these evidence categories. Known ended, proposed, scheduled, and past-endpoint records remain available through the status filter; all statuses total 595 moratorium records. The alternative jurisdiction color view distinguishes county-level actions from municipal or utility context. Neither color establishes countywide applicability, and an uncolored county indicates unknown coverage. Multi-county records count once in record totals.
 
 Select a county for its supporting records and original source links. State selection fits the map to that state; zoom and pan support smaller counties. The state coverage view retains all action types. Map filters, county selection, and record links can be shared by URL.
 
 ## Rebuild and validate
 
-The importer requires Python with `openpyxl` and the project's local October 8 GeoPackage. It opens the workbook and GeoPackage read-only. All reviewed changes live in `scripts/opposition-reviewed.json`.
+The importer requires Python with `openpyxl` and the project's local October 8 GeoPackage. It opens the workbook and GeoPackage read-only. Scoped overrides live in `scripts/opposition-reviewed.json`; dated status findings and geographic corrections live in `scripts/opposition-status-reviewed.json` and `scripts/opposition-geography-reviewed.json`. The [review record](moratorium-review-2026-12-10.md) documents scope, sources, remaining work and geographic reproduction.
 
 ```sh
 python3 scripts/build_opposition.py /path/to/DC_Opposition_Master.xlsx --snapshot 2026-12-10
@@ -69,6 +73,6 @@ node --test tests/opposition.test.cjs
 python3 scripts/validate_data.py
 ```
 
-Outputs are `dist/opposition/data.json`, a smaller `facility-index.json`, and `counties.json` with simplified display geometry and explicit event associations. The explorer offers county moratorium and state coverage maps, state/county/action/status/review/concern/date filters, pagination, shareable record URLs, and filtered CSV export with provenance. CSV cells neutralize spreadsheet formulas. The browser fetches local static assets and makes no automatic requests to source websites.
+Outputs are `dist/opposition/data.json`, a smaller `facility-index.json`, `counties.json` with simplified display geometry and explicit event associations, and `review-priorities.csv` covering all 595 moratorium records. The explorer offers county moratorium and state coverage maps, state/county/action/status/review/concern/date and facility-context filters, pagination, shareable record URLs, and filtered CSV export with provenance. CSV cells neutralize spreadsheet formulas. The browser fetches local static assets and makes no automatic requests to source websites.
 
 For a further source review, add the exact claims checked, supporting URLs, review date, and any corrected dates or facility association to the overrides file, rebuild, and rerun the checks. Keep the underlying workbook values and the review decisions distinguishable.

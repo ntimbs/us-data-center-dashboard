@@ -18,6 +18,8 @@ STATE_FIPS = dict(pair.split(":") for pair in "01:AL 02:AK 04:AZ 05:AR 06:CA 08:
 def scope_for(event, county):
     # Match the named jurisdiction, not merely a matching county-context field.
     # County-level actions can apply only to unincorporated areas.
+    if (event.get("geographyReview") or {}).get("jurisdictionScope") == "county":
+        return "county"
     county_names = {norm(county["name"]), norm("County of " + county["shortName"])}
     return "county" if norm(event["jurisdiction"]) in county_names else "local"
 
@@ -57,14 +59,18 @@ def build():
         by_name[(c["state"], c["key"])].append(c)
     associations, unmapped = {}, []
     for event in research["events"]:
-        candidates = by_name[(event["state"], event["countyKey"])] if event["countyKey"] else []
-        if len(candidates) == 1:
-            c = candidates[0]
-            associations[event["id"]] = {"countyId": c["id"], "scope": scope_for(event, c)}
-        else:
+        matches = []
+        for label in event["counties"]:
+            candidates = by_name[(event["state"], label["key"])]
+            if len(candidates) == 1:
+                c = candidates[0]
+                matches.append({"countyId": c["id"], "scope": scope_for(event, c)})
+        if matches:
+            associations[event["id"]] = matches
+        elif event["geographyScope"] != "statewide":
             unmapped.append(event["id"])
     payload = {
-        "meta": {"boundaryVintage": "2024 Census counties and county equivalents", "contextSnapshot": "2026-10-08", "researchSnapshot": research["meta"]["importedAt"], "scope": "50 states and District of Columbia", "countyCount": len(counties), "unmappedEventIds": unmapped, "source": "U.S. Census Bureau, existing project county layer", "sourceUrl": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html", "note": "Display paths use the national dashboard projection with Alaska and Hawaii insets. County-level refers to the named jurisdiction; local/utility records are county context and may apply to only part of a county. No matching record means coverage is unknown, not absence of a moratorium."},
+        "meta": {"boundaryVintage": "2024 Census counties and county equivalents", "contextSnapshot": "2026-10-08", "researchSnapshot": research["meta"]["importedAt"], "scope": "50 states and District of Columbia", "countyCount": len(counties), "unmappedEventIds": unmapped, "statewideEventIds": [e["id"] for e in research["events"] if e["geographyScope"] == "statewide"], "source": "U.S. Census Bureau, existing project county layer", "sourceUrl": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html", "note": "Display paths use the national dashboard projection with Alaska and Hawaii insets. County-level refers to the named jurisdiction; local/utility records are county context and may apply to only part of a county. No matching record means coverage is unknown, not absence of a moratorium."},
         "counties": counties, "eventAssociations": associations,
     }
     out = SITE / "dist/opposition/counties.json"

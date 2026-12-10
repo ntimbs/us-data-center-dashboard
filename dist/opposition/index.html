@@ -7,10 +7,10 @@
   <title>Local opposition & restrictions | U.S. Data Center Ecosystem Tracker</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M14 18h36v10H14zm0 18h36v10H14z' fill='%2314b8a6'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css?v=3.3">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="model.js?v=3" defer></script>
-  <script src="county-map.js?v=1" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="model.js?v=4" defer></script>
+  <script src="county-map.js?v=2" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body class="opposition-page">
   <a class="skip-link" href="#main">Skip to research</a>
@@ -33,11 +33,12 @@
       <section class="overview" aria-label="Research coverage">
         <article class="map-panel">
           <div class="section-heading"><div><p class="eyebrow">Geography of local restrictions</p><h2 id="mapTitle">County moratoria</h2></div><button id="clearState" type="button">All states</button></div>
-          <div class="map-controls"><div class="map-switch" role="group" aria-label="Geographic view"><button id="countyView" type="button" aria-pressed="true">County moratoria</button><button id="stateView" type="button" aria-pressed="false">State coverage</button></div><div class="map-filters"><label>Zoom to state <select id="mapState" aria-label="Map state"></select></label><label>Reported status <select id="mapStatus" aria-label="Map reported status"></select></label></div></div>
+          <div class="map-controls"><div class="map-switch" role="group" aria-label="Geographic view"><button id="countyView" type="button" aria-pressed="true">County moratoria</button><button id="stateView" type="button" aria-pressed="false">State coverage</button></div><div class="map-filters"><label>Zoom to state <select id="mapState" aria-label="Map state"></select></label><label>Status at review <select id="mapStatus" aria-label="Map reported status"></select></label><label>Color counties by <select id="mapColor"><option value="status">Status evidence</option><option value="scope">Jurisdiction type</option></select></label></div></div>
           <div class="map-canvas"><svg id="coverageMap" viewBox="0 0 1000 600" role="group" aria-label="Select a county to explore its moratorium records"></svg><div class="map-zoom" role="group" aria-label="Map zoom"><button id="mapZoomOut" type="button" aria-label="Zoom out">−</button><button id="mapZoomReset" type="button">Fit view</button><button id="mapZoomIn" type="button" aria-label="Zoom in">+</button></div><div id="mapHover" class="map-hover" hidden></div></div>
           <div id="mapLegend" class="map-key"></div>
           <p id="mapSummary" class="secondary" aria-live="polite"></p>
           <p id="mapNote" class="secondary">Reported enactments include historical records; current effect is not confirmed. Local or utility actions may cover only part of a county.</p>
+          <p id="statusCoverage" class="secondary"></p>
           <p class="map-help">Choose a state to zoom in · select a county for evidence · use +/− to zoom and drag to pan.</p>
         </article>
         <article id="mapEvidence" class="reading-panel">
@@ -55,15 +56,17 @@
           <label><span>State</span><select id="state" name="state"><option value="">All states</option></select></label>
           <label><span>County</span><select id="county" name="county"><option value="">All counties</option></select></label>
           <label><span>Action type</span><select id="action" name="action"><option value="">All actions</option></select></label>
-          <label><span>Status at snapshot</span><select id="status" name="status"><option value="">All statuses</option></select></label>
-          <label><span>Evidence review</span><select id="review" name="review"><option value="">All records</option><option value="checked">Source checked</option><option value="unreviewed">Research records</option></select></label>
+          <label><span>Status at snapshot</span><select id="status" name="status"><option value="">All statuses</option><option value="@current">In effect + unverified</option></select></label>
+          <label><span>Evidence review</span><select id="review" name="review"><option value="">All records</option><option value="status">Status reviewed</option><option value="checked">Any source check</option><option value="unreviewed">Research records</option></select></label>
+          <label><span>Facility context</span><select id="pipeline" name="pipeline"><option value="">All counties</option><option value="yes">Proposed / development facilities</option></select></label>
           <label><span>Source-checked concern</span><select id="concern" name="concern"><option value="">All concerns / unreviewed</option></select></label>
           <label><span>Reported date from</span><input id="from" name="from" type="date"></label>
           <label><span>Reported date through</span><input id="through" name="through" type="date"></label>
           <div class="filter-actions"><label class="checkbox"><input id="undated" name="undated" type="checkbox" checked> Include undated records</label><button id="resetFilters" type="button">Reset filters</button></div>
         </form>
         <p id="dateError" class="error" role="alert" hidden>Choose an end date on or after the start date.</p>
-        <div class="results-heading"><p id="resultsSummary" role="status" aria-live="polite"></p><label>Sort <select id="sort"><option value="newest">Latest reported date</option><option value="oldest">Earliest reported date</option><option value="place">Place name</option></select></label></div>
+        <p class="secondary">Facility context uses inventory records labeled Proposed or Development in the same county. Development does not necessarily mean construction has started; a county match does not establish that a restriction applies. <a href="review-priorities.csv" download>Download the status-review queue</a>.</p>
+        <div class="results-heading"><p id="resultsSummary" role="status" aria-live="polite"></p><label>Sort <select id="sort"><option value="newest">Latest reported date</option><option value="oldest">Earliest reported date</option><option value="place">Place name</option><option value="pipeline">Most pipeline facility records</option></select></label></div>
         <div class="table-scroll"><table><caption class="sr-only">Filtered local opposition and restriction records</caption><thead><tr><th scope="col">Place</th><th scope="col">Action</th><th scope="col">Reported date</th><th scope="col">Status at snapshot</th><th scope="col">Evidence</th></tr></thead><tbody id="records"></tbody></table></div>
         <p id="empty" class="empty" hidden>No records match these filters. Try another place or reset the filters. Missing coverage does not indicate support for development.</p>
         <div class="pagination"><button id="previous" type="button">Previous</button><span id="pageLabel"></span><button id="next" type="button">Next</button></div>
@@ -72,7 +75,9 @@
         <p id="coverageNote"></p><p id="credit"></p><p id="completeness"></p>
         <p>Matching a place or source URL identifies possible overlap with the older layers; it does not prove that two actions are identical. Successor ordinances and extensions remain separate research records. This view does not add its counts to the older county or facility aggregates.</p>
         <p>County labels may come from the workbook or the October 8 geographic layer. They provide context, not jurisdiction boundaries. Unresolved counties remain unknown. Undated records stay visible unless you exclude them.</p>
-        <p>The county map uses 2024 Census boundaries for the 50 states and District of Columbia. It distinguishes records naming a county-level jurisdiction from municipal or utility records located in a county. The default shows reported enacted moratoria, including historical records whose current effect is unverified. Change the status filter to see proposals or scheduled actions. Unresolved county matches remain in the table and are counted below the map.</p>
+        <p>The county map uses 2024 Census boundaries for the 50 states and District of Columbia. Status colors distinguish official-source findings, reviewed reporting, and unverified records. A county can contain different local rules; its color does not mean every site is covered. The default includes in-effect findings and unverified enacted reports, and excludes reviewed ended, scheduled, proposed, and passed-end-date records. Use All statuses for the historical collection. Jurisdiction type is available as a separate color setting.</p>
+        <p>Geographic corrections use explicit Census place-to-county relationships (2020) or active county subdivisions (2026), with record-level provenance. Cities spanning counties appear in every matched county, but count once in record totals. Statewide records remain in the table and are counted separately; they are not painted as local county actions. Census geography supplies context and does not verify a restriction's legal reach.</p>
+        <p>In effect at review is a dated finding from an official source, not a live legal certification. Reviewed reporting is labeled separately. A stated end date may be conditional on earlier action; an elapsed deadline alone does not confirm repeal or absence of a successor. The status-review queue includes unfinished checks and prioritizes counties with Proposed or Development facility records.</p>
         <p>Historical expiration dates are carried over only when the jurisdiction, state, action type, and reported date match an older action. They are displayed with that older snapshot and do not establish current status. Source-checked future effective dates are labeled scheduled.</p>
         <p>Unverified intensity scores, organization names, meeting venues, inferred project names, concern tags, and automated pattern claims are omitted. Only explicitly reviewed facility associations and concerns are published.</p>
         <p><a href="../sources/#nsi-opposition">Source catalogue</a> · <a href="data.json" download>Download processed research JSON</a> · <a href="https://github.com/ntimbs/us-data-center-dashboard/blob/main/docs/opposition-integration.md">Methods & correction record</a></p>

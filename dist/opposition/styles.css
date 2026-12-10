@@ -89,6 +89,14 @@ td:nth-child(4) { min-width:170px; }
 .cell-note { display:block; color:var(--muted); font-size:.8125rem; margin-top:5px; line-height:1.5; }
 .status-pill { display:inline-block; padding:4px 8px; background:#142a3b; border:1px solid #304959; border-radius:5px; font-size:.8125rem; line-height:1.5; }
 .status-pill.scheduled { background:#3c3020; border-color:#8f7235; color:#f9d38a; }
+.status-pill.official { background:#123d38; border-color:#368d80; color:#a3f4df; }
+.status-pill.reported { background:#16334a; border-color:#527d9c; color:#b8e4ff; }
+.status-pill.unverified { background:#352b1c; border-color:#806a3e; color:#f5d399; }
+.status-pill.other { background:#28243c; border-color:#676081; color:#d6cbed; }
+.status-review { border-left:3px solid var(--teal); padding:1px 16px 8px; margin:20px 0; background:#102b35; overflow-wrap:anywhere; }
+.pipeline-list { padding-left:20px; font-size:.875rem; }
+.pipeline-list li { margin-bottom:10px; }
+.pipeline-list span { display:block; color:var(--muted); font-size:.8125rem; }
 .review-label { font-size:.875rem; color:var(--muted); }
 .review-label.checked { color:#7ce8bc; }
 .pagination { display:flex; justify-content:flex-end; align-items:center; gap:16px; margin-top:24px; font-size:.875rem; }

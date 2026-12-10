@@ -29,6 +29,18 @@ class ImportRules(unittest.TestCase):
         self.assertEqual(opposition.urls(u + " | javascript:alert(1)"), [u])
         self.assertNotEqual(opposition.url_key(u), opposition.url_key(u.replace("123", "456")))
 
+    def test_dated_reviews_do_not_automatically_roll_forward(self):
+        review = {"status": "Scheduled", "checkedAt": "2026-12-10", "effectiveDate": "2027-01-01", "endDate": "2027-12-31"}
+        self.assertEqual(opposition.lifecycle({"statusReview": review}, "2027-01-02"), "Enacted; current status unverified")
+        self.assertEqual(opposition.lifecycle({"statusReview": review}, "2028-01-01"), "Reported end date passed")
+        active = dict(review, status="In effect at review", endDate="2026-12-16")
+        self.assertEqual(opposition.lifecycle({"statusReview": active}, "2026-12-17"), "Reported end date passed")
+
+    def test_priority_export_neutralizes_formulas(self):
+        for value in ("=SUM(A1)", "  +1", "@SUM(A1)", "-1"):
+            self.assertTrue(opposition.csv_safe(value).startswith("'"))
+        self.assertEqual(opposition.csv_safe("County of Morgan"), "County of Morgan")
+
 
 class PublishedResearch(unittest.TestCase):
     @classmethod
@@ -64,11 +76,36 @@ class PublishedResearch(unittest.TestCase):
         for key, ids in index["counties"].items():
             self.assertEqual(len(ids), len(set(ids)))
             for id in ids:
-                self.assertEqual(key, f"{self.by_id[id]['state']}:{self.by_id[id]['countyKey']}")
+                self.assertIn(key, [f"{self.by_id[id]['state']}:{c['key']}" for c in self.by_id[id]["counties"]])
         for facility, ids in index["facilities"].items():
             self.assertIn(facility, self.data["facilities"])
             for id in ids:
                 self.assertTrue(any(link["facilityId"] == facility for link in self.by_id[id]["facilityLinks"]))
+
+    def test_status_corrections_preserve_original_claims(self):
+        self.assertEqual(self.by_id["EVT_0786"]["reportedStatus"], "Enacted")
+        self.assertEqual(self.by_id["EVT_0786"]["lifecycle"], "Proposed")
+        for id in ("EVT_0120", "EVT_0392"):
+            self.assertEqual(self.by_id[id]["lifecycle"], "Ended (source confirmed)")
+        for id in ("EVT_0417", "EVT_0855"):
+            self.assertNotIn("endDate", self.by_id[id]["statusReview"])
+        link = self.by_id["EVT_0145"]["facilityLinks"][0]
+        self.assertEqual(link["applicability"], "reported_exempt")
+        self.assertEqual(self.by_id["EVT_0146"]["facilityLinks"], [])
+        self.assertEqual(self.data["meta"]["statusReviewed"], 16)
+        self.assertEqual(self.data["meta"]["inEffectReviewed"], 8)
+
+    def test_pipeline_counts_and_priority_queue(self):
+        import csv
+        with (ROOT / "dist/opposition/review-priorities.csv").open() as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual(len(rows), 595)
+        counts = [int(r["pipeline_facility_count"]) for r in rows]
+        self.assertEqual(counts, sorted(counts, reverse=True))
+        for e in self.events:
+            self.assertEqual(e["pipelineFacilityCount"], len(set(e["pipelineFacilityIds"])))
+            for id in e["pipelineFacilityIds"]:
+                self.assertIn(self.data["facilities"][id]["phase"], ("Proposed", "Development"))
 
 
 if __name__ == "__main__":

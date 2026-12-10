@@ -1,0 +1,750 @@
+{
+  "meta": {
+    "checkedAt": "2026-12-10",
+    "placeSourceSha256": "9996494d33cf6ee4527491508aa1b8dae85dcff3a979886e19b0b375e5d06ec6",
+    "subdivisionSourceSha256": "6d19c4e9e7a8b24856528851064ccccb7b04be0404d2854d3c488a702312225c"
+  },
+  "records": {
+    "EVT_0021": {
+      "matchedName": "Wynne city",
+      "geoid": "0577090",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "05037",
+          "name": "Cross County",
+          "state": "AR",
+          "key": "cross"
+        }
+      ]
+    },
+    "EVT_0040": {
+      "matchedName": "Hayward city",
+      "geoid": "0633000",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "06001",
+          "name": "Alameda County",
+          "state": "CA",
+          "key": "alameda"
+        }
+      ]
+    },
+    "EVT_0045": {
+      "matchedName": "Oakland city",
+      "geoid": "0653000",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "06001",
+          "name": "Alameda County",
+          "state": "CA",
+          "key": "alameda"
+        }
+      ]
+    },
+    "EVT_0047": {
+      "matchedName": "Richmond city",
+      "geoid": "0660620",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "06013",
+          "name": "Contra Costa County",
+          "state": "CA",
+          "key": "contracosta"
+        }
+      ]
+    },
+    "EVT_0049": {
+      "matchedName": "San Diego city",
+      "geoid": "0666000",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "06073",
+          "name": "San Diego County",
+          "state": "CA",
+          "key": "sandiego"
+        }
+      ]
+    },
+    "EVT_0050": {
+      "matchedName": "San Francisco city",
+      "geoid": "0667000",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "06075",
+          "name": "San Francisco County",
+          "state": "CA",
+          "key": "sanfrancisco"
+        }
+      ],
+      "jurisdictionScope": "county"
+    },
+    "EVT_0056": {
+      "matchedName": "Arvada city",
+      "geoid": "0803455",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "08001",
+          "name": "Adams County",
+          "state": "CO",
+          "key": "adams"
+        },
+        {
+          "id": "08059",
+          "name": "Jefferson County",
+          "state": "CO",
+          "key": "jefferson"
+        }
+      ]
+    },
+    "EVT_0105": {
+      "matchedName": "Athens-Clarke County unified government (balance)",
+      "geoid": "1303440",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "13059",
+          "name": "Clarke County",
+          "state": "GA",
+          "key": "clarke"
+        }
+      ],
+      "jurisdictionScope": "county"
+    },
+    "EVT_0165": {
+      "matchedName": "Center Point city",
+      "geoid": "1912270",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "19113",
+          "name": "Linn County",
+          "state": "IA",
+          "key": "linn"
+        }
+      ]
+    },
+    "EVT_0181": {
+      "matchedName": "Waterloo city",
+      "geoid": "1982425",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "19013",
+          "name": "Black Hawk County",
+          "state": "IA",
+          "key": "blackhawk"
+        }
+      ]
+    },
+    "EVT_0185": {
+      "matchedName": "Boise City city",
+      "geoid": "1608830",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "16001",
+          "name": "Ada County",
+          "state": "ID",
+          "key": "ada"
+        }
+      ]
+    },
+    "EVT_0193": {
+      "matchedName": "Effingham city",
+      "geoid": "1722736",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "17049",
+          "name": "Effingham County",
+          "state": "IL",
+          "key": "effingham"
+        }
+      ]
+    },
+    "EVT_0273": {
+      "matchedName": "Georgetown city",
+      "geoid": "2130700",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "21209",
+          "name": "Scott County",
+          "state": "KY",
+          "key": "scott"
+        }
+      ]
+    },
+    "EVT_0327": {
+      "matchedName": "Old Town city",
+      "geoid": "2355225",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "23019",
+          "name": "Penobscot County",
+          "state": "ME",
+          "key": "penobscot"
+        }
+      ]
+    },
+    "EVT_0396": {
+      "matchedName": "Romulus city",
+      "geoid": "2669420",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "26163",
+          "name": "Wayne County",
+          "state": "MI",
+          "key": "wayne"
+        }
+      ]
+    },
+    "EVT_0430": {
+      "matchedName": "Rochester city",
+      "geoid": "2754880",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "27109",
+          "name": "Olmsted County",
+          "state": "MN",
+          "key": "olmsted"
+        }
+      ]
+    },
+    "EVT_0470": {
+      "matchedName": "Edenton town",
+      "geoid": "3720120",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "37041",
+          "name": "Chowan County",
+          "state": "NC",
+          "key": "chowan"
+        }
+      ]
+    },
+    "EVT_0497": {
+      "matchedName": "Raleigh city",
+      "geoid": "3755000",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "37063",
+          "name": "Durham County",
+          "state": "NC",
+          "key": "durham"
+        },
+        {
+          "id": "37183",
+          "name": "Wake County",
+          "state": "NC",
+          "key": "wake"
+        }
+      ]
+    },
+    "EVT_0593": {
+      "matchedName": "Cleveland city",
+      "geoid": "3916000",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "39035",
+          "name": "Cuyahoga County",
+          "state": "OH",
+          "key": "cuyahoga"
+        }
+      ]
+    },
+    "EVT_0626": {
+      "matchedName": "Richfield village",
+      "geoid": "3966530",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "39153",
+          "name": "Summit County",
+          "state": "OH",
+          "key": "summit"
+        }
+      ]
+    },
+    "EVT_0640": {
+      "matchedName": "Urbana city",
+      "geoid": "3979072",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "39021",
+          "name": "Champaign County",
+          "state": "OH",
+          "key": "champaign"
+        }
+      ]
+    },
+    "EVT_0644": {
+      "matchedName": "Wellington village",
+      "geoid": "3982642",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "39093",
+          "name": "Lorain County",
+          "state": "OH",
+          "key": "lorain"
+        }
+      ]
+    },
+    "EVT_0658": {
+      "matchedName": "Forest Grove city",
+      "geoid": "4126200",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "41067",
+          "name": "Washington County",
+          "state": "OR",
+          "key": "washington"
+        }
+      ]
+    },
+    "EVT_0748": {
+      "matchedName": "Aberdeen city",
+      "geoid": "4600100",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "46013",
+          "name": "Brown County",
+          "state": "SD",
+          "key": "brown"
+        }
+      ]
+    },
+    "EVT_0766": {
+      "matchedName": "Loudon city",
+      "geoid": "4743780",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "47105",
+          "name": "Loudon County",
+          "state": "TN",
+          "key": "loudon"
+        }
+      ]
+    },
+    "EVT_0876": {
+      "matchedName": "Wisconsin Rapids city",
+      "geoid": "5588200",
+      "sourceVintage": "2020",
+      "sources": [
+        "https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt"
+      ],
+      "basis": "Reviewed Census place-to-county relationship; geographic context, not a current jurisdiction boundary.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "55141",
+          "name": "Wood County",
+          "state": "WI",
+          "key": "wood"
+        }
+      ]
+    },
+    "EVT_0319": {
+      "matchedName": "Brownfield town",
+      "geoid": "2301708150",
+      "sourceVintage": "2026",
+      "sources": [
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip"
+      ],
+      "basis": "Reviewed active Census county subdivision; county FIPS is the first five digits of its GEOID.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "23017",
+          "name": "Oxford County",
+          "state": "ME",
+          "key": "oxford"
+        }
+      ]
+    },
+    "EVT_0321": {
+      "matchedName": "Bucksport town",
+      "geoid": "2300908815",
+      "sourceVintage": "2026",
+      "sources": [
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip"
+      ],
+      "basis": "Reviewed active Census county subdivision; county FIPS is the first five digits of its GEOID.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "23009",
+          "name": "Hancock County",
+          "state": "ME",
+          "key": "hancock"
+        }
+      ]
+    },
+    "EVT_0334": {
+      "matchedName": "South Berwick town",
+      "geoid": "2303170030",
+      "sourceVintage": "2026",
+      "sources": [
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip"
+      ],
+      "basis": "Reviewed active Census county subdivision; county FIPS is the first five digits of its GEOID.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "23031",
+          "name": "York County",
+          "state": "ME",
+          "key": "york"
+        }
+      ]
+    },
+    "EVT_0337": {
+      "matchedName": "Wells town",
+      "geoid": "2303181475",
+      "sourceVintage": "2026",
+      "sources": [
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip"
+      ],
+      "basis": "Reviewed active Census county subdivision; county FIPS is the first five digits of its GEOID.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "23031",
+          "name": "York County",
+          "state": "ME",
+          "key": "york"
+        }
+      ]
+    },
+    "EVT_0368": {
+      "matchedName": "Hagar township",
+      "geoid": "2602135860",
+      "sourceVintage": "2026",
+      "sources": [
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip"
+      ],
+      "basis": "Reviewed active Census county subdivision; county FIPS is the first five digits of its GEOID.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "26021",
+          "name": "Berrien County",
+          "state": "MI",
+          "key": "berrien"
+        }
+      ]
+    },
+    "EVT_0566": {
+      "matchedName": "Bethlehem town",
+      "geoid": "3600106354",
+      "sourceVintage": "2026",
+      "sources": [
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip"
+      ],
+      "basis": "Reviewed active Census county subdivision; county FIPS is the first five digits of its GEOID.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "36001",
+          "name": "Albany County",
+          "state": "NY",
+          "key": "albany"
+        }
+      ]
+    },
+    "EVT_0573": {
+      "matchedName": "Guilderland town",
+      "geoid": "3600131104",
+      "sourceVintage": "2026",
+      "sources": [
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip"
+      ],
+      "basis": "Reviewed active Census county subdivision; county FIPS is the first five digits of its GEOID.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "36001",
+          "name": "Albany County",
+          "state": "NY",
+          "key": "albany"
+        }
+      ]
+    },
+    "EVT_0583": {
+      "matchedName": "Athens town",
+      "geoid": "3603902913",
+      "sourceVintage": "2026",
+      "sources": [
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip"
+      ],
+      "basis": "Reviewed active Census county subdivision; county FIPS is the first five digits of its GEOID.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "36039",
+          "name": "Greene County",
+          "state": "NY",
+          "key": "greene"
+        }
+      ]
+    },
+    "EVT_0584": {
+      "matchedName": "Canton town",
+      "geoid": "3608912342",
+      "sourceVintage": "2026",
+      "sources": [
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip"
+      ],
+      "basis": "Reviewed active Census county subdivision; county FIPS is the first five digits of its GEOID.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "36089",
+          "name": "St. Lawrence County",
+          "state": "NY",
+          "key": "stlawrence"
+        }
+      ]
+    },
+    "EVT_0585": {
+      "matchedName": "Mount Morris town",
+      "geoid": "3605148956",
+      "sourceVintage": "2026",
+      "sources": [
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip"
+      ],
+      "basis": "Reviewed active Census county subdivision; county FIPS is the first five digits of its GEOID.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "36051",
+          "name": "Livingston County",
+          "state": "NY",
+          "key": "livingston"
+        }
+      ]
+    },
+    "EVT_0855": {
+      "matchedName": "Lawrence town",
+      "geoid": "5500942900",
+      "sourceVintage": "2026",
+      "sources": [
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip",
+        "https://www.lawrencewi.gov/DocumentCenter/View/1498/2026-011-Resolution-Data-Center-Moratorium"
+      ],
+      "basis": "Reviewed active Census county subdivision; county FIPS is the first five digits of its GEOID. The originating resolution identifies Brown County, distinguishing the town from Lawrence in Rusk County.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "55009",
+          "name": "Brown County",
+          "state": "WI",
+          "key": "brown"
+        }
+      ]
+    },
+    "EVT_0869": {
+      "matchedName": "Cassville town",
+      "geoid": "5504313075",
+      "sourceVintage": "2026",
+      "sources": [
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip"
+      ],
+      "basis": "Reviewed active Census county subdivision; county FIPS is the first five digits of its GEOID.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "55043",
+          "name": "Grant County",
+          "state": "WI",
+          "key": "grant"
+        }
+      ]
+    },
+    "EVT_0871": {
+      "matchedName": "Janesville town",
+      "geoid": "5510537850",
+      "sourceVintage": "2026",
+      "sources": [
+        "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_cousubs_national.zip"
+      ],
+      "basis": "Reviewed active Census county subdivision; county FIPS is the first five digits of its GEOID.",
+      "checkedAt": "2026-12-10",
+      "counties": [
+        {
+          "id": "55105",
+          "name": "Rock County",
+          "state": "WI",
+          "key": "rock"
+        }
+      ]
+    },
+    "EVT_0582": {
+      "scope": "statewide",
+      "matchedName": "Statewide record",
+      "sources": [],
+      "basis": "The workbook names the state government. This is not an unresolved county or a countywide action; substantive status requires a separate review.",
+      "checkedAt": "2026-12-10",
+      "counties": []
+    },
+    "EVT_0662": {
+      "scope": "statewide",
+      "matchedName": "Statewide record",
+      "sources": [],
+      "basis": "The workbook names the state government. This is not an unresolved county or a countywide action; substantive status requires a separate review.",
+      "checkedAt": "2026-12-10",
+      "counties": []
+    },
+    "EVT_0797": {
+      "scope": "statewide",
+      "matchedName": "Statewide record",
+      "sources": [],
+      "basis": "The workbook names the state government. This is not an unresolved county or a countywide action; substantive status requires a separate review.",
+      "checkedAt": "2026-12-10",
+      "counties": []
+    }
+  }
+}

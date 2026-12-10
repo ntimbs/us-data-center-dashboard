@@ -5,6 +5,7 @@ is read from the local October 8 GeoPackage. Public output is reproducible from
 these inputs and the explicit, source-backed review overrides.
 """
 import argparse
+import csv
 from collections import Counter, defaultdict
 from datetime import date, datetime
 import hashlib
@@ -62,6 +63,15 @@ def same_action(event, baseline):
 
 
 def lifecycle(record, snapshot):
+    review = record.get("statusReview")
+    if review:
+        assert review["checkedAt"] <= snapshot, "Status review is newer than snapshot"
+        # A dated finding is not rolled forward into a fresh legal conclusion.
+        if review["status"] in ("In effect at review", "Reported in effect (reviewed)", "Scheduled") and review.get("endDate") and review["endDate"] < snapshot:
+            return "Reported end date passed"
+        if review["status"] == "Scheduled" and review.get("effectiveDate") and review["effectiveDate"] <= snapshot:
+            return "Enacted; current status unverified"
+        return review["status"]
     if record["reportedStatus"] in ("Proposed", "Defeated", "Retracted"):
         return record["reportedStatus"]
     if record.get("effectiveDate") and record["effectiveDate"] > snapshot:
@@ -80,6 +90,11 @@ def read_js(path):
     return json.loads(text[text.index("{"):text.rindex("}") + 1])
 
 
+def csv_safe(value):
+    text = str(value)
+    return "'" + text if text.lstrip().startswith(("=", "+", "-", "@")) or text.startswith(("\t", "\r")) else text
+
+
 def build(workbook, snapshot, context):
     from openpyxl import load_workbook
     sheet = load_workbook(workbook, read_only=True, data_only=True)["1_Events"]
@@ -94,6 +109,8 @@ def build(workbook, snapshot, context):
     db.close()
     dashboard = read_js(SITE / "dist/dashboard-data.js")
     overrides = json.loads((SITE / "scripts/opposition-reviewed.json").read_text())
+    status_reviews = json.loads((SITE / "scripts/opposition-status-reviewed.json").read_text())
+    geography_reviews = json.loads((SITE / "scripts/opposition-geography-reviewed.json").read_text())["records"]
     by_place = defaultdict(list)
     existing_places, existing_urls = defaultdict(set), defaultdict(set)
     for r in local:
@@ -142,24 +159,49 @@ def build(workbook, snapshot, context):
             "candidateAddition": not (matching_places or matching_urls),
         }
         event.update(overrides.get(event["id"], {}))
+        event["originalCounty"] = raw["county"] or None
+        event["geographyReview"] = geography_reviews.get(event["id"])
+        event["geographyScope"] = "statewide" if event["geographyReview"] and event["geographyReview"].get("scope") == "statewide" else "local"
+        if event["geographyReview"]:
+            event["counties"] = event["geographyReview"]["counties"]
+            event["county"] = event["counties"][0]["name"] if len(event["counties"]) == 1 else None
+            event["countyBasis"] = event["geographyReview"]["basis"]
+        else:
+            event["counties"] = [{"name": event["county"], "state": event["state"], "key": county_key(event["county"])}] if event["county"] else []
+        event["statusReview"] = status_reviews.get(event["id"])
+        if event["statusReview"]:
+            review = event["statusReview"]
+            event["reviewedAt"] = review["checkedAt"]
+            event["reviewScope"] = " ".join(filter(None, [event["reviewScope"], "Status review: " + review["basis"]]))
+            event["reviewSources"] = list(dict.fromkeys(event["reviewSources"] + review["sources"]))
+            if review.get("facilityLinks"):
+                event["facilityLinks"] = review["facilityLinks"]
         event["countyKey"] = county_key(event["county"])
         event["lifecycle"] = lifecycle(event, snapshot)
         events.append(event)
 
     assert set(overrides) <= {e["id"] for e in events}, "Override references missing event"
+    assert set(status_reviews) <= {e["id"] for e in events}, "Status review references missing event"
+    assert set(geography_reviews) <= {e["id"] for e in events}, "Geography review references missing event"
     by_id = {e["id"]: e for e in events}
-    facilities = {f["id"]: {k: f[k] for k in ("id", "name", "state", "county", "city")} for f in dashboard["facilities"]}
+    facilities = {f["id"]: {k: f[k] for k in ("id", "name", "state", "county", "city", "phase")} for f in dashboard["facilities"]}
+    pipeline_counties = defaultdict(list)
+    for f in facilities.values():
+        if f["phase"] in ("Proposed", "Development"):
+            pipeline_counties[f"{f['state']}:{county_key(f['county'])}"].append(f["id"])
     for e in events:
         assert e["sources"], f"No valid source URLs: {e['id']}"
         for link in e["facilityLinks"]:
             assert link["facilityId"] in facilities
             assert facilities[link["facilityId"]]["state"] == e["state"]
             assert e["reviewedAt"] and e["reviewSources"] and link["basis"]
+        e["pipelineFacilityIds"] = sorted({id for c in e["counties"] for id in pipeline_counties[f"{e['state']}:{c['key']}"]})
+        e["pipelineFacilityCount"] = len(e["pipelineFacilityIds"])
     county_events = defaultdict(list)
     direct_events = defaultdict(list)
     for e in events:
-        if e["countyKey"]:
-            county_events[f"{e['state']}:{e['countyKey']}"].append(e["id"])
+        for c in e["counties"]:
+            county_events[f"{e['state']}:{c['key']}"].append(e["id"])
         for link in e["facilityLinks"]:
             direct_events[link["facilityId"]].append(e["id"])
     def recent(ids):
@@ -168,7 +210,7 @@ def build(workbook, snapshot, context):
         "snapshot": snapshot,
         "counties": {k: recent(v) for k, v in county_events.items()},
         "facilities": {k: recent(v) for k, v in direct_events.items()},
-        "events": {e["id"]: {k: e[k] for k in ("id", "jurisdiction", "state", "action", "eventDate", "lifecycle", "reviewedAt", "sources")} for e in events},
+        "events": {e["id"]: {k: e[k] for k in ("id", "jurisdiction", "state", "action", "eventDate", "lifecycle", "reviewedAt", "sources", "statusReview", "facilityLinks")} for e in events},
     }
     meta = {
         "importedAt": snapshot, "sourceWorkbook": workbook.name,
@@ -176,7 +218,13 @@ def build(workbook, snapshot, context):
         "contextSnapshot": "2026-10-08", "records": len(events),
         "states": len({e["state"] for e in events}),
         "candidateAdditions": sum(e["candidateAddition"] for e in events),
-        "missingCounty": sum(not e["county"] for e in events),
+        "missingCounty": sum(not e["counties"] and e["geographyScope"] != "statewide" for e in events),
+        "geographyReviewed": len(geography_reviews),
+        "multiCounty": sum(len(e["counties"]) > 1 for e in events),
+        "statewideRecords": sum(e["geographyScope"] == "statewide" for e in events),
+        "statusReviewed": len(status_reviews),
+        "statusReviewedAt": max(r["checkedAt"] for r in status_reviews.values()),
+        "inEffectReviewed": sum(e["lifecycle"] == "In effect at review" for e in events),
         "recoveredCounty": sum(e["countyBasis"].startswith("Inherited") for e in events),
         "missingDate": sum(not e["eventDate"] for e in events),
         "sourceChecked": sum(bool(e["reviewedAt"]) for e in events),
@@ -186,8 +234,14 @@ def build(workbook, snapshot, context):
     }
     output = SITE / "dist/opposition"
     output.mkdir(exist_ok=True)
-    (output / "data.json").write_text(json.dumps({"meta": meta, "events": events, "states": [{k: s[k] for k in ("abbr", "name", "path")} for s in dashboard["states"]], "facilities": facilities}, ensure_ascii=False, separators=(",", ":")) + "\n")
+    (output / "data.json").write_text(json.dumps({"meta": meta, "events": events, "states": [{k: s[k] for k in ("abbr", "name", "path")} for s in dashboard["states"]], "facilities": facilities, "pipelineCounties": dict(pipeline_counties)}, ensure_ascii=False, separators=(",", ":")) + "\n")
     (output / "facility-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n")
+    with (output / "review-priorities.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(["event_id", "jurisdiction", "state", "counties", "pipeline_facility_count", "pipeline_facility_ids", "status_at_snapshot", "status_checked_at", "review_outcome", "next_step", "source_urls"])
+        for e in sorted((e for e in events if e["action"] == "Moratorium"), key=lambda e: (-e["pipelineFacilityCount"], e["state"], e["jurisdiction"])):
+            r = e["statusReview"] or {}
+            writer.writerow(list(map(csv_safe, [e["id"], e["jurisdiction"], e["state"], " | ".join(c["name"] for c in e["counties"]), e["pipelineFacilityCount"], " | ".join(e["pipelineFacilityIds"]), e["lifecycle"], r.get("checkedAt", ""), r.get("basis", "Not yet reviewed for current status"), r.get("followUp", "Recheck at any stated deadline; review project-specific permits and exemptions" if r else "Retrieve official adopted instrument and latest extension, repeal or replacement"), " | ".join(dict.fromkeys(r.get("sources", []) + e["sources"]))])))
     print(json.dumps(meta, indent=2))
 
 

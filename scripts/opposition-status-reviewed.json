@@ -1,0 +1,175 @@
+{
+  "EVT_0119": {
+    "status": "Enacted; current status unverified",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Official code update; moratorium termination unresolved",
+    "basis": "Cobb County publishes final adopted October zoning amendments. The code update does not establish whether the separate temporary moratorium ended early.",
+    "scope": "Unincorporated Cobb County; municipal rules are separate.",
+    "followUp": "Retrieve the executed extension and any termination action; do not infer that permanent rules automatically ended the pause.",
+    "sources": ["https://www.cobbcounty.gov/news/code-amendments-reviewed-october-2026", "https://assets.cobbcounty.gov/files/2026-10/2026%20Oct%20Chapter%20134%20Final.pdf"]
+  },
+  "EVT_0120": {
+    "status": "Ended (source confirmed)",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Official adopted meeting minutes",
+    "sourceDate": "2026-09-01",
+    "endDate": "2026-09-01",
+    "endDateBasis": "Revoked by unanimous vote; item 8, page 3.",
+    "basis": "Covington's September 1 minutes record revocation of the data-center moratorium after adoption of the related ordinance. Its former October 20 sunset no longer describes the ending date.",
+    "scope": "City of Covington; Newton County's separate action remains a different record.",
+    "sources": ["https://cityofcovington.org/ckeditorfiles/files/2026_CityCouncil_0901_Minutes.pdf"]
+  },
+  "EVT_0145": {
+    "status": "Reported in effect (reviewed)",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Local reporting; executed resolution not retrieved",
+    "sourceDate": "2026-11-16",
+    "endDate": "2026-12-31",
+    "endDateBasis": "Reporting says the current pause expires immediately before the January 1 successor.",
+    "basis": "November reporting describes the current Marietta pause as continuing through December 31, followed by a separate 2027 moratorium.",
+    "scope": "City of Marietta applications; prior submissions may be exempt.",
+    "exceptions": "Reporting identifies the Prime Storage / Powers Ferry Place application as exempt from the July pause because it was submitted earlier. This finding does not establish exemption from the 2027 successor.",
+    "followUp": "Retrieve the executed city resolution and case-specific exemption record.",
+    "sources": ["https://www.fox5atlanta.com/news/marietta-extends-data-center-moratorium-through-2027", "https://www.fox5atlanta.com/news/marietta-council-approves-data-center-despite-six-month-moratorium", "https://www.mariettaga.gov/AgendaCenter/ViewFile/Agenda/_07012026-2982?packet=true"],
+    "facilityLinks": [{"facilityId": "dc_abe855f1d977", "relationship": "Reported exemption from July moratorium", "applicability": "reported_exempt", "checkedAt": "2026-12-10", "basis": "The official July 1 agenda identifies Prime Storage's Z2026-12 data infrastructure application at 1155 Powers Ferry Place. FOX 5 reports that the same Powers Ferry Place development was exempt from the July pause because its application predated it. The inventory's Prime Storage Data Center is the matched project; the 2027 successor has not been assessed."}]
+  },
+  "EVT_0146": {
+    "status": "Scheduled",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Local reporting; executed resolution not retrieved",
+    "sourceDate": "2026-11-16",
+    "effectiveDate": "2027-01-01",
+    "endDate": "2027-12-31",
+    "endDateBasis": "Explicit dates in November reporting.",
+    "basis": "The reported successor takes effect January 1 and runs through December 31, 2027. It is separate from the July 2026 action.",
+    "scope": "City of Marietta; exact exemptions await the executed instrument.",
+    "followUp": "Retrieve the executed successor resolution before classifying particular projects as covered or exempt.",
+    "sources": ["https://www.fox5atlanta.com/news/marietta-extends-data-center-moratorium-through-2027"]
+  },
+  "EVT_0149": {
+    "status": "In effect at review",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Official adopted resolution in meeting minutes",
+    "sourceDate": "2026-10-06",
+    "endDate": "2026-12-16",
+    "endDateBasis": "Resolution R-100626A, sections 2 and 4; may terminate earlier by Board action or a successor moratorium.",
+    "basis": "Newton County's minutes record unanimous adoption of R-100626A, extending the application pause until December 16. The review located no later termination; the upcoming deadline requires another check.",
+    "scope": "Applications submitted to Newton County for data-center development approvals. Municipal approvals are not assumed covered.",
+    "nextReview": "2026-12-16",
+    "sources": ["https://www.newtoncountyga.gov/DocumentCenter/View/8312/October-6-2026-BOC-Mins-102126"]
+  },
+  "EVT_0154": {
+    "status": "Reported end date passed",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Official city update; current pause not conclusively established",
+    "endDate": "2026-09-20",
+    "endDateBasis": "City update specifies the June extension's September 20 endpoint.",
+    "basis": "Roswell's city update documents a September 20 moratorium endpoint and adoption of permanent rules on August 10. The page retains an older pause-in-place heading; a precise early termination or later extension is not established.",
+    "scope": "City of Roswell; permanent zoning rules remain distinct from the historical pause.",
+    "followUp": "Confirm the moratorium's termination instrument and reconcile the stale heading.",
+    "sources": ["https://www.roswellconnections.com/datacenters/", "https://www.roswellconnections.com/mayor-and-council-meeting-recap-aug-10-2026/"]
+  },
+  "EVT_0157": {
+    "status": "Ended (reported)",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Local reporting; termination instrument not retrieved",
+    "sourceDate": "2026-10-04",
+    "basis": "October reporting states that South Fulton ended its moratorium in September after adopting new development safeguards. The exact termination day was not independently established.",
+    "scope": "City of South Fulton; this finding does not remove its permanent rules.",
+    "followUp": "Retrieve the adopted ordinance and termination record for the exact ending date.",
+    "sources": ["https://www.bisnow.com/news/atlanta/data-center/south-fulton-mayor-embraces-data-centers-after-end-of-moratorium"]
+  },
+  "EVT_0230": {
+    "status": "In effect at review",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Official town status page",
+    "effectiveDate": "2026-06-01",
+    "endDate": "2027-05-31",
+    "endDateBasis": "Explicit effective period on the town's data-center page.",
+    "basis": "Merrillville's official page describes a one-year pause on new project approvals from June 1, 2026 through May 31, 2027.",
+    "scope": "Town of Merrillville; neighboring Hobart construction is not covered merely because it is in Lake County.",
+    "sources": ["https://www.merrillville.in.gov/business-building-economic-development/data-centers/"]
+  },
+  "EVT_0392": {
+    "status": "Ended (source confirmed)",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Official township status page",
+    "endDateBasis": "Township says the temporary moratorium expired in November 2026; precise day not stated.",
+    "basis": "Pittsfield Township reports that its moratorium expired in November. A separate ordinance was adopted October 28 and took effect November 9.",
+    "scope": "Pittsfield Charter Township; expiry does not mean absence of data-center regulation.",
+    "sources": ["https://www.pittsfield-mi.gov/2449/Data-Center-Ordinance"]
+  },
+  "EVT_0417": {
+    "status": "In effect at review",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Signed utility resolution and quarterly status update",
+    "sourceDate": "2026-10-30",
+    "effectiveDate": "2026-04-22",
+    "endDateBasis": "No fixed sunset: at least 12 months and completion of the specified due diligence. April 22, 2027 is not an automatic expiry.",
+    "basis": "Signed Resolution 26-08 imposes the service pause immediately. The October 30 update says due diligence remains underway and no service commitments have been made.",
+    "scope": "YCUA water and sewer service commitments for covered computing facilities; not a countywide land-use prohibition.",
+    "sources": ["https://ycua.org/customer_services/data_center_information.php", "https://ycua.org/Documents/Customer%20Services/Resolution26-08%20Moratorium.pdf?t=202607231533430", "https://ycua.org/Documents/About/Public%20Notices/2026%20Public%20Notices/2026-10-30%20Moratorium%20Quarterly%20Update%202.pdf?t=202610291207190"]
+  },
+  "EVT_0497": {
+    "status": "In effect at review",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Official city FAQ updated on the review date",
+    "sourceDate": "2026-12-10",
+    "endDate": "2027-04-06",
+    "endDateBasis": "The city's published schedule lists April 6 as the moratorium end; future council action may change this.",
+    "basis": "Raleigh's December 10 FAQ confirms the October 6 enactment and an ongoing pause on accepting and reviewing data-center development approvals.",
+    "scope": "City of Raleigh approvals, including major-data-center special use permits; Raleigh spans Wake and Durham counties.",
+    "sources": ["https://raleighnc.gov/services/unified-development-ordinance-udo/data-centers-faq"]
+  },
+  "EVT_0585": {
+    "status": "In effect at review",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Official county planning status page",
+    "endDate": "2027-01-27",
+    "endDateBasis": "Explicit expiration listed in Livingston County's local moratoria register.",
+    "basis": "Livingston County's current planning page lists the Town of Mount Morris moratorium with a January 27, 2027 expiration.",
+    "scope": "Town of Mount Morris; the separate village is not assumed covered.",
+    "sources": ["https://livingstoncountyny.gov/1874/Data-Centers"]
+  },
+  "EVT_0593": {
+    "status": "In effect at review",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Official legislative adoption and effective-date record",
+    "sourceDate": "2026-10-19",
+    "endDate": "2027-01-29",
+    "endDateBasis": "Ordinance 1246-2026: January 29 or earlier effectiveness of replacement code provisions.",
+    "basis": "Cleveland's legislative register marks Ordinance 1246-2026 passed and effective October 19. It extends the pause beyond the October endpoint still shown on the older city explainer.",
+    "scope": "City data-center permit review and issuance; project-specific exceptions require the executed ordinance and permit record.",
+    "sources": ["https://cityofcleveland.legistar.com/LegislationDetail.aspx?GUID=C47C1DB1-3DB2-44D1-9049-644671B4CCF8&ID=8283864&Options=&Search="]
+  },
+  "EVT_0658": {
+    "status": "In effect at review",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Official city adoption notice",
+    "sourceDate": "2026-10-13",
+    "endDateBasis": "City states a 120-calendar-day term; an exact executed sunset was not retrieved.",
+    "basis": "Forest Grove's official notice confirms October 12 adoption of a 120-day pause. No later termination was located in this review.",
+    "scope": "New data centers and expansions of existing centers by 20% or more within the city.",
+    "exceptions": "The city explicitly excludes projects that already received land-use approval.",
+    "sources": ["https://forestgrove-or.gov/m/newsflash/Home/Detail/191"]
+  },
+  "EVT_0786": {
+    "status": "Proposed",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Official city process and status page",
+    "basis": "Fort Worth says it has initiated the legal process but cannot enact the moratorium before February 2027. Initiation and a first hearing do not establish adoption; the original workbook's Enacted label is retained as provenance.",
+    "scope": "Proposed city development moratorium; no current pause is established by this record.",
+    "exceptions": "The city says vested or approved projects and already-submitted zoning applications would not be halted. No individual inventory project is declared exempt from this general description.",
+    "sources": ["https://www.fortworthtexas.gov/departments/city-manager/datacenters"]
+  },
+  "EVT_0855": {
+    "status": "In effect at review",
+    "checkedAt": "2026-12-10",
+    "evidenceType": "Signed adopted town resolution",
+    "sourceDate": "2026-11-09",
+    "endDateBasis": "Minimum one-year term; no exact automatic ending date is stated.",
+    "basis": "Lawrence Resolution 2026-011, adopted November 9 by a 4–1 vote, establishes a minimum one-year pause on data-center application review, approval, and siting.",
+    "scope": "Town of Lawrence in Brown County, Wisconsin, not the separate town in Rusk County.",
+    "sources": ["https://www.lawrencewi.gov/DocumentCenter/View/1498/2026-011-Resolution-Data-Center-Moratorium"]
+  }
+}

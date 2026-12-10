@@ -40,22 +40,50 @@ test('CSV retains source provenance and neutralizes spreadsheet formulas', () =>
 
 test('county map separates reported enactments from scheduled and proposed actions', () => {
   const { eventAssociations } = JSON.parse(fs.readFileSync(new URL('../dist/opposition/counties.json', 'file://' + __filename)));
-  const defaults = model.filterEvents(events, { action: 'Moratorium', status: 'Enacted; current status unverified' });
-  assert.equal(defaults.length, 526);
+  const defaults = model.filterEvents(events, { action: 'Moratorium', status: '@current' });
+  assert.equal(defaults.length, 521);
+  for (const id of ['EVT_0786', 'EVT_0120', 'EVT_0392', 'EVT_0154', 'EVT_0157']) assert.ok(!defaults.some(e => e.id === id));
   assert.ok(!defaults.some(e => e.id === 'EVT_0146'));
   const summary = model.countySummary(defaults, eventAssociations);
-  assert.equal(summary.mapped + summary.unmapped, defaults.length);
-  assert.equal([...summary.counties.values()].reduce((n, c) => n + c.county + c.local, 0), summary.mapped);
+  assert.equal(summary.mapped + summary.unmapped + summary.statewide, defaults.length);
+  assert.ok([...summary.counties.values()].reduce((n, c) => n + c.county + c.local, 0) > summary.mapped);
   assert.equal(new Set([...summary.counties.values()].flatMap(c => c.ids)).size, summary.mapped);
   const allStatuses = model.countySummary(events, eventAssociations);
-  assert.equal(allStatuses.mapped + allStatuses.unmapped, 595);
+  assert.equal(allStatuses.mapped + allStatuses.unmapped + allStatuses.statewide, 595);
   assert.ok(allStatuses.counties.get('26161').local > 0);
 });
 
 test('county counts keep municipal context separate and omit other action types', () => {
   const rows = [{ id: 'a', action: 'Moratorium' }, { id: 'b', action: 'Moratorium' }, { id: 'c', action: 'Ban' }, { id: 'd', action: 'Moratorium' }];
   const summary = model.countySummary(rows, { a: { countyId: '01043', scope: 'county' }, b: { countyId: '01043', scope: 'local' }, c: { countyId: '01043', scope: 'county' } });
-  assert.deepEqual(summary.counties.get('01043'), { county: 1, local: 1, ids: ['a', 'b'] });
+  assert.deepEqual(summary.counties.get('01043'), { county: 1, local: 1, ids: ['a', 'b'], official: 0, reported: 0, unverified: 0, other: 2 });
   assert.equal(summary.unmapped, 1);
   assert.equal(summary.mapped, 2);
+});
+
+test('multi-county filtering and reviewed status remain independent of county context', () => {
+  const raleigh = events.find(e => e.id === 'EVT_0497');
+  for (const key of ['NC:durham', 'NC:wake']) {
+    assert.equal(model.filterEvents([raleigh], {county: key}).length, 1);
+    assert.ok(model.matchesFacility(raleigh, {id: 'unrelated', state:'NC', county:key.split(':')[1]}));
+  }
+  assert.equal(model.filterEvents(events, {review:'status'}).length, 16);
+  assert.equal(model.filterEvents(events, {status:'In effect at review'}).length, 8);
+  assert.equal(model.filterEvents(events, {county:'NY:statewide'}).length, 1);
+  assert.ok(model.filterEvents(events, {pipeline:'yes'}).every(e => e.pipelineFacilityCount > 0));
+  const sorted = model.sortEvents(events, 'pipeline');
+  assert.ok(sorted.every((e, i) => !i || e.pipelineFacilityCount <= sorted[i-1].pipelineFacilityCount));
+});
+
+test('facility cards preserve the reported exemption relationship', async () => {
+  const vm = require('node:vm');
+  const data = JSON.parse(fs.readFileSync(require('node:path').join(__dirname, '../dist/opposition/facility-index.json')));
+  const context = {window:{}, fetch:async () => ({ok:true, json:async () => data})};
+  vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname, '../dist/opposition/facility-evidence.js'), 'utf8'), context);
+  const container = {dataset:{}, isConnected:true, innerHTML:''};
+  await context.window.FacilityEvidence.mount(facilities.dc_abe855f1d977, container);
+  assert.ok(container.innerHTML.includes('Reported exemption from July moratorium'));
+  assert.ok(!container.innerHTML.includes('Documented project opposition'));
+  assert.ok(container.innerHTML.includes('Status checked 2026-12-10'));
+  assert.ok(container.innerHTML.includes('Same-county context'));
 });
