@@ -4,7 +4,7 @@
 
 The 23 source entries below cover the published national facility, U.S. hexagon, and Virginia county views. Each entry identifies the publisher, the snapshot used, its contribution to the dashboard, and the original source links.
 
-Facility inventory: **27 October 2026**. Spatial and policy context reviewed: **8 October 2026**. Preliminary 2026 House results retrieved: **5 November 2026**. Source websites may show newer data; these dates describe the versions used by the dashboard.
+Facility inventory retrieved: **10 December 2026**. Spatial and policy context reviewed: **8 October 2026**. Preliminary 2026 House results retrieved: **10 December 2026**. Source websites may show newer data; these dates describe the versions used by the dashboard.
 
 [Source links CSV](dist/sources/source-links.csv) · [Legislative source register CSV](dist/sources/legislation-sources.csv)
 
@@ -16,16 +16,17 @@ Facility inventory: **27 October 2026**. Spatial and policy context reviewed: **
 
 **Publisher:** FracTracker Alliance
 
-**Version / snapshot:** 27 October 2026 workbook; 1,730 facilities
+**Version / snapshot:** Retrieved 10 December 2026; 1,733 facilities
 
 **Used for:** Facility locations, project status, reported MW, operators, power-source labels, acreage, direct community-pushback flags, and timeline fields.
 
-Uses Data_Centers_Database_102726.xlsx, sheet DB_Output_V2. Missing capacity remains unknown. Reported or expected online years and inventory-added dates are not a verified opening history. FracTracker’s source records contain the underlying facility references.
+Uses Data_Centers_Database_121026.xlsx, sheet DB_Output_V2, exported from the live source sheet on 10 December 2026. The latest record-update date is 27 October 2026; December 10 is the retrieval date. Retains all 1,730 prior IDs and adds three records; nine existing source rows changed. Missing capacity remains unknown. Reported or expected online years and inventory-added dates are not a verified opening history. FracTracker’s source records contain the underlying facility references.
 
-**Reuse: Restricted: noncommercial sharing.** FracTracker permits downloading and sharing this tracker for noncommercial use with credit. Public access is not an unrestricted open-data license.
+**Reuse: Restricted: noncommercial sharing.** FracTracker permits downloading and sharing this tracker for noncommercial use with credit. Public access is not an unrestricted open-data license. The downloaded workbook also requires attribution and use consistent with FracTracker’s mission; its compilation and database structure remain rights reserved.
 
 - [Tracker and methodology](https://fractracker.org/data-centers/)
 - [Interactive source map](https://experience.arcgis.com/experience/5a4d072ad01449bba5698a80103fb909)
+- [Live inventory workbook](https://docs.google.com/spreadsheets/d/1JJ6kcVo-NjlAYtznwHOki2DVl4WWV6lhy-eXhFCdKKU/edit?gid=386766486)
 
 ## Power & grid
 
@@ -353,11 +354,11 @@ This compiled sheet combines state election sources and contributed calculations
 
 **Publisher:** Polling Desk, using civicAPI
 
-**Version / snapshot:** Preliminary snapshot retrieved 5 November 2026
+**Version / snapshot:** Preliminary snapshot retrieved 10 December 2026
 
 **Used for:** Democratic, Republican, and all-candidate House votes, race calls, and reporting estimates.
 
-This snapshot is not live or certified. Four districts have no reported vote totals. Margins use all reported candidate votes; voting does not measure attitudes toward data centers.
+This snapshot is not live or certified. The source marks 433 races called and LA-05 and LA-06 still counting. FL-10 is called but has no reported vote total, so it has no displayed margin. All 434 other districts have vote totals. Margins use all reported candidate votes; voting does not measure attitudes toward data centers.
 
 **Reuse: Reuse allowed with attribution: civicAPI terms.** civicAPI’s FAQ permits personal, noncommercial, and commercial data use and requires noncommercial/commercial users to credit civicAPI. Polling Desk says underlying data retain their original licenses; its own writing, design, and charts are separately protected. This is a provider use statement, not a blanket software license.
 
@@ -371,17 +372,17 @@ This snapshot is not live or certified. Four districts have no reported vote tot
 
 **Publisher:** U.S. Census Bureau
 
-**Version / snapshot:** 119th Congress (2024 files); 120th Congress (2026 files)
+**Version / snapshot:** 119th Congress (2024 files); 120th Congress (2026 files, including corrected Missouri release of 10 November 2026)
 
 **Used for:** District geometry and facility-to-district assignments for both congressional voting layers.
 
-The presidential layer uses 119th Congress boundaries. The 2026 House layer uses 120th Congress boundaries for 49 states and the unchanged 119th Congress Missouri plan. Four facility points are unassigned in the presidential layer and two in the 2026 House layer.
+The presidential layer uses 119th Congress boundaries. The 2026 House layer uses 120th Congress files for all 50 states, including Census’s corrected Missouri release, which retains the plan used in 2024. Four facility points are unassigned in the presidential layer and two in the 2026 House layer.
 
 **Reuse: Federal geographic data; Census acknowledgement.** TIGER/Line metadata permits reuse with Census acknowledgement and says the shapefiles are not copyrighted. Boundaries are statistical products, not legal land descriptions.
 
 - [119th Congress cartographic boundaries](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_cd119_500k.zip)
 - [120th Congress TIGER/Line files](https://www2.census.gov/geo/tiger/TIGER2026/CD/)
-- [Missouri 119th Congress boundaries](https://www2.census.gov/geo/tiger/TIGER2024/CD/tl_2024_29_cd119.zip)
+- [Corrected Missouri 120th Congress boundaries](https://www2.census.gov/geo/tiger/TIGER2026/CD/tl_2026_29_cd120.zip)
 - [Census boundary notes](https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.html)
 
 ## Individual legislative sources

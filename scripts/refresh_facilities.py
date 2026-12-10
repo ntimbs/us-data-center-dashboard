@@ -9,22 +9,22 @@ rebuilt. The workbook itself is not published in this repository.
 
 from __future__ import annotations
 
+import argparse
 import csv
+import hashlib
 import json
 import re
-import sqlite3
 import subprocess
 import sys
 import tempfile
 from collections import Counter, defaultdict
 from copy import deepcopy
+from datetime import date
 from pathlib import Path
 
 
 SITE = Path(__file__).resolve().parents[1]
 ROOT = SITE.parent
-BASELINE_WORKBOOK = ROOT / "Data Centers/Facility Inventories/US/Data_Centers_Database.xlsx"
-BASELINE_GPKG = ROOT / "Local Opposition/US Opposition Layer/Layer 08 Local Opposition/US_Data_Centers_Local_Opposition.gpkg"
 PREPARATION = ROOT / "Analysis/Layer_01_US_Data_Centers"
 sys.path.insert(0, str(PREPARATION))
 from prepare_source_gpkg import assign_ids, load_records, prepare  # noqa: E402
@@ -41,7 +41,6 @@ FIPS = {
     "TX": "48", "UT": "49", "VT": "50", "VA": "51", "WA": "53", "WV": "54",
     "WI": "55", "WY": "56",
 }
-SNAPSHOT = "27 October 2026"
 METRICS = ("facilityCount", "reportedMw", "knownMwCount", "operatingCount", "pipelineCount", "directOppositionCount")
 SNAKE_METRICS = ("facility_count", "reported_mw", "known_mw_count", "operating_count", "pipeline_count", "direct_opposition_count")
 
@@ -226,19 +225,23 @@ def update_download(stem: Path, totals):
     geo_path.write_text("".join(lines), encoding="utf-8")
 
 
-def main(workbook: Path, districts_shp: Path):
-    old_rows = load_records(BASELINE_WORKBOOK)
+def main(workbook: Path, districts_shp: Path, previous_workbook: Path, snapshot: str):
+    dashboard_path = SITE / "dist/dashboard-data.js"
+    dashboard_prefix, dashboard = read_js(dashboard_path)
+    old_rows = load_records(previous_workbook)
     new_rows = load_records(workbook)
-    with sqlite3.connect(BASELINE_GPKG) as connection:
-        old_ids = [row[0] for row in connection.execute("SELECT facility_id FROM data_centers ORDER BY fid")]
-    if len(old_rows) != len(old_ids):
-        raise RuntimeError("Baseline workbook and GeoPackage row counts differ")
+    # Match the previous source to published IDs independently of row order.
+    # Comparing only with the original baseline would miss later corrections.
+    published = dashboard["facilities"]
+    published_rows = [{"facility_name": f["name"], "city": f["city"], "state": f["state"],
+                       "lat": f["lat"], "long": f["lon"]} for f in published]
+    old_ids, retained, _ = assign_ids(old_rows, published_rows, [f["id"] for f in published])
+    if retained != len(published) or len(old_rows) != len(published):
+        raise RuntimeError("Previous workbook must match every currently published facility")
     ids, matched_count, new_count = assign_ids(new_rows, old_rows, old_ids)
     if len(set(ids)) != len(ids):
         raise RuntimeError("Facility IDs are not unique")
 
-    dashboard_path = SITE / "dist/dashboard-data.js"
-    dashboard_prefix, dashboard = read_js(dashboard_path)
     prior_by_id = {facility["id"]: facility for facility in dashboard["facilities"]}
     states_by_abbr = {state["abbr"]: state for state in dashboard["states"]}
     state_events = Counter()
@@ -267,13 +270,15 @@ def main(workbook: Path, districts_shp: Path):
         if old:
             facility = deepcopy(old)
             previous = baseline_by_id.get(identifier)
-            if previous is None:
-                previous = record
             for field, keys in SOURCE_TO_DASHBOARD.items():
                 if changed(previous, record, field):
                     for key in keys:
                         facility[key] = fresh[key]
             facility["dateUpdated"] = fresh["dateUpdated"]
+            if facility["mw"] != old["mw"]:
+                facility["relativeScale"] = "Unknown"
+            if any(facility[key] != old[key] for key in ("lon", "lat", "state")):
+                facility.update(contextual_fields(geo, fresh["state"], states_by_abbr, state_events, fresh["directOpposition"]))
             if facility["directOpposition"] == 1:
                 facility["oppositionClass"] = "Direct facility record"
             elif old["oppositionClass"] == "Direct facility record":
@@ -283,10 +288,13 @@ def main(workbook: Path, districts_shp: Path):
         facilities.append(facility)
     dashboard["facilities"] = facilities
     dashboard["meta"].update({
-        "snapshot": SNAPSHOT, "facilitySnapshot": SNAPSHOT,
+        "snapshot": snapshot, "facilitySnapshot": snapshot,
         "contextSnapshot": "8 October 2026", "facilities": len(facilities),
         "facilitySource": workbook.name,
-        "note": "Facility inventory updated 27 October 2026. Grid, resource, policy, and tracker context remains from the prior spatial snapshot; new facility-specific grid proximity has not been assessed.",
+        "facilitySourceUrl": "https://docs.google.com/spreadsheets/d/1JJ6kcVo-NjlAYtznwHOki2DVl4WWV6lhy-eXhFCdKKU/edit?gid=386766486",
+        "facilitySourceSha256": hashlib.sha256(workbook.read_bytes()).hexdigest(),
+        "facilityRecordUpdatedThrough": max((f["dateUpdated"] for f in facilities if f["dateUpdated"]), default=None),
+        "note": f"Facility inventory retrieved {snapshot}. Grid, resource, policy, and tracker context remains from the prior spatial snapshot; new or relocated facility-specific grid proximity has not been assessed.",
     })
 
     hex_path = SITE / "dist/hex/hex-data.js"
@@ -307,10 +315,10 @@ def main(workbook: Path, districts_shp: Path):
     if any(not value for value in hex50.values()):
         raise RuntimeError("Some facility points have no 50 km hex")
     hex_data["facilityHex"] = [{"id": facility["id"], "hexId": hex50[facility["id"]]} for facility in facilities]
-    hex_data["meta"].update({"snapshot": SNAPSHOT, "facilityCount": len(facilities)})
+    hex_data["meta"].update({"snapshot": snapshot, "facilityCount": len(facilities)})
     for variable in hex_data["variables"]:
         if variable["key"] == "facilityCount":
-            variable["source"] = f"FracTracker {workbook.name} (DB_Output_V2); {len(facilities):,} facility records in the 27 October 2026 snapshot."
+            variable["source"] = f"FracTracker {workbook.name} (DB_Output_V2); {len(facilities):,} facility records retrieved {snapshot}."
     hex_totals = aggregate(facilities, hex50)
     for cell in hex_data["cells"]:
         cell.update(hex_totals.get(cell["id"], {key: 0 for key in METRICS}))
@@ -331,7 +339,7 @@ def main(workbook: Path, districts_shp: Path):
             "x": float(geo["vaX"]), "y": float(geo["vaY"]),
         })
     va_data["facilities"] = va_facilities
-    va_data["meta"].update({"snapshot": SNAPSHOT, "facilityCount": len(va_facilities)})
+    va_data["meta"].update({"snapshot": snapshot, "facilityCount": len(va_facilities)})
     for variable in va_data["variables"]:
         if variable["key"] in {"facilityCount", "reportedMw", "operatingCount", "pipelineCount"}:
             variable["source"] = f"FracTracker {workbook.name} (DB_Output_V2); {len(va_facilities)} Virginia facility records in the {len(facilities):,}-record national snapshot."
@@ -376,6 +384,10 @@ def main(workbook: Path, districts_shp: Path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("Usage: python3 scripts/refresh_facilities.py WORKBOOK.xlsx CENSUS_DISTRICTS.shp")
-    main(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("workbook", type=Path)
+    parser.add_argument("districts_shp", type=Path)
+    parser.add_argument("--previous-workbook", type=Path, required=True)
+    parser.add_argument("--snapshot", type=date.fromisoformat, required=True, help="Retrieval date: YYYY-MM-DD")
+    args = parser.parse_args()
+    main(args.workbook.resolve(), args.districts_shp.resolve(), args.previous_workbook.resolve(), args.snapshot.strftime("%-d %B %Y"))

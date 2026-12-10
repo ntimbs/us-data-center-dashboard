@@ -4,19 +4,19 @@ Inputs:
   Polling Desk house-districts.csv (2026 House race totals from civicAPI)
   GeoJSON and assignment CSV made by prepare_2026_house_boundaries.R
 
-The Census input is 120th Congress TIGER/Line districts for 49 states, plus
-Missouri's unchanged 119th Congress district file. Results are preliminary.
+The Census input is 120th Congress TIGER/Line districts for all 50 states,
+including Missouri's corrected November 10 release. Results are preliminary.
 """
 
+import argparse
 import csv
 import hashlib
 import json
-import sys
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SNAPSHOT = "5 November 2026"
 
 
 def project(lon, lat, state):
@@ -47,7 +47,7 @@ def svg_path(geometry, state):
     return "".join(parts), [round(value, 1) for value in bounds]
 
 
-def main(results_path, processed_dir):
+def main(results_path, processed_dir, snapshot):
     results = {}
     with open(results_path, newline="", encoding="utf-8-sig") as source:
         for record in csv.DictReader(source):
@@ -61,9 +61,12 @@ def main(results_path, processed_dir):
                 raise ValueError(f"Invalid candidate totals for {district}")
             if record["status"] not in {"called", "counting"}:
                 raise ValueError(f"Unexpected race status for {district}")
+            reporting = int(record["percent_reporting"]) if record["percent_reporting"] else None
+            if reporting is not None and not 0 <= reporting <= 100:
+                raise ValueError(f"Invalid reporting estimate for {district}")
             results[district] = {
                 "dem": dem, "rep": rep, "total": total, "status": record["status"],
-                "reporting": int(record["percent_reporting"]) if record["percent_reporting"] else None,
+                "reporting": reporting,
                 "leader": record["winner_or_leader"], "party": record["party"], "url": record["url"],
             }
     if len(results) != 435:
@@ -100,15 +103,17 @@ def main(results_path, processed_dir):
     status = Counter(row["status"] for row in results.values())
     payload = {
         "meta": {
-            "election": "2026 U.S. House general election", "snapshot": SNAPSHOT,
+            "election": "2026 U.S. House general election", "snapshot": snapshot,
             "source": "Polling Desk (civicAPI results)", "sourceUrl": "https://polling-desk.com/house-districts",
             "sourceSha256": hashlib.sha256(Path(results_path).read_bytes()).hexdigest(),
-            "boundary": "U.S. Census Bureau TIGER/Line 120th Congress; Missouri 119th Congress",
+            "boundary": "U.S. Census Bureau TIGER/Line 120th Congress; corrected Missouri release of 10 November 2026",
             "boundaryUrl": "https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.html",
             "reportedDistricts": sum(row["total"] > 0 for row in results.values()),
             "calledDistricts": status["called"], "countingDistricts": status["counting"],
+            "unreportedDistricts": [key for key, row in sorted(results.items()) if row["total"] == 0],
+            "uncalledDistricts": [key for key, row in sorted(results.items()) if row["status"] == "counting"],
             "unmatchedFacilities": len(valid_facilities) - len(assigned),
-            "note": "Unofficial preliminary vote totals retrieved 5 November 2026. Zero-vote districts have no displayed margin. Race calls and reporting estimates may change; no automatic refresh.",
+            "note": f"Unofficial preliminary vote totals retrieved {snapshot}. Zero-vote districts have no displayed margin. Race calls and reporting estimates may change; no automatic refresh.",
         },
         "districts": sorted(districts), "facilities": assigned,
     }
@@ -118,6 +123,9 @@ def main(results_path, processed_dir):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("Usage: python3 scripts/build_2026_house_votes.py RESULTS.csv PROCESSED_BOUNDARIES_DIR")
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("results", type=Path)
+    parser.add_argument("processed_dir", type=Path)
+    parser.add_argument("--snapshot", type=date.fromisoformat, required=True, help="Retrieval date: YYYY-MM-DD")
+    args = parser.parse_args()
+    main(args.results, args.processed_dir, args.snapshot.strftime("%-d %B %Y"))

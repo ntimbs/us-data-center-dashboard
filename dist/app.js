@@ -58,7 +58,7 @@
   };
   const house2026Config = {
     title: "2026 U.S. House vote by congressional district",
-    insight: ["House voting is community context", "Colors show the Democratic minus Republican share of all reported House votes. Results are preliminary and were retrieved on 5 November 2026; four districts have no reported votes. House voting does not measure views about data centers."],
+    insight: ["House voting is community context", "Colors show the Democratic minus Republican share of all reported House votes. Results are preliminary and were retrieved on 10 December 2026; FL-10 has no reported vote total. House voting does not measure views about data centers."],
     source: "Polling Desk, using civicAPI results; U.S. Census Bureau district boundaries.",
     sourceUrl: "https://polling-desk.com/house-districts",
     categories: houseVoteCategories
@@ -69,7 +69,7 @@
     status: {
       title: "Operating status",
       insight: ["Project status is the outcome anchor", "Use proposed, development, operating, suspended, and cancelled records to define comparison groups. Preserve the snapshot date before modeling transitions."],
-      source: "FracTracker U.S. Data Centers Tracker, 27 October 2026 facility inventory; reported project-status field.",
+      source: "FracTracker U.S. Data Centers Tracker, facility inventory retrieved 10 December 2026 (latest record update: 27 October 2026); reported project-status field.",
       sourceUrl: "https://experience.arcgis.com/experience/5a4d072ad01449bba5698a80103fb909",
       categories: [
         ["Operating", "#2dd4bf"], ["Development", "#60a5fa"], ["Expanding", "#a78bfa"],
@@ -80,7 +80,7 @@
     capacity: {
       title: "Reported MW capacity",
       insight: ["Capacity coverage is incomplete", "Point size and color use reported MW or the midpoint of a reported range. Unknown values remain visible and are never converted to zero."],
-      source: "FracTracker U.S. Data Centers Tracker, 27 October 2026 facility inventory; reported MW capacity field.",
+      source: "FracTracker U.S. Data Centers Tracker, facility inventory retrieved 10 December 2026 (latest record update: 27 October 2026); reported MW capacity field.",
       sourceUrl: "https://experience.arcgis.com/experience/5a4d072ad01449bba5698a80103fb909",
       categories: [["Mega campus (1,000+ MW)", "#7c3aed"], ["Hyperscale (100-999 MW)", "#2563eb"], ["Large (51-99 MW)", "#0891b2"], ["Medium (11-50 MW)", "#14b8a6"], ["Small (0-10 MW)", "#84cc16"], ["Unknown", "#64748b"]],
       key: f => f.capacity || "Unknown"
@@ -88,7 +88,7 @@
     power: {
       title: "Reported power source",
       insight: ["Reported sourcing is sparse", "Power categories describe source text and announced arrangements. They do not identify the hourly delivered mix or prove a physical grid connection."],
-      source: "FracTracker U.S. Data Centers Tracker, 27 October 2026 facility inventory; reported power-source field.",
+      source: "FracTracker U.S. Data Centers Tracker, facility inventory retrieved 10 December 2026 (latest record update: 27 October 2026); reported power-source field.",
       sourceUrl: "https://experience.arcgis.com/experience/5a4d072ad01449bba5698a80103fb909",
       categories: [["Grid", "#60a5fa"], ["Natural gas", "#f59e0b"], ["Renewable", "#22c55e"], ["Nuclear", "#a78bfa"], ["Mixed", "#f97316"], ["Other fossil", "#ef4444"], ["Storage or fuel cell", "#06b6d4"], ["Other", "#94a3b8"], ["Unknown", "#475569"]],
       key: f => f.power || "Unknown"
@@ -336,7 +336,7 @@
   }
 
   async function voteJson(path) {
-    const response = await fetch(`votes/${path}`);
+    const response = await fetch(`votes/${path}?v=20261210`);
     if (!response.ok) throw new Error(`Could not load ${path}`);
     return response.json();
   }
@@ -390,7 +390,7 @@
         <div class="detail-top"><div><span class="eyebrow">2026 U.S. House district · preliminary</span><h2>${escapeHtml(id)}</h2><p class="detail-location">${fmt.format(count)} selected data ${count === 1 ? "center" : "centers"} in this district</p></div><button class="close-detail" type="button" aria-label="Close district details">×</button></div>
         <span class="phase-pill">${escapeHtml(lead)}</span>
         ${detailSection("House votes reported", [detailItem("Democratic candidates", row[3] ? row[1] : null), detailItem("Republican candidates", row[3] ? row[2] : null), detailItem("Other candidates", row[3] ? row[3] - row[1] - row[2] : null), detailItem("All candidates", row[3] || null), detailItem("Race status", status), detailItem("Winner or leader", row[8]), detailItem("Estimated reporting", row[7] == null ? null : `${row[7]}%`)])}
-        <p class="policy-note">Unofficial results retrieved 5 November 2026; totals and race calls may change. Margin is (Democratic − Republican votes) ÷ all reported House votes. Facility count uses the 120th district boundary, except Missouri, where the unchanged 119th boundary applies. Voting does not indicate a position on data centers.</p>
+        <p class="policy-note">Unofficial results retrieved 10 December 2026; totals and race calls may change. Margin is (Democratic − Republican votes) ÷ all reported House votes. Facility counts use Census 120th district boundaries, including the corrected Missouri release of 10 November 2026. Voting does not indicate a position on data centers.</p>
         <p class="policy-note">Results: <a href="${escapeHtml(row[10])}" target="_blank" rel="noopener">Polling Desk / civicAPI</a> · Boundaries: <a href="https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.html" target="_blank" rel="noopener">U.S. Census Bureau</a>.</p>
       </div>`;
     } else {
@@ -554,7 +554,7 @@
       const categories = activeVoteCategories();
       const year = house2026Active() ? "2026 U.S. House" : "2024 presidential";
       const source = house2026Active()
-        ? `<p class="policy-note">Unofficial results retrieved 5 November 2026. House votes may change as counting continues. Four districts currently have no reported votes. The 120th Congress boundaries apply except in Missouri, which used its unchanged 119th Congress map. Voting does not measure views about data centers.</p><p class="policy-note">Results: <a href="https://polling-desk.com/house-districts" target="_blank" rel="noopener">Polling Desk / civicAPI</a> · Boundaries: <a href="https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.html" target="_blank" rel="noopener">U.S. Census Bureau</a>.</p>`
+        ? `<p class="policy-note">Unofficial results retrieved 10 December 2026. House votes may change as counting continues. FL-10 has no reported vote total; LA-05 and LA-06 remain uncalled in the source. Census 120th Congress boundaries include the corrected Missouri release, which retains the 2024 plan. Voting does not measure views about data centers.</p><p class="policy-note">Results: <a href="https://polling-desk.com/house-districts" target="_blank" rel="noopener">Polling Desk / civicAPI</a> · Boundaries: <a href="https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.html" target="_blank" rel="noopener">U.S. Census Bureau</a>.</p>`
         : `<p class="policy-note">Counts reflect current facility filters. Each facility point is assigned to a 119th congressional district; points outside mapped boundaries are listed separately. Voting does not measure views about data centers.</p><p class="policy-note">Results: <a href="${districtConfig.sourceUrl}" target="_blank" rel="noopener">2024 Pres by CD</a> · Boundaries: <a href="https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.119th_Congress.html" target="_blank" rel="noopener">U.S. Census Bureau</a>.</p>`;
       els.detailPanel.innerHTML = `<div class="detail-content">
         <div class="detail-top"><div><span class="eyebrow">${year} district vote · ${escapeHtml(state.abbr)}</span><h2>${escapeHtml(state.name)}</h2><p class="detail-location">${fmt.format(matched)} of ${fmt.format(filtered.length)} selected data centers ${house2026Active() ? "in districts with reported votes" : "matched to a district"}</p></div><button class="close-detail" type="button" aria-label="Close state vote details">×</button></div>
@@ -903,7 +903,7 @@
       const where = els.stateFilter.value ? ` in ${els.stateFilter.value}` : " nationally";
       els.coverageLine.textContent = summary
         ? house2026Active()
-          ? `${fmt.format(activeDistrictData().meta.reportedDistricts)} of 435 districts have reported 2026 House votes as of 5 November 2026. ${fmt.format(summary.matched)} of ${fmt.format(count)} selected facility points${where} are in a district with reported votes; ${fmt.format(summary.unreported)} ${summary.unreported === 1 ? "is" : "are"} in districts without reported votes and ${fmt.format(summary.unmatched)} ${summary.unmatched === 1 ? "is" : "are"} outside mapped boundaries. Results are unofficial and may change. House voting does not measure data-center opposition.`
+          ? `${fmt.format(activeDistrictData().meta.reportedDistricts)} of 435 districts have reported 2026 House votes as of 10 December 2026. ${fmt.format(summary.matched)} of ${fmt.format(count)} selected facility points${where} are in a district with reported votes; ${fmt.format(summary.unreported)} ${summary.unreported === 1 ? "is" : "are"} in districts without reported votes and ${fmt.format(summary.unmatched)} ${summary.unmatched === 1 ? "is" : "are"} outside mapped boundaries. Results are unofficial and may change. House voting does not measure data-center opposition.`
           : `${fmt.format(districtData.districts.length)} congressional districts use 2024 presidential results and 119th Congress boundaries. ${fmt.format(summary.matched)} of ${fmt.format(count)} selected facility points${where} match a district; ${fmt.format(summary.unmatched)} are outside the mapped boundary. Presidential voting does not measure data-center opposition.`
         : house2026Active() ? "Loading preliminary 2026 House district results…" : "Loading 2024 congressional district results…";
     } else if (votesActive()) {
@@ -953,7 +953,7 @@
         ? activeVoteCategories().map(([label, color], index) => `<div class="bar-row"><span title="${escapeHtml(label)}">${escapeHtml(label)}</span><div class="bar-track"><div class="bar-fill" style="width:${counts[index] / max * 100}%;background:${color}"></div></div><strong>${fmt.format(counts[index])}</strong></div>`).join("")
           + (house2026Active() ? `<div class="bar-row"><span title="District without reported votes">No vote total</span><div class="bar-track"><div class="bar-fill" style="width:${unreported / max * 100}%;background:#64748b"></div></div><strong>${fmt.format(unreported)}</strong></div>` : "")
           + `<div class="bar-row"><span title="Outside mapped district">Outside district</span><div class="bar-track"><div class="bar-fill" style="width:${unmatched / max * 100}%;background:#64748b"></div></div><strong>${fmt.format(unmatched)}</strong></div>`
-          + `<p class="chart-note">${house2026Active() ? "Selected facility points use Census 120th districts, except Missouri's unchanged 119th map. Categories show the Democratic–Republican margin as a share of reported House votes. Results are preliminary as of 5 November 2026." : "Selected facility points are assigned to Census 119th congressional districts. Categories show the Harris–Trump margin as a share of all presidential votes."}</p>`
+          + `<p class="chart-note">${house2026Active() ? "Selected facility points use Census 120th districts, including the corrected Missouri file. Categories show the Democratic–Republican margin as a share of reported House votes. Results are preliminary as of 10 December 2026." : "Selected facility points are assigned to Census 119th congressional districts. Categories show the Harris–Trump margin as a share of all presidential votes."}</p>`
         : `<p class="chart-empty">Loading congressional district results…</p>`;
       return;
     }
@@ -1041,10 +1041,10 @@
       els.insightSource.textContent = `Data source: ${cfg.source}`;
     }
     if (districtActive()) els.insightSource.innerHTML = house2026Active()
-      ? `Results: <a href="https://polling-desk.com/house-districts" target="_blank" rel="noopener">Polling Desk / civicAPI, retrieved 5 November 2026</a> · Boundaries: <a href="https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.html" target="_blank" rel="noopener">U.S. Census Bureau, 120th Congress (Missouri: unchanged 119th)</a>.`
+      ? `Results: <a href="https://polling-desk.com/house-districts" target="_blank" rel="noopener">Polling Desk / civicAPI, retrieved 10 December 2026</a> · Boundaries: <a href="https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.html" target="_blank" rel="noopener">U.S. Census Bureau, 120th Congress (corrected Missouri release)</a>.`
       : `Results: <a href="${districtConfig.sourceUrl}" target="_blank" rel="noopener">2024 Pres by CD, curated by Drew Savicki</a> · Boundaries: <a href="https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.119th_Congress.html" target="_blank" rel="noopener">U.S. Census Bureau, 119th Congress</a>.`;
     if (votesActive()) {
-      els.legend.innerHTML = activeVoteCategories().map(([label, color]) => `<div class="legend-item"><span class="legend-swatch state-swatch" style="background:${color}"></span><span>${escapeHtml(label)}</span></div>`).join("") + (house2026Active() ? `<div class="legend-item"><span class="legend-swatch state-swatch" style="background:#64748b"></span><span>No reported votes</span></div>` : "") + `<div class="legend-note">${house2026Active() ? "Democratic minus Republican share of reported House votes; preliminary as of 5 November 2026." : "Harris minus Trump as a share of all votes."} ${districtActive() ? "Choose a state for its facility counts or click a district for vote totals." : "Click a state for its facility counts or a precinct for vote totals."}<br><span class="vote-facility-key"></span> Data centers</div>`;
+      els.legend.innerHTML = activeVoteCategories().map(([label, color]) => `<div class="legend-item"><span class="legend-swatch state-swatch" style="background:${color}"></span><span>${escapeHtml(label)}</span></div>`).join("") + (house2026Active() ? `<div class="legend-item"><span class="legend-swatch state-swatch" style="background:#64748b"></span><span>No reported votes</span></div>` : "") + `<div class="legend-note">${house2026Active() ? "Democratic minus Republican share of reported House votes; preliminary as of 10 December 2026." : "Harris minus Trump as a share of all votes."} ${districtActive() ? "Choose a state for its facility counts or click a district for vote totals." : "Click a state for its facility counts or a precinct for vote totals."}<br><span class="vote-facility-key"></span> Data centers</div>`;
     } else if (currentView === "cost") {
       els.legend.innerHTML = costBins.map((bin, index) => `<div class="legend-item"><span class="legend-swatch state-swatch" style="background:${costColors[index]}"></span><span>${escapeHtml(bin.label)}</span></div>`).join("") + `<div class="legend-item"><span class="legend-swatch state-swatch" style="background:#172938"></span><span>Unavailable</span></div><div class="legend-note">2024 state industrial average.<br>Facilities are pale context points.</div>`;
     } else if (currentView === "policy") {

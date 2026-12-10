@@ -29,6 +29,7 @@ def main():
     assert len({s["id"] for s in sources}) == len(sources), "Duplicate source IDs"
     raw = (ROOT / "dist/dashboard-data.js").read_text()
     dashboard = json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
+    house = json.loads((ROOT / "dist/votes/house-2026.json").read_text())
     bills = sorted(
         [dict(state=s["abbr"], **b) for s in dashboard["states"] for b in s["bills"]],
         key=lambda b: (b["state"], b["year"] or 0, b["bill"]),
@@ -55,7 +56,7 @@ def main():
         "# Sources",
         "[Repository overview](README.md) · [Searchable source directory](https://ntimbs.github.io/us-data-center-dashboard/sources/)",
         f"The {len(sources)} source entries below cover the published national facility, U.S. hexagon, and Virginia county views. Each entry identifies the publisher, the snapshot used, its contribution to the dashboard, and the original source links.",
-        "Facility inventory: **27 October 2026**. Spatial and policy context reviewed: **8 October 2026**. Preliminary 2026 House results retrieved: **5 November 2026**. Source websites may show newer data; these dates describe the versions used by the dashboard.",
+        f"Facility inventory retrieved: **{dashboard['meta']['facilitySnapshot']}**. Spatial and policy context reviewed: **{dashboard['meta']['contextSnapshot']}**. Preliminary 2026 House results retrieved: **{house['meta']['snapshot']}**. Source websites may show newer data; these dates describe the versions used by the dashboard.",
         "[Source links CSV](dist/sources/source-links.csv) · [Legislative source register CSV](dist/sources/legislation-sources.csv)",
         "**Publicly accessible does not mean openly licensed.** Sources include public-domain data, open licenses, noncommercial restrictions, and files whose exact reuse terms remain unverified. Each entry below records the evidence reviewed. See the [coverage, link, and licensing audit](SOURCE_AUDIT.md) and [individual URL check results](dist/sources/link-checks.csv). Link checks are a dated snapshot, not a guarantee of continued access.",
     ]
@@ -141,7 +142,7 @@ def main():
       <div class="institutional-logos"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
     </div>
     <div class="snapshot-grid" aria-label="Data snapshots">
-      <div><span>Facility inventory</span><strong>27 October 2026</strong></div><div><span>Spatial &amp; policy context reviewed</span><strong>8 October 2026</strong></div><div><span>2026 House results</span><strong>5 November 2026 · preliminary</strong></div>
+      <div><span>Facility inventory retrieved</span><strong>{escape(dashboard['meta']['facilitySnapshot'])}</strong></div><div><span>Spatial &amp; policy context reviewed</span><strong>{escape(dashboard['meta']['contextSnapshot'])}</strong></div><div><span>2026 House results</span><strong>{escape(house['meta']['snapshot'])} · preliminary</strong></div>
     </div>
     <p class="scope-note">This directory covers the sources used in the published dashboard. Source websites may now show newer data. Dates below describe the versions used here; adding this directory does not refresh the maps. Original record-level references remain with their source providers. The bill register below also exposes the individual links already used in this dashboard.</p>
     <section class="methods-note" aria-labelledby="auditTitle"><h2 id="auditTitle">Access and reuse</h2><p>These sources are not all openly licensed. The collection includes public-domain and openly licensed data, noncommercial restrictions, and sources whose exact reuse terms remain unverified. Each source card records its reuse status and supporting terms.</p><p>Reviewed {escape(catalog['reviewed'])}. Some providers block automated link checks; those links remain unverified. Read the <a href="https://github.com/ntimbs/us-data-center-dashboard/blob/main/SOURCE_AUDIT.md">coverage, link, and licensing audit</a> or <a href="link-checks.csv" download>download individual URL check results (CSV)</a>.</p></section>

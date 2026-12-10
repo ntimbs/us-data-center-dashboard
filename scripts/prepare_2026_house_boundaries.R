@@ -12,14 +12,13 @@ abbr <- c("AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID"
 by_fips <- setNames(abbr, fips)
 
 read_state <- function(fips_code) {
-  # Census cautions that its 2026 Missouri shapefile still depicts a rejected
-  # plan. Missouri used its unchanged 119th Congress map in the 2026 election.
-  old_missouri <- fips_code == "29"
-  file <- if (old_missouri) "tl_2024_29_cd119.zip" else sprintf("tl_2026_%s_cd120.zip", fips_code)
+  # Use the corrected Missouri CD120 file released 10 November 2026.
+  # It depicts the unchanged 2024 plan used for the 2026 election.
+  file <- sprintf("tl_2026_%s_cd120.zip", fips_code)
   path <- file.path(zip_dir, file)
   if (!file.exists(path)) stop(paste("Missing Census shapefile:", path))
   data <- st_read(paste0("/vsizip/", normalizePath(path)), quiet = TRUE)
-  number <- if (old_missouri) data$CD119FP else data$CD120FP
+  number <- data$CD120FP
   valid <- grepl("^[0-9]{2}$", number)
   data <- data[valid, ]
   number <- number[valid]

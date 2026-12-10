@@ -4,9 +4,9 @@ The UVA National Security Institute’s U.S. Data Center Ecosystem Tracker maps 
 
 **[Live dashboard](https://ntimbs.github.io/us-data-center-dashboard/)** · **[Sources](SOURCES.md)** · [Source audit](SOURCE_AUDIT.md)
 
-[![National dashboard showing 1,730 data-center records, map themes, summary metrics, and timeline filters.](docs/images/dashboard-national.jpg)](https://ntimbs.github.io/us-data-center-dashboard/)
+[![National dashboard showing 1,733 data-center records, map themes, summary metrics, and timeline filters.](docs/images/dashboard-national.jpg)](https://ntimbs.github.io/us-data-center-dashboard/)
 
-*National facility view, captured 10 December 2026. Facility inventory: 27 October 2026. Click the image to explore the dashboard.*
+*National facility view, captured 10 December 2026. Inventory retrieved 10 December 2026; latest source record update: 27 October 2026. Click the image to explore the dashboard.*
 
 ## Start here
 
@@ -33,11 +33,17 @@ The timeline offers an inventory-added basis and an online/active basis. The lat
 
 ### Facility inventory refresh
 
-The facility layer uses `Data_Centers_Database_102726.xlsx` (`DB_Output_V2`) from the [FracTracker U.S. Data Centers Tracker](https://experience.arcgis.com/experience/5a4d072ad01449bba5698a80103fb909). The 27 October 2026 workbook contains 1,730 facility records. This update retains IDs for all 1,708 facilities in the prior snapshot and adds 22 records. The national, 50 km and 100 km hexagon, Virginia county, and congressional district facility counts have been refreshed. The workbook is a local input and is not committed; the dashboard publishes the processed facility records and aggregates.
+The facility layer uses the [FracTracker U.S. Data Centers Tracker inventory](https://docs.google.com/spreadsheets/d/1JJ6kcVo-NjlAYtznwHOki2DVl4WWV6lhy-eXhFCdKKU/edit?gid=386766486), exported as `Data_Centers_Database_121026.xlsx` (`DB_Output_V2`) on **10 December 2026**. It contains **1,733 facility records**: all 1,730 previous IDs are retained, three records are added, and nine existing source rows have changes (six affect fields published here). The latest record-update date in the source is **27 October 2026**; December 10 is the retrieval date. The national, 50 km and 100 km hexagon, Virginia county, and congressional district facility counts and capacity summaries have been rebuilt. Virginia remains at 466 facilities. Raw downloads stay local; the dashboard publishes processed records and aggregates.
 
-Grid proximity and other facility-specific spatial analysis for new records has not yet been rebuilt. County, state, resource, policy, and opposition context uses the 8 October 2026 spatial snapshot; new records receive the available county and state context. District assignments use 2024 Census 119th congressional district boundaries. Four facility points have no assignment within their stated state's district boundaries and remain in the unassigned category.
+Grid proximity and other facility-specific spatial analysis for new or relocated records has not been rebuilt. County, state, resource, policy, and opposition context retains the **8 October 2026** spatial snapshot. New records receive the available county and state context. The presidential layer uses Census 119th congressional district boundaries, with four facility points unassigned within their stated states. See the [December refresh record](docs/data-refresh-2026-12-10.md) for source hashes, changes, and validation.
 
-To repeat this refresh from the local workspace, keep the baseline workbook and GeoPackage at the paths used by `scripts/refresh_facilities.py`, download and extract the [Census district boundaries](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_cd119_500k.zip), then run `python3 scripts/refresh_facilities.py ../Data_Centers_Database_102726.xlsx PATH/TO/cb_2024_us_cd119_500k.shp`. The script uses `openpyxl` and R's `sf` package and updates the committed `dist` datasets.
+To repeat the facility refresh, keep the previous source workbook and the context inputs at the paths used by `scripts/refresh_facilities.py` and `scripts/assign_facility_geographies.R`. Download and extract the [Census 119th district boundaries](https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_cd119_500k.zip), then run:
+
+```sh
+python3 scripts/refresh_facilities.py NEW_WORKBOOK.xlsx PATH/TO/cb_2024_us_cd119_500k.shp --previous-workbook PREVIOUS_WORKBOOK.xlsx --snapshot YYYY-MM-DD
+```
+
+The script requires `openpyxl` and R's `sf` package. It matches IDs against the currently published inventory and compares changes with the previous workbook, preserving existing contextual enrichment for unchanged locations. Rebuild House assignments next, update displayed retrieval dates and catalogue notes, then run `python3 scripts/build_sources.py` and `python3 scripts/validate_data.py` before publishing.
 
 ### 2024 presidential precinct vote layer
 
@@ -53,8 +59,17 @@ The committed `dist/votes/districts.json` is a simplified display layer with the
 
 ### 2026 U.S. House congressional district vote layer
 
-Choose **Opposition → 2026 U.S. House vote by congressional district** to compare data-center locations with the reported Democratic minus Republican margin in each House race. The margin divides the difference by votes for all candidates. Click a state for facility counts by margin category or a district for vote totals, race status, and reporting estimate. This layer is a **preliminary snapshot retrieved 5 November 2026**, two days after the election; it does not update automatically. The [Polling Desk House district CSV](https://polling-desk.com/house-districts.csv), using [civicAPI](https://civicapi.org/) results, includes 435 races. Four districts had no reported vote totals in this snapshot and are shown without a vote margin. Race calls and totals may change before state certification. Voting is political context, not evidence of support for or opposition to data centers.
+Choose **Opposition → 2026 U.S. House vote by congressional district** to compare data-center locations with the Democratic minus Republican margin as a share of all reported candidate votes. Select a state for facility counts by margin category or a district for vote totals, race status, and estimated reporting.
 
-The map uses [Census Bureau 120th Congress TIGER/Line district shapefiles](https://www2.census.gov/geo/tiger/TIGER2026/CD/) for 49 states. The [Census Bureau notes](https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.html) that its 2026 Missouri file still shows a plan that was not used in the election; Missouri instead uses its unchanged [119th Congress shapefile](https://www2.census.gov/geo/tiger/TIGER2024/CD/tl_2024_29_cd119.zip). The derived display geometry and facility assignments are committed in `dist/votes/house-2026.json`; source downloads are not. The 2026 boundaries assign 1,728 of the current 1,730 facility points, with two outside the mapped districts for their stated states.
+This is an **unofficial preliminary snapshot retrieved 10 December 2026**, with no automatic refresh. The [Polling Desk CSV](https://polling-desk.com/house-districts.csv), using [civicAPI](https://civicapi.org/) results, contains 435 races: **434 have vote totals, 433 are called, and LA-05 and LA-06 remain marked counting**. FL-10 is marked called but has no vote total, so it has no displayed margin. A race call or a 100% reporting estimate does not establish certification. Voting is political context, not evidence of views about data centers.
 
-To rebuild the layer, download the House CSV and all 2026 state `tl_2026_XX_cd120.zip` files except Missouri into one directory, and add `tl_2024_29_cd119.zip` for Missouri. Write the current dashboard facility IDs, state abbreviations, longitude, and latitude to a CSV with columns `id,state,lon,lat`. Run `Rscript scripts/prepare_2026_house_boundaries.R ZIPS_DIR POINTS.csv PROCESSED_DIR`, then `python3 scripts/build_2026_house_votes.py RESULTS.csv PROCESSED_DIR`. The R script requires `sf`; the Python script uses the standard library. Record a new snapshot date and review zero-vote districts before publishing refreshed results.
+The map uses [Census 120th Congress TIGER/Line files](https://www2.census.gov/geo/tiger/TIGER2026/CD/) for all 50 states, including the corrected [Missouri file](https://www2.census.gov/geo/tiger/TIGER2026/CD/tl_2026_29_cd120.zip). [Census reports](https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.html) that Missouri's products were corrected on 10 November 2026 to retain the plan used in 2024. These boundaries assign **1,731 of 1,733 facilities**; two remain outside the mapped districts for their stated states. Display geometry and assignments are stored in `dist/votes/house-2026.json`.
+
+To rebuild, download the House CSV and all 50 `tl_2026_XX_cd120.zip` files into one directory. Use the corrected Missouri release dated 10 November 2026 or later. Export current facility IDs, state abbreviations, longitude, and latitude as `id,state,lon,lat`, then run:
+
+```sh
+Rscript scripts/prepare_2026_house_boundaries.R ZIPS_DIR POINTS.csv PROCESSED_DIR
+python3 scripts/build_2026_house_votes.py RESULTS.csv PROCESSED_DIR --snapshot YYYY-MM-DD
+```
+
+The R script requires `sf`; the Python script uses the standard library. Review uncalled and zero-vote districts, update the date labels and source catalogue, rebuild the source directory, and validate all data before publishing.
