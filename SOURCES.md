@@ -317,17 +317,17 @@ Uses the project’s geocoded FracTracker local-action workbook. A county action
 
 - [FracTracker data and local-action sources](https://fractracker.org/data-centers/)
 
-### Student local opposition and restriction research
+### NSI local opposition and restriction research
 
-**Publisher:** Student research team; source publications credited per record
+**Publisher:** University of Virginia National Security Institute (NSI); source publications credited per record
 
 **Version / snapshot:** DC_Opposition_Master.xlsx; imported 10 December 2026
 
 **Used for:** 879 source-linked research records across 48 states in the Local opposition explorer; reviewed project evidence and same-county context in facility cards.
 
-Separate research collection, with 98 candidate additions identified by place/source-link comparison against existing layers. Three records have a documented, scoped source check; remaining records retain unverified research status. Recovered 448 missing county labels from the October 8 geography layer; one additional county assigned in a source review. Current legal status is not inferred from an Enacted label or older expiration dates. Unverified intensity, organization, project-name and concern classifications are omitted. Existing aggregate counts and facility inventory flags are not overwritten.
+NSI opposition research collection, with 98 candidate additions identified by place/source-link comparison against existing layers. Three records have a documented, scoped source check; remaining records retain unverified research status. Recovered 448 missing county labels from the October 8 geography layer; one additional county assigned in a source review. Current legal status is not inferred from an Enacted label or older expiration dates. Unverified intensity, organization, project-name and concern classifications are omitted. Existing aggregate counts and facility inventory flags are not overwritten.
 
-**Reuse: Contributed research; underlying source terms apply.** Student research was supplied for inclusion in this dashboard. Attribution is retained for the team and each underlying source; no blanket open-data license is asserted. FracTracker context carries its noncommercial sharing terms. The existing opposition tracker is credited under CC BY 4.0. The original workbook and inferred organization/venue tables are not redistributed.
+**Reuse: NSI project research; underlying source terms apply.** This collection forms part of NSI’s data-center research project. Attribution is retained for each underlying source; no blanket open-data license is asserted. FracTracker context carries its noncommercial sharing terms. The existing opposition tracker is credited under CC BY 4.0. The original workbook and inferred organization/venue tables are not redistributed.
 
 - [Browse records and original source links](dist/sources/../opposition/)
 - [Processed research data and provenance](dist/sources/../opposition/data.json)

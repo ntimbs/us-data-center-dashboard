@@ -1,4 +1,4 @@
-"""Import student research without treating inferred labels as verified evidence.
+"""Import NSI opposition research without treating inferred labels as verified evidence.
 
 Requires openpyxl only when importing the workbook. Existing geographic context
 is read from the local October 8 GeoPackage. Public output is reproducible from
@@ -118,7 +118,7 @@ def build(workbook, snapshot, context):
         matching_places = existing_places[key]
         counties = {r["county_name"] for r in candidates if r.get("county_name")}
         county = raw["county"] or None
-        county_basis = "Reported in student workbook" if county else "Unresolved"
+        county_basis = "Reported in research workbook" if county else "Unresolved"
         if not county and len(counties) == 1:
             county = next(iter(counties))
             county_basis = "Inherited from an unambiguous same-state jurisdiction in the October 8 context layer"
@@ -180,7 +180,7 @@ def build(workbook, snapshot, context):
         "recoveredCounty": sum(e["countyBasis"].startswith("Inherited") for e in events),
         "missingDate": sum(not e["eventDate"] for e in events),
         "sourceChecked": sum(bool(e["reviewedAt"]) for e in events),
-        "credit": "Student research team, DC Opposition Master; underlying sources credited on each record. Geographic context: FracTracker Alliance. Existing opposition references: Cam Acosta, George Ingebretsen and community contributors (CC BY 4.0).",
+        "credit": "University of Virginia National Security Institute (NSI), local opposition research; underlying sources credited on each record. Geographic context: FracTracker Alliance. Existing opposition references: Cam Acosta, George Ingebretsen and community contributors (CC BY 4.0).",
         "coverage": "A research collection of reported local actions, not a census of opposition or an opinion survey. No record means coverage is unknown. Existing map aggregates retain their October 8 context; these records are not added to them.",
         "excludedFields": ["Intensity scores", "Inferred organizations and meeting venues", "Unverified project names and concern tags", "Automated key-pattern claims"],
     }

@@ -6,7 +6,7 @@
   const { filterEvents, sortEvents, toCsv } = window.OppositionModel;
   let data;
   try {
-    const response = await fetch("data.json");
+    const response = await fetch("data.json?v=2");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     data = await response.json();
   } catch (error) {
@@ -117,7 +117,7 @@
       <h3>Facility connection & geography</h3><p>${esc(e.scope)}</p>${e.facilityLinks.length ? `<ul>${e.facilityLinks.map(link => `<li><a href="../?facility=${encodeURIComponent(link.facilityId)}">${esc(facilities[link.facilityId].name)}</a><p>${esc(link.relationship)}. ${esc(link.basis)}</p></li>`).join("")}</ul>` : "<p>No verified project association is published for this record.</p>"}<p class="secondary">County: ${esc(e.countyBasis)}.</p>
       ${e.researchNotes ? `<details class="research-notes"><summary>Original research notes</summary><p>${esc(e.researchNotes)}</p></details>` : ""}
       <h3>Original source links</h3>${sourceList(e.sources)}${e.reviewSources.length ? `<h3>Sources used in this review</h3>${sourceList(e.reviewSources)}` : ""}
-      <h3>Record provenance</h3><p>Student research team · ${esc(meta.sourceWorkbook)} · 1_Events, row ${e.sourceRow}. Imported ${esc(displayDate(meta.importedAt))}.</p><p>${e.candidateAddition ? "No matching jurisdiction or source URL was found in the older opposition inputs. This is a candidate addition, not a confirmed new event." : "This place or a source URL also appears in the older opposition inputs. Shared references indicate possible overlap, not an independently confirmed duplicate."}</p>
+      <h3>Record provenance</h3><p>University of Virginia National Security Institute · ${esc(meta.sourceWorkbook)} · 1_Events, row ${e.sourceRow}. Imported ${esc(displayDate(meta.importedAt))}.</p><p>${e.candidateAddition ? "No matching jurisdiction or source URL was found in the older opposition inputs. This is a candidate addition, not a confirmed new event." : "This place or a source URL also appears in the older opposition inputs. Shared references indicate possible overlap, not an independently confirmed duplicate."}</p>
       <button id="copyRecord" type="button">Copy record link</button><span id="copyStatus" role="status"></span></div>`;
     $("closeRecord").addEventListener("click", () => $("recordDialog").close());
     $("copyRecord").addEventListener("click", async () => {

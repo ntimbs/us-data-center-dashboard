@@ -2,7 +2,7 @@
 
 Released 10 December 2026. [Explore the collection](https://ntimbs.github.io/us-data-center-dashboard/opposition/).
 
-The student-provided `DC_Opposition_Master.xlsx` adds a source-linked research collection to the dashboard. It is not a representative survey or a verified census of opposition. The original workbook is unchanged and is not distributed in this repository.
+The `DC_Opposition_Master.xlsx` workbook extends the University of Virginia National Security Institute’s opposition research with a source-linked collection in the dashboard. It is not a representative survey or a verified census of opposition. The original workbook is unchanged and is not distributed in this repository.
 
 ## Coverage and provenance
 
@@ -22,7 +22,7 @@ Workbook SHA-256: `25b7d38da1e7899978a1e8c202779446bbde6bcc10ff3a3cbd4c0c0b3352c
 
 The December 10 date records import and the individual reviews listed below. It does not certify every research record as current. The older geographic and opposition inputs retain their October 8 context snapshot.
 
-Student research team credit appears in the explorer and source catalogue. Each event retains its original source URLs, research notes, row number, and a separate review date and review scope when applicable. Source-specific reuse terms continue to apply. FracTracker Alliance supplies the older local-action geography; Cam Acosta, George Ingebretsen and community contributors supply the existing opposition tracker, credited under CC BY 4.0.
+The explorer and source catalogue identify this as a University of Virginia National Security Institute (NSI) project. Each event retains its original source URLs, research notes, row number, and a separate review date and review scope when applicable. Source-specific reuse terms continue to apply. FracTracker Alliance supplies the older local-action geography; Cam Acosta, George Ingebretsen and community contributors supply the existing opposition tracker, credited under CC BY 4.0.
 
 ## Reconciliation rules
 
