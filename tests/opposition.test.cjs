@@ -136,3 +136,38 @@ test('topic map handles all actions, multiple tags, tied leaders and multi-count
   assert.equal(model.leadingTopic({topics:{general:3}}),'general');
   assert.equal(model.leadingTopic({topics:{}}),'uncoded');
 });
+
+
+test('reviewed topics never fall back to unsupported or inaccessible workbook tags', () => {
+  const rows = model.filterEvents(events, {topicBasis:'reviewed'});
+  assert.equal(rows.length, 12);
+  assert.equal(model.filterEvents(events, {topicBasis:'reviewed', topic:'cost'}).length, 2);
+  const pwc = events.find(e=>e.id==='EVT_0819');
+  assert.ok(model.topicIds(pwc, 'workbook').includes('cost'));
+  assert.deepEqual(model.topicIds(pwc, 'reviewed'), ['land']);
+  const milton = events.find(e=>e.id==='EVT_0147');
+  assert.deepEqual(model.topicIds(milton, 'reviewed'), []);
+  assert.ok(!rows.includes(milton));
+  assert.equal(model.filterEvents(events, {topicBasis:'reviewed', state:'GA', topic:'cost'}).length, 1);
+  const csv = model.toCsv([pwc], meta.importedAt);
+  assert.ok(csv.includes('source_supported_topics'));
+  assert.ok(csv.includes('cost: not supported in reviewed material'));
+  assert.ok(csv.includes(pwc.topicReview.sources[0].url));
+});
+
+test('reviewed county topics and proposed-only priority remain independent from old tags and development', () => {
+  const {eventAssociations} = JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../dist/opposition/counties.json')));
+  const summary = model.topicSummary(events, eventAssociations, 'reviewed');
+  assert.equal(summary.mapped + summary.unmapped + summary.statewide, 12);
+  const pwc = summary.counties.get('51153');
+  assert.deepEqual(pwc.topics, {land:1});
+  const fulton = summary.counties.get('13121');
+  assert.equal(fulton.ids.length, 5);
+  assert.equal(fulton.topics.cost, 1);
+  assert.equal(model.filterEvents(events, {pipeline:'proposed'}).length, 283);
+  const developmentOnly = { ...events[0], proposedFacilityCount:0, pipelineFacilityCount:2 };
+  assert.equal(model.filterEvents([developmentOnly], {pipeline:'proposed'}).length, 0);
+  assert.equal(model.filterEvents([developmentOnly], {pipeline:'yes'}).length, 1);
+  const sorted = model.sortEvents(events, 'proposed');
+  assert.equal(sorted[0].id, 'EVT_0818');
+});

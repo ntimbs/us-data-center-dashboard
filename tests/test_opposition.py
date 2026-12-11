@@ -104,6 +104,41 @@ class PublishedResearch(unittest.TestCase):
         self.assertEqual(self.data["meta"]["statusReviewed"], 16)
         self.assertEqual(self.data["meta"]["inEffectReviewed"], 8)
 
+    def test_topic_review_provenance_and_scope(self):
+        reviewed = [e for e in self.events if e["topicReview"] and e["topicReview"]["outcome"] == "reviewed"]
+        self.assertEqual(len(reviewed), 12)
+        self.assertEqual(sum(bool(e["topicReview"]) for e in self.events), 16)
+        self.assertEqual(self.data["meta"]["sourceChecked"], 17)
+        self.assertEqual(self.data["meta"]["statusReviewed"], 16)
+        for e in reviewed:
+            self.assertGreater(e["proposedFacilityCount"], 0)
+            r = e["topicReview"]
+            self.assertEqual(r["checkedAt"], "2026-12-11")
+            self.assertEqual({a["topic"] for a in r["originalAssessments"]}, set(e["workbookTopics"]["ids"]))
+            for f in r["findings"]:
+                self.assertTrue(f["basis"] and f["locator"])
+                for i in f["sourceIndexes"]:
+                    source = r["sources"][i]
+                    self.assertEqual(source["outcome"], "reviewed")
+                    self.assertIn(opposition.url_key(source["url"]), [opposition.url_key(u) for u in e["sources"]])
+        self.assertEqual(self.by_id["EVT_0819"]["topicReview"]["supportedIds"], ["land"])
+        self.assertEqual(self.by_id["EVT_0811"]["topicReview"]["supportedIds"], ["land"])
+        self.assertEqual(self.by_id["EVT_0147"]["topicReview"]["supportedIds"], [])
+        self.assertEqual(self.by_id["EVT_0147"]["topicReview"]["originalAssessments"][0]["outcome"], "unresolved")
+
+    def test_topic_queue_uses_only_proposed_facilities(self):
+        import csv
+        with (ROOT / "dist/opposition/topic-review-priorities.csv").open() as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual(len(rows), 283)
+        counts = [int(r["proposed_facility_count"]) for r in rows]
+        self.assertEqual(counts, sorted(counts, reverse=True))
+        self.assertEqual(rows[0]["event_id"], "EVT_0818")
+        self.assertEqual(counts[0], 65)
+        for e in self.events:
+            self.assertEqual(e["proposedFacilityCount"], len(set(e["proposedFacilityIds"])))
+            self.assertEqual(e["proposedFacilityIds"], [id for id in e["pipelineFacilityIds"] if self.data["facilities"][id]["phase"] == "Proposed"])
+
     def test_pipeline_counts_and_priority_queue(self):
         import csv
         with (ROOT / "dist/opposition/review-priorities.csv").open() as handle:

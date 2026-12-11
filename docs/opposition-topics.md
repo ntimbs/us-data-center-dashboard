@@ -19,6 +19,14 @@ The default county view includes all 595 moratorium records. When a county has s
 
 Old links using detailed statuses or `status=@current` retain their exact selection. A saved-filter option appears only when needed to represent that older link. New links use the short categories.
 
+## Source-supported topics
+
+The Main topics map now defaults to the first [dated source-review batch](topic-review-2026-12-11.md): 12 records across eight counties, checked on 11 December 2026. Four additional attempts remain unresolved because the original sources were inaccessible. The 12 records are a subset of 283 records in counties with Proposed facilities. Development records are excluded from this priority definition.
+
+Each finding identifies the topic, a short paraphrase, the source passage or page, and its original source link. Original tags are assessed as supported, replaced by specific topics, not supported in reviewed material, or unresolved. The workbook values remain unchanged. Unavailable or unreviewed records never fall back to workbook tags in the source-supported map. A source-supported regulatory theme is not proof of harm, public sentiment, or opposition to a particular facility.
+
+Use **Topic evidence → Original workbook tags** for the full collection below. Share links preserve `topicBasis=reviewed` or `topicBasis=workbook`; `pipeline=proposed` restricts county context to the Proposed phase. The source-supported map may be sparse because review coverage is limited, not because other counties lack opposition.
+
 ## Workbook topic mapping
 
 Topics come from `DC_Opposition_Master.xlsx`, `1_Events!N2:O880` (`framing_tags` and `framing_subtags`), imported on 11 December 2026. The workbook remains unchanged; SHA-256: `25b7d38da1e7899978a1e8c202779446bbde6bcc10ff3a3cbd4c0c0b3352c0ba`.
@@ -34,7 +42,7 @@ Topics come from `DC_Opposition_Master.xlsx`, `1_Events!N2:O880` (`framing_tags`
 
 These are the workbook's classifications, not independently verified concerns. The original codes and subtags are preserved, with workbook row provenance. A status review does not validate topic classification. General rules identifies records without a specific topic tag; it is not an additional substantive concern inferred from the record. No new keyword or source-URL classifier is applied. Source-checked concern tags remain in their own field and filter.
 
-The topic view starts with all 879 records, across all actions and statuses. A record may have several tags. Counts therefore overlap and must not be summed as unique events, people, projects, or measures of opposition intensity. The 446 specifically tagged records contribute 676 specific-topic assignments; 433 records have only the general code.
+The original-workbook setting includes all 879 records, across all actions and statuses. A record may have several tags. Counts therefore overlap and must not be summed as unique events, people, projects, or measures of opposition intensity. The 446 specifically tagged records contribute 676 specific-topic assignments; 433 records have only the general code.
 
 The default map chooses the most frequent specific topic among matching records in a county. It ignores the general code when any specific topic is available. Equal top counts display Mixed topics; the county panel shows all counts. Selecting an individual topic instead shades counties by matching record count (1, 2–4, or 5+). Filters, county selection, pagination, record links and CSV export share the same selection.
 

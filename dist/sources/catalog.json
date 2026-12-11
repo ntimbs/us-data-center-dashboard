@@ -607,9 +607,9 @@
       "category": "Policy & opposition",
       "title": "NSI local opposition and restriction research",
       "publisher": "University of Virginia National Security Institute (NSI); source publications credited per record",
-      "vintage": "DC_Opposition_Master.xlsx; imported 10 December 2026",
-      "use": "879 source-linked NSI research records across 48 states: county moratoria with six clear statuses, a Main topics map of six workbook classifications, and reviewed project relationships with facility context.",
-      "notes": "Sixteen of 595 moratorium records have a dated status review, including eight official-source in-effect findings; 17 records have a scoped source check overall. All 42 previously unmapped enacted-moratorium records are accounted for: 39 county-linked and three statewide. Two cities span multiple counties. Census relationships establish geographic context, not legal applicability. Original workbook claims are preserved separately from review findings. The priority queue uses Proposed and Development inventory phases; Development does not necessarily mean under construction. Workbook topic tags and subtags were imported on December 11 and are explicitly unverified. Topic counts overlap; the leading county topic uses the most frequent specific tag, with ties shown separately. Source-checked concerns remain separate. Intensity scores, inferred organizations and project names are omitted. Existing aggregate counts and facility inventory flags are not overwritten.",
+      "vintage": "DC_Opposition_Master.xlsx imported 10 December 2026; topic review 11 December 2026",
+      "use": "879 source-linked NSI records across 48 states; county moratoria, source-supported topics, original workbook classifications, and reviewed project relationships.",
+      "notes": "Sixteen of 595 moratorium records have a dated status review, including eight official-source in-effect findings; 17 records have a status or other scoped source check, excluding the separate topic-review fields. All 42 previously unmapped enacted-moratorium records are accounted for: 39 county-linked and three statewide. Two cities span multiple counties. Census relationships establish geographic context, not legal applicability. Original workbook claims are preserved separately from review findings. The status-review queue uses Proposed and Development inventory phases; Development does not necessarily mean under construction. Workbook topic tags and subtags were imported on December 11 and are explicitly unverified. Topic counts overlap; the leading county topic uses the most frequent specific tag, with ties shown separately. Source-checked concerns remain separate. Intensity scores, inferred organizations and project names are omitted. Existing aggregate counts and facility inventory flags are not overwritten. The first topic review supports topics for 12 records in eight counties, with four additional source-access attempts unresolved. The topic map defaults to source-supported findings; Original workbook tags remains available. The separate topic queue ranks 283 records in counties with Proposed facilities only. Original tags, findings, source passages, review dates and limitations are retained separately; a supported topic is a reported concern or regulatory theme, not proof of impact.",
       "links": [
         {
           "label": "Browse records and original source links",
@@ -654,6 +654,14 @@
         {
           "label": "Main opposition topics map",
           "url": "../opposition/?map=topics"
+        },
+        {
+          "label": "Dated topic findings and review limits",
+          "url": "https://github.com/ntimbs/us-data-center-dashboard/blob/main/docs/topic-review-2026-12-11.md"
+        },
+        {
+          "label": "Topic-review queue: counties with Proposed facilities",
+          "url": "../opposition/topic-review-priorities.csv"
         }
       ],
       "reuse": {

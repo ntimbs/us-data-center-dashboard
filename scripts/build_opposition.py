@@ -127,6 +127,7 @@ def build(workbook, snapshot, context, topics_imported_at=None):
     dashboard = read_js(SITE / "dist/dashboard-data.js")
     overrides = json.loads((SITE / "scripts/opposition-reviewed.json").read_text())
     status_reviews = json.loads((SITE / "scripts/opposition-status-reviewed.json").read_text())
+    topic_reviews = json.loads((SITE / "scripts/opposition-topics-reviewed.json").read_text())
     geography_reviews = json.loads((SITE / "scripts/opposition-geography-reviewed.json").read_text())["records"]
     by_place = defaultdict(list)
     existing_places, existing_urls = defaultdict(set), defaultdict(set)
@@ -177,6 +178,20 @@ def build(workbook, snapshot, context, topics_imported_at=None):
         }
         event.update(overrides.get(event["id"], {}))
         event["workbookTopics"] = workbook_topics(raw)
+        event["topicReview"] = topic_reviews.get(event["id"])
+        if event["topicReview"]:
+            review = event["topicReview"]
+            valid_topics = {t["id"] for t in TOPICS}
+            assert iso(review["checkedAt"]), "Topic review requires a date"
+            assert set(review["supportedIds"]) <= valid_topics
+            assert len(review["supportedIds"]) == len(set(review["supportedIds"]))
+            assert set(review["supportedIds"]) == {f["topic"] for f in review["findings"]}
+            assert (review["outcome"] == "reviewed") == bool(review["findings"])
+            assert {a["topic"] for a in review["originalAssessments"]} == set(event["workbookTopics"]["ids"])
+            assert all(url_key(s["url"]) in {url_key(u) for u in record_urls} for s in review["sources"])
+            for finding in review["findings"]:
+                assert finding["basis"] and finding["locator"] and finding["sourceIndexes"]
+                assert all(review["sources"][i]["outcome"] == "reviewed" for i in finding["sourceIndexes"])
         event["originalCounty"] = raw["county"] or None
         event["geographyReview"] = geography_reviews.get(event["id"])
         event["geographyScope"] = "statewide" if event["geographyReview"] and event["geographyReview"].get("scope") == "statewide" else "local"
@@ -200,6 +215,7 @@ def build(workbook, snapshot, context, topics_imported_at=None):
 
     assert set(overrides) <= {e["id"] for e in events}, "Override references missing event"
     assert set(status_reviews) <= {e["id"] for e in events}, "Status review references missing event"
+    assert set(topic_reviews) <= {e["id"] for e in events}, "Topic review references missing event"
     assert set(geography_reviews) <= {e["id"] for e in events}, "Geography review references missing event"
     by_id = {e["id"]: e for e in events}
     facilities = {f["id"]: {k: f[k] for k in ("id", "name", "state", "county", "city", "phase")} for f in dashboard["facilities"]}
@@ -215,6 +231,8 @@ def build(workbook, snapshot, context, topics_imported_at=None):
             assert e["reviewedAt"] and e["reviewSources"] and link["basis"]
         e["pipelineFacilityIds"] = sorted({id for c in e["counties"] for id in pipeline_counties[f"{e['state']}:{c['key']}"]})
         e["pipelineFacilityCount"] = len(e["pipelineFacilityIds"])
+        e["proposedFacilityIds"] = [id for id in e["pipelineFacilityIds"] if facilities[id]["phase"] == "Proposed"]
+        e["proposedFacilityCount"] = len(e["proposedFacilityIds"])
     county_events = defaultdict(list)
     direct_events = defaultdict(list)
     for e in events:
@@ -246,6 +264,12 @@ def build(workbook, snapshot, context, topics_imported_at=None):
         "topicsImportedAt": topics_imported_at or snapshot,
         "topicSource": "DC_Opposition_Master.xlsx, 1_Events!N:O (framing_tags and framing_subtags)",
         "topicCounts": {t["id"]: sum(t["id"] in e["workbookTopics"]["ids"] for e in events) for t in TOPICS},
+        "topicReviewAttempts": len(topic_reviews),
+        "topicsReviewed": sum(r["outcome"] == "reviewed" for r in topic_reviews.values()),
+        "topicsReviewedAt": max(r["checkedAt"] for r in topic_reviews.values()),
+        "topicPriorityRecords": sum(e["proposedFacilityCount"] > 0 for e in events),
+        "topicPriorityReviewed": sum(e["proposedFacilityCount"] > 0 and bool(e["topicReview"]) and e["topicReview"]["outcome"] == "reviewed" for e in events),
+        "reviewedTopicCounts": {t["id"]: sum(t["id"] in r["supportedIds"] for r in topic_reviews.values()) for t in TOPICS},
         "recoveredCounty": sum(e["countyBasis"].startswith("Inherited") for e in events),
         "missingDate": sum(not e["eventDate"] for e in events),
         "sourceChecked": sum(bool(e["reviewedAt"]) for e in events),
@@ -257,6 +281,12 @@ def build(workbook, snapshot, context, topics_imported_at=None):
     output.mkdir(exist_ok=True)
     (output / "data.json").write_text(json.dumps({"meta": meta, "events": events, "topics": TOPICS, "states": [{k: s[k] for k in ("abbr", "name", "path")} for s in dashboard["states"]], "facilities": facilities, "pipelineCounties": dict(pipeline_counties)}, ensure_ascii=False, separators=(",", ":")) + "\n")
     (output / "facility-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n")
+    with (output / "topic-review-priorities.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(["event_id", "jurisdiction", "state", "counties", "proposed_facility_count", "proposed_facility_ids", "workbook_topics", "topic_review_outcome", "topic_checked_at", "supported_topics", "original_tag_assessments", "scope_note", "follow_up", "original_source_urls"])
+        for e in sorted((e for e in events if e["proposedFacilityCount"]), key=lambda e: (-e["proposedFacilityCount"], e["state"], e["jurisdiction"], e["id"])):
+            r = e["topicReview"] or {}
+            writer.writerow(list(map(csv_safe, [e["id"], e["jurisdiction"], e["state"], " | ".join(c["name"] for c in e["counties"]), e["proposedFacilityCount"], " | ".join(e["proposedFacilityIds"]), " | ".join(e["workbookTopics"]["tags"]), r.get("outcome", "not reviewed"), r.get("checkedAt", ""), " | ".join(r.get("supportedIds", [])), " | ".join(a["topic"] + ": " + a["outcome"] for a in r.get("originalAssessments", [])), r.get("scopeNote", ""), r.get("followUp", "Read original sources; match evidence to this action before assigning topics"), " | ".join(e["sources"])])))
     with (output / "review-priorities.csv").open("w", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["event_id", "jurisdiction", "state", "counties", "pipeline_facility_count", "pipeline_facility_ids", "status_at_snapshot", "status_checked_at", "review_outcome", "next_step", "source_urls"])

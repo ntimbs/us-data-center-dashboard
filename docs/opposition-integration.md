@@ -18,7 +18,9 @@ The `DC_Opposition_Master.xlsx` workbook extends the University of Virginia Nati
 | Records without county labels | 81 |
 | Records without a map association, excluding statewide | 82 |
 | Reported date missing | 130 |
-| Records with a scoped source check | 17 |
+| Records with a status / other scoped source check (excluding separate topic reviews) | 17 |
+| Records with source-supported topic findings | 12 |
+| Additional topic checks unresolved | 4 |
 | Moratorium records with a dated status review | 16 |
 | Reviewed project associations | 2 |
 
@@ -48,21 +50,21 @@ The explorer and source catalogue identify this as a University of Virginia Nati
 | EVT_0048, Riverside; EVT_0132/0133, Griffin | Rule descriptions in the inferred project-name field are not published as facility names. | Internal consistency review of workbook fields; factual claims still await source checks. |
 | EVT_0665, Allentown | Suppressed the inferred direct-target association: the notes expressly exclude the Emaus proposal. | Internal consistency review of workbook fields; factual claims still await source checks. |
 
-These initial reviews are supplemented by the [16 dated moratorium status reviews](moratorium-review-2026-12-10.md). Seventeen records in total have a scoped source check. Checks cover the stated claims, not every sentence in the original notes or current legal applicability. No end date is inferred solely from a stated minimum duration.
+These initial reviews are supplemented by the [16 dated moratorium status reviews](moratorium-review-2026-12-10.md). Seventeen records have a status or other scoped source check. The separate [December 11 topic review](topic-review-2026-12-11.md) provides findings for 12 records and logs four unresolved attempts; these sets overlap and must not be summed. Checks cover the stated claims, not every sentence in the original notes or current legal applicability. No end date is inferred solely from a stated minimum duration.
 
-Unverified intensity scores, organization and venue tables, inferred project names and automatic pattern claims are omitted. Workbook topic tags are now available in a separate, explicitly unverified view; see [topic mapping and category definitions](opposition-topics.md). Concern filters use only the explicitly reviewed tags. A source publisher is not treated as an organizer, and same-day actions are not presented as proof of coordination.
+Unverified intensity scores, organization and venue tables, inferred project names and automatic pattern claims are omitted. The topic map defaults to dated source-supported findings, with original workbook tags available in a separate, explicitly unverified setting; see [topic mapping and category definitions](opposition-topics.md). Concern filters use only the explicitly reviewed tags. A source publisher is not treated as an organizer, and same-day actions are not presented as proof of coordination.
 
 ## County moratorium map
 
 The county moratorium map uses the existing 2024 Census county and county-equivalent boundaries for the 50 states and District of Columbia (3,144 features). It now has county associations for 794 records; 82 remain unresolved and three are explicitly statewide. Reviewed Census place-to-county and county-subdivision identities account for all 42 formerly unmapped enacted-moratorium records. Arvada and Raleigh retain both associated counties. No fuzzy or point-based geography is inferred.
 
-The default selection includes all 595 moratorium records. Six short status categories show Active (9), Scheduled (1), Proposed (41), Ended (3), Not adopted (28), and Status unclear (513). Active combines official-source and reviewed-report findings while retaining source distinctions in record details. A passed endpoint without confirmed termination remains unclear. County panels list every matching status; county color prioritizes Active, Status unclear, Scheduled, Proposed, Ended, then Not adopted. The alternative jurisdiction color view distinguishes county government from municipal or utility context. Multi-county records count once in record totals. The [topic view](opposition-topics.md) maps the workbook's six topic classifications across all action types.
+The default selection includes all 595 moratorium records. Six short status categories show Active (9), Scheduled (1), Proposed (41), Ended (3), Not adopted (28), and Status unclear (513). Active combines official-source and reviewed-report findings while retaining source distinctions in record details. A passed endpoint without confirmed termination remains unclear. County panels list every matching status; county color prioritizes Active, Status unclear, Scheduled, Proposed, Ended, then Not adopted. The alternative jurisdiction color view distinguishes county government from municipal or utility context. Multi-county records count once in record totals. The [topic view](opposition-topics.md) maps dated source-supported topics or the original workbook classifications across all action types.
 
 Select a county for its supporting records and original source links. State selection fits the map to that state; zoom and pan support smaller counties. The state coverage view retains all action types. Map filters, county selection, and record links can be shared by URL.
 
 ## Rebuild and validate
 
-The importer requires Python with `openpyxl` and the project's local October 8 GeoPackage. It opens the workbook and GeoPackage read-only. Scoped overrides live in `scripts/opposition-reviewed.json`; dated status findings and geographic corrections live in `scripts/opposition-status-reviewed.json` and `scripts/opposition-geography-reviewed.json`. The [review record](moratorium-review-2026-12-10.md) documents scope, sources, remaining work and geographic reproduction.
+The importer requires Python with `openpyxl` and the project's local October 8 GeoPackage. It opens the workbook and GeoPackage read-only. Scoped overrides live in `scripts/opposition-reviewed.json`; dated status findings and geographic corrections live in `scripts/opposition-status-reviewed.json` and `scripts/opposition-geography-reviewed.json`. Topic findings live in `scripts/opposition-topics-reviewed.json`; `topic-review-priorities.csv` ranks the 283 records in counties with Proposed facilities only. The [review record](moratorium-review-2026-12-10.md) documents scope, sources, remaining work and geographic reproduction.
 
 ```sh
 python3 scripts/build_opposition.py /path/to/DC_Opposition_Master.xlsx --snapshot 2026-12-10 --topics-imported-at 2026-12-11
