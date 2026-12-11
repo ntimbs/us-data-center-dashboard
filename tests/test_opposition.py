@@ -106,8 +106,8 @@ class PublishedResearch(unittest.TestCase):
 
     def test_topic_review_provenance_and_scope(self):
         reviewed = [e for e in self.events if e["topicReview"] and e["topicReview"]["outcome"] == "reviewed"]
-        self.assertEqual(len(reviewed), 63)
-        self.assertEqual(sum(bool(e["topicReview"]) for e in self.events), 74)
+        self.assertEqual(len(reviewed), 125)
+        self.assertEqual(sum(bool(e["topicReview"]) for e in self.events), 142)
         self.assertEqual(self.data["meta"]["sourceChecked"], 17)
         self.assertEqual(self.data["meta"]["statusReviewed"], 16)
         for e in reviewed:
@@ -160,6 +160,25 @@ class PublishedResearch(unittest.TestCase):
         self.assertEqual(self.by_id["EVT_0393"]["topicReview"]["unresolvedReason"], "insufficient_topic_evidence")
         self.assertEqual(self.by_id["EVT_0405"]["topicReview"]["unresolvedReason"], "source_unavailable")
         self.assertIn("Hampton row", self.by_id["EVT_0136"]["topicReview"]["findings"][0]["locator"])
+
+    def test_fourth_topic_batch_covers_two_proposal_counties_without_cross_action_tags(self):
+        cohort = [e for e in self.events if e["proposedFacilityCount"] == 2]
+        self.assertEqual(len(cohort), 68)
+        self.assertTrue(all(e["topicReview"]["reviewBatch"] == "2026-12-11-04" for e in cohort))
+        self.assertEqual(sum(e["topicReview"]["outcome"] == "reviewed" for e in cohort), 62)
+        unresolved = {e["id"] for e in cohort if e["topicReview"]["outcome"] == "unresolved"}
+        self.assertEqual(unresolved, {"EVT_0007", "EVT_0265", "EVT_0349", "EVT_0354", "EVT_0408", "EVT_0544"})
+        # Later rules and neighboring jurisdictions cannot supply an earlier action's tags.
+        self.assertIn("environment", self.by_id["EVT_0266"]["topicReview"]["supportedIds"])
+        self.assertEqual(self.by_id["EVT_0265"]["topicReview"]["sources"][1]["outcome"], "different action")
+        self.assertEqual(self.by_id["EVT_0408"]["topicReview"]["sources"][2]["outcome"], "different action")
+        self.assertFalse(any("govocal" in s["url"] for s in self.by_id["EVT_0446"]["topicReview"]["sources"]))
+        self.assertEqual(self.by_id["EVT_0344"]["topicReview"]["supportedIds"], ["land"])
+        for id in ("EVT_0378", "EVT_0392", "EVT_0399", "EVT_0416", "EVT_0417", "EVT_0439"):
+            self.assertNotIn("energy", self.by_id[id]["topicReview"]["supportedIds"])
+        self.assertIn("process", self.by_id["EVT_0417"]["topicReview"]["supportedIds"])
+        self.assertEqual(self.by_id["EVT_0544"]["topicReview"]["unresolvedReason"], "source_unavailable")
+        self.assertEqual(self.by_id["EVT_0349"]["topicReview"]["unresolvedReason"], "insufficient_topic_evidence")
 
     def test_topic_queue_uses_only_proposed_facilities(self):
         import csv

@@ -6,7 +6,7 @@
   const { filterEvents, sortEvents, toCsv, countyKeys, countyLabel, statusCategory, statusLabel, statusCategories, topicIds } = window.OppositionModel;
   let data;
   try {
-    const response = await fetch("data.json?v=7");
+    const response = await fetch("data.json?v=8");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     data = await response.json();
   } catch (error) {

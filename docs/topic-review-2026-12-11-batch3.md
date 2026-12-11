@@ -2,9 +2,11 @@
 
 [Source-supported map](https://ntimbs.github.io/us-data-center-dashboard/opposition/?map=topics&topicBasis=reviewed) · [Priority queue](https://ntimbs.github.io/us-data-center-dashboard/opposition/topic-review-priorities.csv) · [Second batch](topic-review-2026-12-11-batch2.md)
 
+Historical batch record; see the [fourth batch](topic-review-2026-12-11-batch4.md) for current combined coverage.
+
 This batch documents all **38 opposition records in 18 counties with exactly three Proposed facility records**. It adds source-supported topics to **33 records** and leaves **five unresolved**. Proposed refers to the inventory phase exactly; Development is excluded. Counts describe county context, not facilities affected by an action.
 
-Combined coverage is **63 records across 35 counties**, from 74 distinct attempts. Every record in counties with three or more Proposed facilities now has a documented attempt. Of 283 priority records, 220 still lack source-supported topics: 209 have not been attempted and 11 remain unresolved. The full collection contains 879 records; its original classifications remain available separately.
+At the close of this batch, combined coverage was **63 records across 35 counties**, from 74 distinct attempts. Every record in counties with three or more Proposed facilities now has a documented attempt. Of 283 priority records, 220 still lack source-supported topics: 209 have not been attempted and 11 remain unresolved. The full collection contains 879 records; its original classifications remain available separately.
 
 ## Findings and original sources
 
@@ -76,7 +78,7 @@ This batch changes topic evidence only. Original workbook values, legal-status f
 
 Pontiac and South Lyon have accessible but insufficiently specific evidence. Springfield, Canton and the Town of Beloit lack readable substantive source text. Their original tags are unresolved, not rejected, and the records stay out of the source-supported map. Earlier batches’ six unresolved records are retained.
 
-The next unattempted cohort has two Proposed facilities in county context. Higher-priority unresolved records remain in the queue for later source recovery.
+The two-Proposed cohort was next at the close of this batch and is now documented in the [fourth review](topic-review-2026-12-11-batch4.md). Higher-priority unresolved records remain in the queue for later source recovery.
 
 ## Reproduction and validation
 
