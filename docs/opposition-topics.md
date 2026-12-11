@@ -21,7 +21,7 @@ Old links using detailed statuses or `status=@current` retain their exact select
 
 ## Source-supported topics
 
-The Main topics map now defaults to the first [dated source-review batch](topic-review-2026-12-11.md): 12 records across eight counties, checked on 11 December 2026. Four additional attempts remain unresolved because the original sources were inaccessible. The 12 records are a subset of 283 records in counties with Proposed facilities. Development records are excluded from this priority definition.
+The Main topics map defaults to 30 records across 18 counties, checked on 11 December 2026 in the [first](topic-review-2026-12-11.md) and [second](topic-review-2026-12-11-batch2.md) source-review batches. Six additional records remain unresolved: five have inaccessible source text and one lacks sufficiently specific evidence. All 36 records in counties with four or more Proposed facilities have a documented attempt. The 30 supported records are a subset of 283 records in counties with any Proposed facilities. Development records are excluded from this priority definition.
 
 Each finding identifies the topic, a short paraphrase, the source passage or page, and its original source link. Original tags are assessed as supported, replaced by specific topics, not supported in reviewed material, or unresolved. The workbook values remain unchanged. Unavailable or unreviewed records never fall back to workbook tags in the source-supported map. A source-supported regulatory theme is not proof of harm, public sentiment, or opposition to a particular facility.
 

@@ -589,6 +589,7 @@
   },
   "EVT_0147": {
     "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -610,17 +611,19 @@
         "outcome": "unavailable"
       }
     ],
-    "scopeNote": "Original links could not be read in this review. No tag is confirmed, rejected or replaced on that basis.",
+    "scopeNote": "Original links were retried but the source text remains inaccessible. No tag is confirmed, rejected or replaced on that basis.",
     "followUp": "Retry the original publisher or retrieve the underlying official instrument. Do not infer topics from a headline, URL or search snippet.",
     "originalAssessments": [
       {
         "topic": "general",
         "outcome": "unresolved"
       }
-    ]
+    ],
+    "unresolvedReason": "source_unavailable"
   },
   "EVT_0711": {
     "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -632,43 +635,57 @@
         "outcome": "unavailable"
       }
     ],
-    "scopeNote": "Original links could not be read in this review. No tag is confirmed, rejected or replaced on that basis.",
+    "scopeNote": "Original links were retried but the source text remains inaccessible. No tag is confirmed, rejected or replaced on that basis.",
     "followUp": "Retry the original publisher or retrieve the underlying official instrument. Do not infer topics from a headline, URL or search snippet.",
     "originalAssessments": [
       {
         "topic": "general",
         "outcome": "unresolved"
       }
-    ]
+    ],
+    "unresolvedReason": "source_unavailable"
   },
   "EVT_0723": {
     "checkedAt": "2026-12-11",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "land"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "The report describes a proposed overlay and separation from residences as Throop prepares data-center zoning.",
+        "locator": "March 18 article: zoning-officer and council-president comments about the overlay and Marshwood Road",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://www.thetimes-tribune.com/2026/03/18/throop-declares-own-zoning-invalid-buys-time-to-regulate-data-centers/",
-        "type": "Original workbook source",
-        "outcome": "unavailable"
+        "type": "Local reporting",
+        "outcome": "reviewed"
       }
     ],
-    "scopeNote": "Original links could not be read in this review. No tag is confirmed, rejected or replaced on that basis.",
-    "followUp": "Retry the original publisher or retrieve the underlying official instrument. Do not infer topics from a headline, URL or search snippet.",
+    "scopeNote": "The original article is now readable, resolving the earlier access failure. Routine curative-amendment and hearing procedures do not substantiate a separate Government process concern. Other municipalities and litigation mentioned in the article are excluded.",
+    "followUp": "Check Throop’s resulting amendment for additional substantive standards.",
     "originalAssessments": [
       {
         "topic": "land",
-        "outcome": "unresolved"
+        "outcome": "supported"
       },
       {
         "topic": "process",
-        "outcome": "unresolved"
+        "outcome": "not supported in reviewed material"
       }
     ]
   },
   "EVT_0812": {
     "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -680,13 +697,976 @@
         "outcome": "unavailable"
       }
     ],
-    "scopeNote": "Original links could not be read in this review. No tag is confirmed, rejected or replaced on that basis.",
+    "scopeNote": "Original links were retried but the source text remains inaccessible. No tag is confirmed, rejected or replaced on that basis.",
     "followUp": "Retry the original publisher or retrieve the underlying official instrument. Do not infer topics from a headline, URL or search snippet.",
     "originalAssessments": [
       {
         "topic": "general",
         "outcome": "unresolved"
       }
+    ],
+    "unresolvedReason": "source_unavailable"
+  },
+  "EVT_0793": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "land",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "The proposed standards address siting, screening, lighting, noise and generator operation.",
+        "locator": "File 26-8284 / ZTA2026-01: title and Exhibit A description",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "The proposed data-center standards expressly include water and wastewater requirements.",
+        "locator": "File 26-8284: description of proposed Section 3.514",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://mesquite.legistar.com/LegislationDetail.aspx?ID=8122259&GUID=C2F5BF41-7C21-41C0-AC32-EA39F4175426&Options=&Search=",
+        "type": "Official legislative record",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "Topics concern the proposed zoning amendment. The legislative page lists it as postponed; this review does not establish enactment. Battery-storage terminology and routine fees alone are not treated as energy or cost concerns.",
+    "followUp": "Read the attached ordinance and staff report, and check the remaining original links.",
+    "originalAssessments": [
+      {
+        "topic": "general",
+        "outcome": "replaced by specific topics"
+      }
     ]
+  },
+  "EVT_0052": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "energy",
+      "process",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "energy",
+        "basis": "A quoted researcher raises concerns about grid infrastructure for large electricity loads.",
+        "locator": "San José Spotlight: Masheika Allgood’s comments on grid capacity",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "process",
+        "basis": "Quoted advocates call for an open process and clearer disclosure of data-center projects and cumulative impacts.",
+        "locator": "San José Spotlight: Hutchins-Knowles, Allgood and Cayabyab comments",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "Interviewees raise drinking-water, chemical and wastewater-treatment concerns.",
+        "locator": "San José Spotlight: Hutchins-Knowles and Allgood comments",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://sanjosespotlight.com/san-jose-wants-to-set-standards-for-data-center-development/",
+        "type": "Local reporting",
+        "outcome": "reviewed"
+      },
+      {
+        "url": "https://www.sanjoseca.gov/your-government/departments-offices/planning-building-code-enforcement/planning-division/data-center-and-other-large-energy-use-projects",
+        "type": "Official city project page",
+        "outcome": "unavailable"
+      }
+    ],
+    "scopeNote": "These are attributed concerns in reporting on the city’s standards work, not findings of contamination or inadequate capacity. Reader comments are excluded. The official project page could not be read.",
+    "followUp": "Read the official standards and environmental analysis when accessible; keep reported concerns attributed.",
+    "originalAssessments": [
+      {
+        "topic": "energy",
+        "outcome": "supported"
+      },
+      {
+        "topic": "process",
+        "outcome": "supported"
+      }
+    ]
+  },
+  "EVT_0192": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "environment",
+      "cost",
+      "energy",
+      "land"
+    ],
+    "findings": [
+      {
+        "topic": "environment",
+        "basis": "The reporting and order analysis address air pollution, water demand and environmental review.",
+        "locator": "IEC-hosted Tribune report; Foley analysis of Sections 1–3",
+        "sourceIndexes": [
+          0,
+          1
+        ]
+      },
+      {
+        "topic": "cost",
+        "basis": "The report attributes electricity-bill concerns to the Citizens Utility Board.",
+        "locator": "IEC-hosted Tribune report: Sarah Moskowitz comments",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "energy",
+        "basis": "The sources describe electricity-demand review and reported grid-reliability concerns.",
+        "locator": "IEC-hosted report: Iyana Simba comments; Foley Section 3 analysis",
+        "sourceIndexes": [
+          0,
+          1
+        ]
+      },
+      {
+        "topic": "land",
+        "basis": "Noise limits and neighborhood impacts are part of the order’s review framework.",
+        "locator": "Foley analysis of noise provisions and Section 3",
+        "sourceIndexes": [
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://ilenviro.org/chicago-mayor-brandon-johnson-signs-data-center-order-and-pushes-city-council-for-moratorium/",
+        "type": "Advocacy-hosted local reporting",
+        "outcome": "reviewed"
+      },
+      {
+        "url": "https://www.foley.com/insights/publications/2026/08/chicago-mayor-brandon-johnson-signs-protecting-chicagoans-clean-water-clean-air-energy-affordability-and-quality-of-life-executive-order/",
+        "type": "Legal analysis of executive order",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "The executive order and associated request for a moratorium are distinguished from an enacted moratorium. A separate council disclosure proposal is excluded. Reported bill impacts are attributed claims; conflicting publication chronology is not resolved by this topic review.",
+    "followUp": "Check the signed order and remaining original reporting, including the differing dates.",
+    "originalAssessments": [
+      {
+        "topic": "environment",
+        "outcome": "supported"
+      },
+      {
+        "topic": "cost",
+        "outcome": "supported"
+      },
+      {
+        "topic": "energy",
+        "outcome": "supported"
+      }
+    ]
+  },
+  "EVT_0023": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "land",
+      "process"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "The city describes noise assessments, mitigation and limits on generator testing.",
+        "locator": "January 11 release: ordinance noise and generator provisions",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "process",
+        "basis": "Operators must provide resident communications, neighborhood meetings and an on-site liaison.",
+        "locator": "January 11 release: resident communication and notification requirements",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.chandleraz.gov/news-center/chandlers-data-center-ordinance-now-effect",
+        "type": "Official city release",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "The process topic rests on substantive resident-notification requirements. The discussion of cooling technology is noise context and does not independently establish an electricity or water objection.",
+    "followUp": "Read Ordinance 5033, the other original source, for additional provisions.",
+    "originalAssessments": [
+      {
+        "topic": "general",
+        "outcome": "replaced by specific topics"
+      }
+    ]
+  },
+  "EVT_0027": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "unresolved",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [],
+    "findings": [],
+    "sources": [
+      {
+        "url": "https://www.maricopa.gov/m/newsflash/home/detail/3541",
+        "type": "Official county release",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "The accessible release describes a broad zoning modernization and updated data-center definitions, but provides insufficient data-center-specific evidence to assign a substantive opposition topic. General rules remains unresolved; no tag is validated or rejected.",
+    "followUp": "Read the data-center provisions of the updated zoning ordinance and the associated staff record.",
+    "originalAssessments": [
+      {
+        "topic": "general",
+        "outcome": "unresolved"
+      }
+    ],
+    "unresolvedReason": "insufficient_topic_evidence"
+  },
+  "EVT_0028": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "land",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "The planning director describes reducing aesthetic impacts and effects on residential areas and sensitive receptors.",
+        "locator": "KJZZ: Mary Kopaskie-Brown’s explanation of the zoning changes",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "The article explicitly identifies environmental impacts as a reason for the new regulations.",
+        "locator": "KJZZ: paragraph explaining why data centers need specific rules",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.kjzz.org/business/2025-07-14/mesa-city-council-approves-new-data-center-zoning-rules",
+        "type": "Local public-media reporting",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "Environmental support is broad: the short article does not identify a specific water, emissions or ecological mechanism. Generic infrastructure demands are not treated as an electricity-capacity finding.",
+    "followUp": "Read the original council packet for the specific standards and environmental mechanisms.",
+    "originalAssessments": [
+      {
+        "topic": "land",
+        "outcome": "supported"
+      }
+    ]
+  },
+  "EVT_0029": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "land",
+      "energy"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "The city identifies noise and neighborhood siting impacts as reasons for special-permit review.",
+        "locator": "July 2 release: data-center zoning changes",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "energy",
+        "basis": "The release explicitly addresses intense power demand and grid reliability.",
+        "locator": "July 2 release: power demand and safety discussion",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.phoenix.gov/newsroom/pdd-news/city-of-phoenix-updates-zoning-to-safeguard-health-and-safety-as.html",
+        "type": "Official city release",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "The separate 2024 large-water-user ordinance linked on the page is not transferred to this zoning record. Routine permit processing is not a Government process concern.",
+    "followUp": "Check the enacted zoning text for additional data-center-specific provisions.",
+    "originalAssessments": [
+      {
+        "topic": "land",
+        "outcome": "supported"
+      }
+    ]
+  },
+  "EVT_0032": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "energy",
+      "land",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "energy",
+        "basis": "The ordinance addresses energy consumption through infrastructure evaluation.",
+        "locator": "Ordinance O2025.23, page 8, Section 3-429(A)",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "land",
+        "basis": "The standards address innovation-hub land use, residential separation and generator noise.",
+        "locator": "Page 8, Section 3-429(A)–(C)",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "Water consumption is part of the evaluation, and extreme-water users must submit a water-use plan.",
+        "locator": "Page 8, Section 3-429(A), (C)",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/15458/1367647/pdf",
+        "type": "Official ordinance PDF",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "Findings are limited to the data-center section, visually checked on page 8. Other uses regulated in the same ordinance are excluded; the employment-location study is not treated as a taxpayer-cost objection.",
+    "followUp": "Check any later amendments separately before describing these standards as current.",
+    "originalAssessments": [
+      {
+        "topic": "energy",
+        "outcome": "supported"
+      }
+    ]
+  },
+  "EVT_0127": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "land"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "The pause allows the county to prepare a data-center-specific land-use framework.",
+        "locator": "June 10 article: moratorium purpose and forthcoming ordinance",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://coosavalleynews.com/2026/06/floyd-county-hits-pause-on-data-centers-paving-way-for-public-hearings-and-new-regulations/",
+        "type": "Local reporting",
+        "outcome": "reviewed"
+      },
+      {
+        "url": "https://www.wlaq1410.com/2026/08/27/floyd-county-commissioners-approve-data-center-ordinance/",
+        "type": "County release republished by local radio",
+        "outcome": "different action"
+      }
+    ],
+    "scopeNote": "Routine public hearings do not independently support the original Government process tag. The August replacement ordinance is a separate action. Property-tax and public-building items elsewhere in the June article are unrelated.",
+    "followUp": "Retrieve the original moratorium resolution; do not transfer the replacement ordinance’s themes to the pause.",
+    "originalAssessments": [
+      {
+        "topic": "land",
+        "outcome": "supported"
+      },
+      {
+        "topic": "process",
+        "outcome": "not supported in reviewed material"
+      }
+    ]
+  },
+  "EVT_0128": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "cost",
+      "land",
+      "energy",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "cost",
+        "basis": "Developers must fund utility upgrades and provide a financial guarantee for decommissioning.",
+        "locator": "August 27 release: infrastructure upgrades and decommissioning requirements",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "land",
+        "basis": "The ordinance restricts locations and establishes noise, setback and compatibility standards.",
+        "locator": "August 27 release: heavy-industrial zoning and neighborhood safeguards",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "energy",
+        "basis": "Projects need written electric-capacity confirmation; larger users need an energy and sustainability plan.",
+        "locator": "August 27 release: electricity capacity and projects exceeding 10 MW",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "The standards address water conservation, aquifer withdrawals, generator emissions and site cleanup.",
+        "locator": "August 27 release: cooling, water, air-quality and decommissioning provisions",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.wlaq1410.com/2026/08/27/floyd-county-commissioners-approve-data-center-ordinance/",
+        "type": "County release republished by local radio",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "Findings describe the replacement ordinance, not the earlier pause. Routine approval and enforcement procedures do not substantiate the original Government process tag.",
+    "followUp": "Read the signed ordinance to confirm the provisions summarized in the county release.",
+    "originalAssessments": [
+      {
+        "topic": "cost",
+        "outcome": "supported"
+      },
+      {
+        "topic": "land",
+        "outcome": "supported"
+      },
+      {
+        "topic": "process",
+        "outcome": "not supported in reviewed material"
+      }
+    ]
+  },
+  "EVT_0225": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "land",
+      "energy",
+      "environment",
+      "cost",
+      "process"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "The ordinance sets industrial-location, residential-setback, screening and noise standards.",
+        "locator": "Embedded Ordinance 2590, pages 3, 5 and 6",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "energy",
+        "basis": "Applicants need utility confirmation of grid capacity and an energy-efficiency plan.",
+        "locator": "Embedded Ordinance 2590, page 4, application items 4–5",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "Water-management, wastewater and environmental-impact submissions address resource and pollution risks.",
+        "locator": "Embedded Ordinance 2590, pages 4–6, items 6–9 and 19",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "cost",
+        "basis": "Requested financial incentives must be disclosed; later county incentives invalidate the prior approval.",
+        "locator": "Embedded Ordinance 2590, page 5, item 17",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "process",
+        "basis": "The stated purpose expressly includes transparency and public accountability, with additional notice requirements.",
+        "locator": "Embedded Ordinance 2590, page 1 purpose and page 6 item 20",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://lakecountyin.gov/departments/planning-commission/ordinances-c/amendments/?f=/departments/planning-commission/ordinances-c/amendments/ORD%202590%20Data%20Center.pdf&v=1781134943218#view=Fit",
+        "type": "Official ordinance PDF in county document viewer",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "The scanned ordinance was visually read, including its approval page. These are regulatory themes for unincorporated Lake County, not findings about every proposed facility in the county.",
+    "followUp": "Check the council minutes and any subsequent amendments for additional context.",
+    "originalAssessments": [
+      {
+        "topic": "general",
+        "outcome": "replaced by specific topics"
+      }
+    ]
+  },
+  "EVT_0230": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "land"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "The town says the pause will allow study of traffic, noise and compatibility with neighborhoods.",
+        "locator": "Town data-center page: issues to be studied during the pause",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.merrillville.in.gov/business-building-economic-development/data-centers/",
+        "type": "Official town project page",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "Generic utilities and tax-revenue benefits do not independently establish energy, water or taxpayer-burden themes. The page’s nearby Hobart example is not a Merrillville project or proof of a project-specific connection.",
+    "followUp": "Check the moratorium instrument and the other original article for additional explicit concerns.",
+    "originalAssessments": [
+      {
+        "topic": "general",
+        "outcome": "replaced by specific topics"
+      }
+    ]
+  },
+  "EVT_0786": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "land",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "The moratorium reporting names noise, nearby communities and land-use compatibility as reasons for review.",
+        "locator": "DCD: explanation of the proposed pause and zoning review",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "The reporting explicitly names water usage among the reasons for the proposed moratorium.",
+        "locator": "DCD: water-usage concerns in the moratorium discussion",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.datacenterdynamics.com/en/news/city-council-in-fort-worth-texas-issues-temporary-data-center-moratorium/",
+        "type": "Industry reporting",
+        "outcome": "reviewed"
+      },
+      {
+        "url": "https://www.fortworthtexas.gov/departments/city-manager/datacenters",
+        "type": "Official city project page",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "The city distinguishes the moratorium from its separate impact commission and grid-disclosure ordinance. Those separate initiatives’ broader topics are not transferred to this pause. The city page does not establish that a moratorium is already in effect.",
+    "followUp": "Read the moratorium record as it develops; review commission recommendations and other ordinances as separate actions.",
+    "originalAssessments": [
+      {
+        "topic": "general",
+        "outcome": "replaced by specific topics"
+      }
+    ]
+  },
+  "EVT_0816": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "land",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "The zoning review will examine locations, neighborhood compatibility, noise and lighting.",
+        "locator": "July 2 county release: policy and ordinance review",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "The county expressly includes environmental and water impacts in its policy review.",
+        "locator": "July 2 county release: review topics",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.hanovercounty.gov/m/newsflash/Home/Detail/1141",
+        "type": "Official county release",
+        "outcome": "reviewed"
+      },
+      {
+        "url": "https://www.hanovercounty.gov/1737/Data-Center-Ordinance",
+        "type": "Official ordinance project page",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "The release identifies a separate Finance Committee tax-rate review; its fiscal issues are not transferred to this zoning record. The project page describes work in progress, not an adopted ordinance.",
+    "followUp": "Read the county’s issue paper and draft standards as they become available.",
+    "originalAssessments": [
+      {
+        "topic": "general",
+        "outcome": "replaced by specific topics"
+      }
+    ]
+  },
+  "EVT_0108": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "land"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "The ordinance establishes setbacks, screening, lighting and noise limits; GPB describes protecting neighboring properties.",
+        "locator": "January 8 ordinance, pages 2–3; GPB Bartow-specific section",
+        "sourceIndexes": [
+          0,
+          1
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/14320/1337739/pdf",
+        "type": "Official ordinance PDF",
+        "outcome": "reviewed"
+      },
+      {
+        "url": "https://www.gpb.org/news/2025/10/22/wave-of-data-center-ordinances-sweep-through-ga-counties-how-strict-are-they",
+        "type": "Local public-media reporting",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "The reviewed Bartow provisions do not substantiate the original Energy & grid concern. GPB’s power-supply commitment and favorable tax projections are not objections or mitigation rules. Other Georgia jurisdictions in the article are excluded.",
+    "followUp": "Read the remaining August 2026 county policy statement and any later amendments before extending the finding.",
+    "originalAssessments": [
+      {
+        "topic": "energy",
+        "outcome": "not supported in reviewed material"
+      }
+    ]
+  },
+  "EVT_0126": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "land"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "The resolution pauses specified large computing-use applications while the county revises its land-use code and plan.",
+        "locator": "Resolution 25-116, pages 2–4: planning rationale, findings and scope",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://wwals.net/pictures/2026-02-17--datacenters-lowndes/Douglas-County-Moratorium-25-116-Resolution-Moratorium-Data-Center--Accessory_DouglasCounty.pdf",
+        "type": "Signed county resolution hosted by a watershed organization",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "All six scanned pages, including the signature page, were visually read. General welfare recitals do not independently substantiate energy, water, fiscal or transparency concerns. This topic check does not establish current duration or project exemptions.",
+    "followUp": "Compare the original county portal copy and later actions before updating legal status.",
+    "originalAssessments": [
+      {
+        "topic": "land",
+        "outcome": "supported"
+      }
+    ]
+  },
+  "EVT_0559": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "environment",
+      "cost",
+      "land",
+      "process",
+      "energy"
+    ],
+    "findings": [
+      {
+        "topic": "environment",
+        "basis": "Opponents raise water scarcity, habitat disruption and air-pollution concerns.",
+        "locator": "Ballot Question 1 booklet, pages 3–4: opposition arguments",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "cost",
+        "basis": "Opponents warn that infrastructure costs could reach consumers through utility-rate increases.",
+        "locator": "Page 4: Resource Consumption",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "land",
+        "basis": "Opponents cite noise, traffic and landscape changes.",
+        "locator": "Page 3: rebuttal to argument for passage",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "process",
+        "basis": "Opponents question whether council negotiations would provide effective oversight and safeguards.",
+        "locator": "Page 3: opening rebuttal paragraph",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "energy",
+        "basis": "Opponents cite electrical demand and pressure on regional infrastructure.",
+        "locator": "Pages 3–4: opposition resource arguments",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://bcnv.org/DocumentCenter/View/17253/Ballot-Question-1-Explanation-Digest-and-Arguments",
+        "type": "Official ballot booklet with attributed committee arguments",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "These are attributed ballot-committee arguments, not city findings or proven impacts. The question concerns the Eldorado Valley Transfer Area outside the conservation easement; this source does not establish an election result or a citywide prohibition.",
+    "followUp": "Check the original election-results source and charter separately before making a legal-status finding.",
+    "originalAssessments": [
+      {
+        "topic": "environment",
+        "outcome": "supported"
+      },
+      {
+        "topic": "cost",
+        "outcome": "supported"
+      },
+      {
+        "topic": "land",
+        "outcome": "supported"
+      },
+      {
+        "topic": "process",
+        "outcome": "supported"
+      }
+    ]
+  },
+  "EVT_0560": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "reviewed",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [
+      "land",
+      "energy",
+      "environment",
+      "process"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "The report identifies noise and land-use compatibility as concerns in the moratorium discussion.",
+        "locator": "Nevada Independent: staff-report summary and public comments",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "energy",
+        "basis": "Staff and residents raise electrical-demand and excessive-energy-use concerns.",
+        "locator": "Staff-report summary and meeting comments",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "Residents discuss water use and environmental impacts.",
+        "locator": "Public-comment paragraphs",
+        "sourceIndexes": [
+          0
+        ]
+      },
+      {
+        "topic": "process",
+        "basis": "Residents and the Sierra Club question whether safeguards can be prepared before projects proceed.",
+        "locator": "Sierra Club statement and Drake York comments",
+        "sourceIndexes": [
+          0
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://thenevadaindependent.com/article/henderson-rejects-data-center-moratorium-instead-exploring-code-changes",
+        "type": "Local reporting",
+        "outcome": "reviewed"
+      }
+    ],
+    "scopeNote": "These are reported concerns about a proposed pause that the article says the council rejected in favor of code work. Existing facilities and nearby jurisdictions are not treated as affected projects. No new legal-status finding is made.",
+    "followUp": "Check the original staff report and the remaining original reporting for additional action-specific evidence.",
+    "originalAssessments": [
+      {
+        "topic": "general",
+        "outcome": "replaced by specific topics"
+      }
+    ]
+  },
+  "EVT_0824": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "unresolved",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [],
+    "findings": [],
+    "sources": [
+      {
+        "url": "https://www.fauquier.com/news/town-council-votes-to-ban-data-centers-from-warrenton/article_0f58d64e-f89e-4dbd-8825-c06e65f1a4b7.html",
+        "type": "Local reporting",
+        "outcome": "unavailable"
+      }
+    ],
+    "scopeNote": "The original page could be retrieved, but the article body was not readable. Headline text and reader comments are not sufficient evidence for a topic finding.",
+    "followUp": "Obtain readable original reporting or the underlying council instrument.",
+    "originalAssessments": [
+      {
+        "topic": "general",
+        "outcome": "unresolved"
+      }
+    ],
+    "unresolvedReason": "source_unavailable"
+  },
+  "EVT_0632": {
+    "checkedAt": "2026-12-11",
+    "reviewBatch": "2026-12-11-02",
+    "outcome": "unresolved",
+    "coverage": "Limited to the sources and passages listed below",
+    "supportedIds": [],
+    "findings": [],
+    "sources": [
+      {
+        "url": "https://www.thereportingproject.org/st-albans-township-becomes-the-first-community-in-licking-county-to-ban-data-centers",
+        "type": "Local reporting",
+        "outcome": "unavailable"
+      }
+    ],
+    "scopeNote": "The original article could not be read. No topic is inferred from its headline or URL.",
+    "followUp": "Retry the original publisher or retrieve the township resolution.",
+    "originalAssessments": [
+      {
+        "topic": "general",
+        "outcome": "unresolved"
+      }
+    ],
+    "unresolvedReason": "source_unavailable"
   }
 }

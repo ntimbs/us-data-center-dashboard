@@ -2,6 +2,8 @@
 
 [Source-supported map](https://ntimbs.github.io/us-data-center-dashboard/opposition/?map=topics&topicBasis=reviewed) · [Original workbook map](https://ntimbs.github.io/us-data-center-dashboard/opposition/?map=topics&topicBasis=workbook) · [Priority queue](https://ntimbs.github.io/us-data-center-dashboard/opposition/topic-review-priorities.csv)
 
+**Historical batch:** The [second batch](topic-review-2026-12-11-batch2.md) expands coverage to 30 records and resolves Throop’s earlier access failure. Counts below describe the first batch only.
+
 The first batch checks 16 NSI research records against their original source links. Twelve have source-supported findings, covering eight counties; four remain unresolved because their original sources could not be read. This is a limited first batch, not a completed review of the collection.
 
 Priority uses facilities whose inventory phase is exactly **Proposed**. There are 283 research records in counties with at least one such facility; 12 now have findings, leaving 271 without a supported-topic review (including the four unresolved attempts). The queue is sorted by the county-context Proposed count, then place. Repeated county counts are not unique affected-project counts. A municipal action does not cover every proposed facility in its county.

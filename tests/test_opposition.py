@@ -106,8 +106,8 @@ class PublishedResearch(unittest.TestCase):
 
     def test_topic_review_provenance_and_scope(self):
         reviewed = [e for e in self.events if e["topicReview"] and e["topicReview"]["outcome"] == "reviewed"]
-        self.assertEqual(len(reviewed), 12)
-        self.assertEqual(sum(bool(e["topicReview"]) for e in self.events), 16)
+        self.assertEqual(len(reviewed), 30)
+        self.assertEqual(sum(bool(e["topicReview"]) for e in self.events), 36)
         self.assertEqual(self.data["meta"]["sourceChecked"], 17)
         self.assertEqual(self.data["meta"]["statusReviewed"], 16)
         for e in reviewed:
@@ -125,6 +125,21 @@ class PublishedResearch(unittest.TestCase):
         self.assertEqual(self.by_id["EVT_0811"]["topicReview"]["supportedIds"], ["land"])
         self.assertEqual(self.by_id["EVT_0147"]["topicReview"]["supportedIds"], [])
         self.assertEqual(self.by_id["EVT_0147"]["topicReview"]["originalAssessments"][0]["outcome"], "unresolved")
+
+    def test_second_topic_batch_covers_highest_remaining_priorities_without_inference(self):
+        # Every record in the >=4 Proposed cohort has an attempt, including failures.
+        cohort = [e for e in self.events if e["proposedFacilityCount"] >= 4]
+        self.assertEqual(len(cohort), 36)
+        self.assertTrue(all(e["topicReview"] for e in cohort))
+        self.assertEqual(self.by_id["EVT_0723"]["topicReview"]["supportedIds"], ["land"])
+        self.assertEqual(self.by_id["EVT_0127"]["topicReview"]["supportedIds"], ["land"])
+        self.assertIn("energy", self.by_id["EVT_0128"]["topicReview"]["supportedIds"])
+        self.assertNotIn("energy", self.by_id["EVT_0108"]["topicReview"]["supportedIds"])
+        inconclusive = self.by_id["EVT_0027"]["topicReview"]
+        self.assertEqual(inconclusive["outcome"], "unresolved")
+        self.assertEqual(inconclusive["sources"][0]["outcome"], "reviewed")
+        self.assertEqual(inconclusive["unresolvedReason"], "insufficient_topic_evidence")
+        self.assertEqual(inconclusive["supportedIds"], [])
 
     def test_topic_queue_uses_only_proposed_facilities(self):
         import csv
