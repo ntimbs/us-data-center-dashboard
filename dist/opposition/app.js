@@ -3,17 +3,17 @@
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const displayDate = value => value ? new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(value + "T00:00:00Z")) : "Date not recorded";
-  const { filterEvents, sortEvents, toCsv, countyKeys, countyLabel, statusGroup } = window.OppositionModel;
+  const { filterEvents, sortEvents, toCsv, countyKeys, countyLabel, statusCategory, statusLabel, statusCategories } = window.OppositionModel;
   let data;
   try {
-    const response = await fetch("data.json?v=3");
+    const response = await fetch("data.json?v=4");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     data = await response.json();
   } catch (error) {
     $("loadStatus").textContent = "The research data could not load. Reload this page to try again, or use the Sources view.";
     return;
   }
-  const { meta, events, states, facilities, pipelineCounties } = data;
+  const { meta, events, states, facilities, pipelineCounties, topics } = data;
   let geography = null;
   try {
     const response = await fetch("counties.json?v=2");
@@ -21,17 +21,23 @@
   } catch (error) { /* Keep the state view and research table available. */ }
   const stateNames = new Map(states.map(s => [s.abbr, s.name]));
   stateNames.set("DC", "District of Columbia");
+  const topicById = new Map(topics.map(t => [t.id, t]));
+  const topicLabels = e => (e.workbookTopics?.ids || []).map(id => topicById.get(id).label);
   const eventById = new Map(events.map(e => [e.id, e]));
   let facility = null, page = 0, filtered = [], activeEvent = null, mapMode = geography ? "counties" : "states";
   const pageSize = 25;
-  const keys = ["q", "state", "county", "action", "status", "review", "pipeline", "concern", "from", "through"];
+  const keys = ["q", "state", "county", "action", "status", "review", "pipeline", "concern", "topic", "from", "through"];
   const form = $("filters");
   const option = (value, label = value) => `<option value="${esc(value)}">${esc(label)}</option>`;
   $("state").insertAdjacentHTML("beforeend", states.slice().sort((a, b) => a.name.localeCompare(b.name)).map(s => option(s.abbr, s.name)).join(""));
   $("state").insertAdjacentHTML("beforeend", option("DC", "District of Columbia"));
-  for (const [id, values] of [["action", events.map(e => e.action)], ["status", events.map(e => e.lifecycle)], ["concern", events.flatMap(e => e.concerns)]]) {
+  for (const [id, values] of [["action", events.map(e => e.action)], ["concern", events.flatMap(e => e.concerns)]]) {
     $(id).insertAdjacentHTML("beforeend", [...new Set(values)].sort().map(v => option(v)).join(""));
   }
+  $("status").insertAdjacentHTML("beforeend", statusCategories.map(c => option("@" + c.id, c.label)).join(""));
+  $("topic").insertAdjacentHTML("beforeend", topics.map(t => option(t.id, t.label)).join(""));
+  $("mapTopic").innerHTML = option("", "Most common topic") + topics.map(t => option(t.id, t.label)).join("");
+  $("topicView").disabled = !geography;
   $("mapStatus").innerHTML = $("status").innerHTML;
   $("mapState").innerHTML = $("state").innerHTML;
   $("countyView").disabled = !geography;
@@ -55,21 +61,25 @@
     if (facility) params.set("facility", facility.id);
     if (activeEvent) params.set("event", activeEvent);
     params.set("map", mapMode);
-    if ($("mapColor").value !== "status") params.set("color", $("mapColor").value);
+    if (mapMode === "counties" && $("mapColor").value !== "status") params.set("color", $("mapColor").value);
     if (mapMode === "counties" && !$("status").value) params.set("status", "");
     if ($("sort").value !== "newest") params.set("sort", $("sort").value);
     history.replaceState(null, "", location.pathname + (params.size ? "?" + params : ""));
   }
-  const map = window.createOppositionMap({ svg: $("coverageMap"), geography, states, facilities, pipelineCounties,
+  const map = window.createOppositionMap({ svg: $("coverageMap"), geography, states, facilities, pipelineCounties, topics,
     onCounty(county) { facility = null; $("state").value = county.state; updateCounties(); $("county").value = `${county.state}:${county.key}`; render(); },
     onState(state) { facility = null; $("state").value = $("state").value === state ? "" : state; $("county").value = ""; updateCounties(); render(); },
-    onRecord: openRecord
+    onRecord: openRecord,
+    onTopic(topic) { $("topic").value = topic; render(); }
   });
   function changeMapMode(mode) {
-    if (mode === "counties" && !geography) return;
+    if (mode !== "states" && !geography) return;
     mapMode = mode;
     $("action").value = mode === "counties" ? "Moratorium" : "";
-    $("status").value = mode === "counties" ? "@current" : "";
+    $("status").value = "";
+    $("topic").value = "";
+    $("review").value = "";
+    $("concern").value = "";
     render();
   }
   function render(resetPage = true) {
@@ -78,6 +88,12 @@
     if (mapMode === "counties") { filters.action = "Moratorium"; $("action").value = "Moratorium"; }
     $("action").disabled = mapMode === "counties";
     $("countyView").setAttribute("aria-pressed", String(mapMode === "counties"));
+    $("topicView").setAttribute("aria-pressed", String(mapMode === "topics"));
+    $("mapTopic").value = filters.topic;
+    $("mapTopicControl").hidden = mapMode !== "topics";
+    $("mapStatusControl").hidden = mapMode === "topics";
+    $("mapColorControl").hidden = mapMode !== "counties";
+    $("statusCoverage").hidden = mapMode !== "counties";
     $("stateView").setAttribute("aria-pressed", String(mapMode === "states"));
     $("mapStatus").value = filters.status;
     $("mapState").value = filters.state;
@@ -87,16 +103,16 @@
     $("recordCount").textContent = filtered.length.toLocaleString();
     $("recordShare").textContent = `of ${meta.records.toLocaleString()} collected records`;
     $("stateCount").textContent = new Set(filtered.map(e => e.state)).size;
-    $("recordsTitle").textContent = mapMode === "counties" ? "Moratorium records" : "Local action records";
+    $("recordsTitle").textContent = mapMode === "counties" ? "Moratorium records" : mapMode === "topics" ? "Opposition topics & records" : "Local action records";
     $("facilityContext").hidden = !facility;
     if (facility) $("facilityContext").innerHTML = `<div><strong>${esc(facility.name)}</strong><p>Documented project links and same-county context. County records do not establish applicability to this facility.</p></div><button id="clearFacility" type="button">Clear facility context</button>`;
     $("clearFacility")?.addEventListener("click", () => { facility = null; render(); });
     $("mapColor").disabled = mapMode !== "counties";
-    map.update({ mapMode, filtered, selectedState: filters.state, selectedCounty: filters.county, eventById, colorBy: $("mapColor").value });
+    map.update({ mapMode, filtered, selectedState: filters.state, selectedCounty: filters.county, eventById, colorBy: $("mapColor").value, selectedTopic: filters.topic });
     const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
     page = Math.min(page, pages - 1);
     const start = page * pageSize, shown = filtered.slice(start, start + pageSize);
-    $("records").innerHTML = shown.map(e => `<tr><td><button class="record-link" type="button" data-event="${esc(e.id)}">${esc(e.jurisdiction)}</button><span class="cell-note">${esc(stateNames.get(e.state) || e.state)} · ${esc(countyLabel(e))}</span></td><td>${esc(e.action)}</td><td>${esc(displayDate(e.eventDate))}${e.effectiveDate === e.eventDate ? '<span class="cell-note">Effective date</span>' : ""}</td><td><span class="status-pill ${statusGroup(e)}">${esc(e.lifecycle)}</span><span class="cell-note">${e.statusReview ? `Status checked ${esc(displayDate(e.statusReview.checkedAt))}` : "Status not yet reviewed"}${e.pipelineFacilityCount ? ` · ${e.pipelineFacilityCount} pipeline facility records in county context` : ""}</span></td><td><span class="review-label ${e.reviewedAt ? "checked" : ""}">${e.reviewedAt ? "Source checked" : "Research record"}</span><span class="cell-note">${e.sources.length} source link${e.sources.length === 1 ? "" : "s"}${e.facilityLinks.length ? " · Project evidence" : ""}</span></td></tr>`).join("");
+    $("records").innerHTML = shown.map(e => `<tr><td><button class="record-link" type="button" data-event="${esc(e.id)}">${esc(e.jurisdiction)}</button><span class="cell-note">${esc(stateNames.get(e.state) || e.state)} · ${esc(countyLabel(e))}</span></td><td>${esc(e.action)}</td><td>${esc(displayDate(e.eventDate))}${e.effectiveDate === e.eventDate ? '<span class="cell-note">Effective date</span>' : ""}</td><td><span class="status-pill ${statusCategory(e)}">${esc(statusLabel(e))}</span><span class="cell-note">${e.statusReview ? `Status checked ${esc(displayDate(e.statusReview.checkedAt))}` : "Status not yet reviewed"}${e.pipelineFacilityCount ? ` · ${e.pipelineFacilityCount} pipeline facility records in county context` : ""}</span></td><td><div class="topic-tags">${topicLabels(e).map(t => `<span>${esc(t)}</span>`).join("") || "Not recorded"}</div></td><td><span class="review-label ${e.reviewedAt ? "checked" : ""}">${e.statusReview ? (e.lifecycle === "Reported in effect (reviewed)" || e.statusReview.evidenceType.startsWith("Local reporting") ? "Reviewed reporting" : "Status source checked") : e.reviewedAt ? "Scoped source check" : "Not reviewed"}</span><span class="cell-note">${e.sources.length} source link${e.sources.length === 1 ? "" : "s"}${e.facilityLinks.length ? " · Project evidence" : ""}</span></td></tr>`).join("");
     $("records").querySelectorAll("[data-event]").forEach(button => button.addEventListener("click", () => openRecord(button.dataset.event)));
     $("resultsSummary").textContent = filtered.length ? `${start + 1}–${start + shown.length} of ${filtered.length.toLocaleString()} matching records` : "0 matching records";
     $("empty").hidden = !!filtered.length;
@@ -123,12 +139,13 @@
     if (!e) return;
     activeEvent = id;
     $("recordDetail").innerHTML = `<div class="dialog-header"><div><p class="eyebrow">${esc(e.id)} · ${esc(e.state)}</p><h2 id="recordTitle">${esc(e.jurisdiction)}</h2><p>${esc(e.action)} · ${esc(countyLabel(e))}</p></div><button id="closeRecord" type="button" aria-label="Close record">×</button></div>
-      <div class="dialog-body"><p class="status-pill ${statusGroup(e)}">${esc(e.lifecycle)}</p>${e.summary ? `<p class="record-summary">${esc(e.summary)}</p>` : ""}${statusReviewHtml(e)}
-      <h3>Dates & status</h3><dl class="record-facts"><dt>Reported date</dt><dd>${esc(displayDate(e.eventDate))}</dd><dt>Date basis</dt><dd>${esc(e.dateBasis)}</dd><dt>Workbook status</dt><dd>${esc(e.reportedStatus)}</dd>${e.effectiveDate ? `<dt>Reported effective date</dt><dd>${esc(displayDate(e.effectiveDate))}</dd>` : ""}${e.reviewedExpirationDate ? `<dt>Source-checked end date</dt><dd>${esc(displayDate(e.reviewedExpirationDate))}</dd>` : ""}</dl>
+      <div class="dialog-body"><p class="status-pill ${statusCategory(e)}">${esc(statusLabel(e))}</p>${e.summary ? `<p class="record-summary">${esc(e.summary)}</p>` : ""}${statusReviewHtml(e)}
+      <h3>Dates & status</h3><dl class="record-facts"><dt>Reported date</dt><dd>${esc(displayDate(e.eventDate))}</dd><dt>Date basis</dt><dd>${esc(e.dateBasis)}</dd><dt>Detailed status</dt><dd>${esc(e.lifecycle)}</dd><dt>Workbook status</dt><dd>${esc(e.reportedStatus)}</dd>${e.effectiveDate ? `<dt>Reported effective date</dt><dd>${esc(displayDate(e.effectiveDate))}</dd>` : ""}${e.reviewedExpirationDate ? `<dt>Source-checked end date</dt><dd>${esc(displayDate(e.reviewedExpirationDate))}</dd>` : ""}</dl>
       ${e.previousExpirationDates.length ? `<p class="historical-note">Older context recorded an end date of ${e.previousExpirationDates.map(d => esc(displayDate(d.date))).join("; ")} (October 8 snapshot). This is historical information; extensions or replacement rules may exist.</p>` : ""}
       <h3>Evidence review</h3><p>${e.reviewedAt ? `<strong>Source checked ${esc(displayDate(e.reviewedAt))}.</strong> ${esc(e.reviewScope)}` : "Research record. Factual claims have not yet been independently source-checked for this release."}</p>
       ${e.reviewNote ? `<p>${esc(e.reviewNote)}</p>` : ""}
       <p><strong>Source-checked concerns:</strong> ${e.concerns.length ? esc(e.concerns.join(" · ")) : "Not assessed"}</p>
+      <h3>Workbook topics</h3><div class="topic-tags">${topicLabels(e).map(t => `<span>${esc(t)}</span>`).join("") || "Not recorded"}</div><p class="secondary">Imported from 1_Events, columns N–O, row ${e.sourceRow}. These classifications are not independently verified; they are separate from the source-checked concerns above.</p><details><summary>Original topic tags</summary><p>${esc((e.workbookTopics?.tags || []).join(" | "))}</p><p>Subtags: ${esc((e.workbookTopics?.subtags || []).join(" | ") || "None supplied")}</p></details>
       <h3>Facility connection & geography</h3><p>${esc(e.scope)}</p>${e.facilityLinks.length ? `<ul>${e.facilityLinks.map(link => `<li><a href="../?facility=${encodeURIComponent(link.facilityId)}">${esc(facilities[link.facilityId].name)}</a><p>${esc(link.relationship)}. ${esc(link.basis)}</p></li>`).join("")}</ul>` : "<p>No reviewed project association is published for this record.</p>"}<p class="secondary">County: ${esc(e.countyBasis)}</p>
       ${e.geographyReview?.sources.length ? `<p>Geographic match: ${esc(e.geographyReview.matchedName)} · Census ${esc(e.geographyReview.sourceVintage)} · checked ${esc(displayDate(e.geographyReview.checkedAt))}.</p>${sourceList(e.geographyReview.sources)}` : ""}${pipelineHtml(e)}
       ${e.researchNotes ? `<details class="research-notes"><summary>Original research notes</summary><p>${esc(e.researchNotes)}</p></details>` : ""}
@@ -149,6 +166,8 @@
   $("sort").addEventListener("change", () => render());
   $("resetFilters").addEventListener("click", () => { form.reset(); facility = null; $("sort").value = "newest"; updateCounties(); changeMapMode(mapMode); });
   $("countyView").addEventListener("click", () => changeMapMode("counties"));
+  $("topicView").addEventListener("click", () => changeMapMode("topics"));
+  $("mapTopic").addEventListener("change", () => { $("topic").value = $("mapTopic").value; render(); });
   $("stateView").addEventListener("click", () => changeMapMode("states"));
   $("mapStatus").addEventListener("change", () => { $("status").value = $("mapStatus").value; render(); });
   $("mapColor").addEventListener("change", () => render(false));
@@ -167,7 +186,13 @@
   $("statusCoverage").textContent = `${meta.statusReviewed} of ${events.filter(e => e.action === "Moratorium").length} moratorium records have a dated status review; ${meta.inEffectReviewed} have an official-source in-effect finding. Reviewed ${displayDate(meta.statusReviewedAt)}. Remaining records require review.`;
   const params = new URLSearchParams(location.search);
   if (geography) mapMode = params.get("map") === "states" || (!params.has("map") && (params.has("facility") || params.has("event") || params.has("action") && params.get("action") !== "Moratorium")) ? "states" : "counties";
-  if (mapMode === "counties" && !params.has("status")) $("status").value = "@current";
+  if (geography && params.get("map") === "topics") mapMode = "topics";
+  const savedStatus = params.get("status");
+  if (savedStatus && ![...$("status").options].some(o => o.value === savedStatus) && (savedStatus === "@current" || events.some(e => e.lifecycle === savedStatus))) {
+    const label = savedStatus === "@current" ? "Active + unverified reports" : `Saved filter: ${savedStatus}`;
+    $("status").insertAdjacentHTML("beforeend", option(savedStatus, label));
+    $("mapStatus").innerHTML = $("status").innerHTML;
+  }
   for (const key of keys.filter(k => k !== "county")) if (params.has(key)) form.elements.namedItem(key).value = params.get(key);
   updateCounties();
   if (params.has("county")) $("county").value = params.get("county");

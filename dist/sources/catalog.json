@@ -608,8 +608,8 @@
       "title": "NSI local opposition and restriction research",
       "publisher": "University of Virginia National Security Institute (NSI); source publications credited per record",
       "vintage": "DC_Opposition_Master.xlsx; imported 10 December 2026",
-      "use": "879 source-linked NSI research records across 48 states, including a county moratorium map with dated status evidence and jurisdiction views; reviewed project relationships and proposed/development facility context.",
-      "notes": "Sixteen of 595 moratorium records have a dated status review, including eight official-source in-effect findings; 17 records have a scoped source check overall. All 42 previously unmapped enacted-moratorium records are accounted for: 39 county-linked and three statewide. Two cities span multiple counties. Census relationships establish geographic context, not legal applicability. Original workbook claims are preserved separately from review findings. The priority queue uses Proposed and Development inventory phases; Development does not necessarily mean under construction. Unverified intensity, organization, project-name and concern classifications are omitted. Existing aggregate counts and facility inventory flags are not overwritten.",
+      "use": "879 source-linked NSI research records across 48 states: county moratoria with six clear statuses, a Main topics map of six workbook classifications, and reviewed project relationships with facility context.",
+      "notes": "Sixteen of 595 moratorium records have a dated status review, including eight official-source in-effect findings; 17 records have a scoped source check overall. All 42 previously unmapped enacted-moratorium records are accounted for: 39 county-linked and three statewide. Two cities span multiple counties. Census relationships establish geographic context, not legal applicability. Original workbook claims are preserved separately from review findings. The priority queue uses Proposed and Development inventory phases; Development does not necessarily mean under construction. Workbook topic tags and subtags were imported on December 11 and are explicitly unverified. Topic counts overlap; the leading county topic uses the most frequent specific tag, with ties shown separately. Source-checked concerns remain separate. Intensity scores, inferred organizations and project names are omitted. Existing aggregate counts and facility inventory flags are not overwritten.",
       "links": [
         {
           "label": "Browse records and original source links",
@@ -646,6 +646,14 @@
         {
           "label": "Census Gazetteer county subdivisions",
           "url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
+        },
+        {
+          "label": "Moratorium categories and workbook topic methods",
+          "url": "https://github.com/ntimbs/us-data-center-dashboard/blob/main/docs/opposition-topics.md"
+        },
+        {
+          "label": "Main opposition topics map",
+          "url": "../opposition/?map=topics"
         }
       ],
       "reuse": {

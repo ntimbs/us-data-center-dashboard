@@ -56,7 +56,7 @@ test('county map separates reported enactments from scheduled and proposed actio
 test('county counts keep municipal context separate and omit other action types', () => {
   const rows = [{ id: 'a', action: 'Moratorium' }, { id: 'b', action: 'Moratorium' }, { id: 'c', action: 'Ban' }, { id: 'd', action: 'Moratorium' }];
   const summary = model.countySummary(rows, { a: { countyId: '01043', scope: 'county' }, b: { countyId: '01043', scope: 'local' }, c: { countyId: '01043', scope: 'county' } });
-  assert.deepEqual(summary.counties.get('01043'), { county: 1, local: 1, ids: ['a', 'b'], official: 0, reported: 0, unverified: 0, other: 2 });
+  assert.deepEqual(summary.counties.get('01043'), { county: 1, local: 1, ids: ['a', 'b'], official: 0, reported: 0, unverified: 0, other: 2, statuses: {unclear: 2} });
   assert.equal(summary.unmapped, 1);
   assert.equal(summary.mapped, 2);
 });
@@ -86,4 +86,53 @@ test('facility cards preserve the reported exemption relationship', async () => 
   assert.ok(!container.innerHTML.includes('Documented project opposition'));
   assert.ok(container.innerHTML.includes('Status checked 2026-12-10'));
   assert.ok(container.innerHTML.includes('Same-county context'));
+});
+
+
+test('simple statuses partition moratoria without treating expired deadlines as confirmed endings', () => {
+  const moratoria = events.filter(e => e.action === 'Moratorium');
+  const counts = Object.fromEntries(model.statusCategories.map(c => [c.id, model.filterEvents(moratoria, {status:'@'+c.id}).length]));
+  assert.deepEqual(counts, {active:9, scheduled:1, proposed:41, ended:3, not_adopted:28, unclear:513});
+  assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),595);
+  assert.equal(model.statusCategory(events.find(e=>e.id==='EVT_0154')), 'unclear');
+  assert.equal(model.statusCategory(events.find(e=>e.id==='EVT_0145')), 'active');
+  assert.equal(model.countyStatus({statuses:{active:1,unclear:2,ended:1}}), 'active');
+  assert.equal(model.countyStatus({statuses:{unclear:1,ended:1}}), 'unclear');
+});
+
+test('topic filters retain workbook counts and do not promote them to verified concerns', () => {
+  const expected = {energy:185, land:156, cost:117, environment:50, process:168, general:433};
+  for (const [topic, count] of Object.entries(expected)) {
+    assert.equal(model.filterEvents(events, {topic}).length, count);
+    assert.equal(meta.topicCounts[topic], count);
+  }
+  const cullman = events.find(e=>e.id==='EVT_0003');
+  assert.deepEqual(cullman.workbookTopics.ids, ['process']);
+  assert.ok(!cullman.concerns.includes('Government process'));
+  assert.ok(cullman.workbookTopics.basis.includes('not independently verified'));
+  assert.equal(model.filterEvents(events, {topic:'environment', state:'MI', county:'MI:washtenaw'}).filter(e=>e.id==='EVT_0417').length, 1);
+  const csv = model.toCsv([cullman], meta.importedAt);
+  assert.ok(csv.includes('workbook_topic_tags'));
+  assert.ok(csv.includes('Governance_Transparency'));
+  assert.ok(csv.includes('not independently verified'));
+});
+
+test('topic map handles all actions, multiple tags, tied leaders and multi-county counts', () => {
+  const {eventAssociations} = JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../dist/opposition/counties.json')));
+  const summary = model.topicSummary(events,eventAssociations);
+  assert.equal(summary.mapped,794);
+  assert.equal(summary.unmapped,82);
+  assert.equal(summary.statewide,3);
+  const rows = [
+    {id:'a',action:'Ban',workbookTopics:{ids:['energy','land','land']}},
+    {id:'b',action:'Moratorium',workbookTopics:{ids:['general']}}
+  ];
+  const joins = {a:[{countyId:'one'},{countyId:'two'},{countyId:'one'}],b:[{countyId:'one'}]};
+  const two = model.topicSummary([...rows,rows[0]],joins);
+  assert.equal(two.mapped,2);
+  assert.deepEqual(two.counties.get('one').topics,{energy:1,land:1,general:1});
+  assert.equal(model.leadingTopic(two.counties.get('one')),'mixed');
+  assert.equal(model.leadingTopic({topics:{energy:1,general:100}}),'energy');
+  assert.equal(model.leadingTopic({topics:{general:3}}),'general');
+  assert.equal(model.leadingTopic({topics:{}}),'uncoded');
 });

@@ -3,8 +3,19 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const swatch = (color, text) => `<span><i style="--swatch:${color}"></i>${text}</span>`;
   const stateColor = count => count >= 60 ? "#56d9ba" : count >= 30 ? "#24998e" : count >= 10 ? "#1d6572" : count ? "#12354a" : "#101e2b";
-  window.createOppositionMap = ({ svg, geography, states, facilities, pipelineCounties, onCounty, onState, onRecord }) => {
+  window.createOppositionMap = ({ svg, geography, states, facilities, pipelineCounties, topics, onCounty, onState, onRecord, onTopic }) => {
     const counties = geography?.counties || [];
+    const model = window.OppositionModel;
+    const topicById = new Map(topics.map(t => [t.id, t]));
+    const topicStyle = id => topicById.get(id) || ({mixed: {label: "Mixed topics (tie)", color: "#c7d1da"}, uncoded: {label: "Topic not recorded", color: "#728699"}}[id]);
+    const statusById = new Map(model.statusCategories.map(c => [c.id, c]));
+    const noRecord = "#101e2b";
+    const topicOpacity = count => count >= 5 ? 1 : count >= 2 ? .72 : .46;
+    function topicList(counts) {
+      const ranked = topics.filter(t => counts[t.id]).sort((a, b) => counts[b.id] - counts[a.id]);
+      const max = Math.max(1, ...ranked.map(t => counts[t.id]));
+      return `<div class="topic-ranking">${ranked.map(t => `<button type="button" data-topic="${t.id}"><span>${esc(t.label)}</span><strong>${counts[t.id]}</strong><i style="--topic-color:${t.color};width:${100 * counts[t.id] / max}%"></i></button>`).join("")}</div>`;
+    }
     const countyById = new Map(counties.map(c => [c.id, c]));
     const countyPaths = new Map(), statePaths = new Map();
     const stateNames = new Map(states.map(s => [s.abbr, s.name]));
@@ -60,7 +71,7 @@
         return;
       }
       const target = e.target.closest("path");
-      if (!target || (mode === "counties" && !target.dataset.county)) { hover.hidden = true; return; }
+      if (!target || (mode !== "states" && !target.dataset.county)) { hover.hidden = true; return; }
       const rect = svg.parentElement.getBoundingClientRect();
       hover.textContent = target.getAttribute("aria-label"); hover.hidden = false;
       hover.style.left = `${Math.max(0, Math.min(e.clientX - rect.left + 12, rect.width - 260))}px`;
@@ -70,52 +81,71 @@
     svg.addEventListener("pointercancel", () => { drag = null; moved = false; hover.hidden = true; });
     svg.addEventListener("pointerleave", () => { hover.hidden = true; if (!moved) drag = null; });
     function select(target) {
-      if (mode === "counties" && target?.dataset.county) onCounty(countyById.get(target.dataset.county));
+      if (mode !== "states" && target?.dataset.county) onCounty(countyById.get(target.dataset.county));
       if (mode === "states" && target?.dataset.state) onState(target.dataset.state);
     }
     svg.addEventListener("click", e => { if (!moved) select(e.target.closest("path")); moved = false; });
     svg.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(e.target.closest("path")); } });
     return {
-      update({ mapMode, filtered, selectedState, selectedCounty, eventById, colorBy }) {
+      update({ mapMode, filtered, selectedState, selectedCounty, eventById, colorBy, selectedTopic }) {
         mode = mapMode; currentState = selectedState;
+        const isCounty = mode !== "states", isTopic = mode === "topics";
         const fitKey = `${mode}:${currentState}`;
         if (fitKey !== lastFit) { fit(); lastFit = fitKey; }
-        countyLayer.style.display = mode === "counties" ? "" : "none";
-        stateLayer.classList.toggle("boundary-overlay", mode === "counties");
-        svg.setAttribute("aria-label", mode === "counties" ? "County moratorium records; select a county for evidence" : "Research coverage by state");
-        summary = window.OppositionModel.countySummary(filtered, geography?.eventAssociations || {});
+        countyLayer.style.display = isCounty ? "" : "none";
+        stateLayer.classList.toggle("boundary-overlay", isCounty);
+        svg.setAttribute("aria-label", isTopic ? "Opposition topics by county; select a county for records" : isCounty ? "Moratorium status by county; select a county for records" : "Research coverage by state");
+        summary = isTopic ? model.topicSummary(filtered, geography?.eventAssociations || {}) : model.countySummary(filtered, geography?.eventAssociations || {});
         stateCounts = new Map(); filtered.forEach(e => stateCounts.set(e.state, (stateCounts.get(e.state) || 0) + 1));
         for (const county of counties) {
           const el = countyPaths.get(county.id), value = summary.counties.get(county.id);
-          const label = `${county.name}, ${county.state}: ${value ? `${value.official} officially reviewed in effect, ${value.reported} reviewed reporting, ${value.unverified} unverified, ${value.other} other-status records. ${value.county} county-level; ${value.local} municipal or utility.` : "no matching moratorium record"}`;
-          el.setAttribute("fill", colorBy === "scope" ? value?.county ? "#36b9ac" : value?.local ? "#d5a95e" : "#101e2b" : value?.official ? "#36b9ac" : value?.reported ? "#71b8e5" : value?.unverified ? "#d5a95e" : value ? "#a59acb" : "#101e2b");
+          let fill = noRecord, detail = "No matching record", opacity = 1;
+          if (value && isTopic) {
+            const leader = selectedTopic || model.leadingTopic(value), style = topicStyle(leader);
+            fill = style.color;
+            opacity = selectedTopic ? topicOpacity(value.topics[selectedTopic] || 0) : 1;
+            detail = `${selectedTopic ? style.label : "Main topic: " + style.label}. ${value.ids.length} records. ` + topics.filter(t => value.topics[t.id]).map(t => `${t.label}: ${value.topics[t.id]}`).join("; ");
+          } else if (value) {
+            const status = statusById.get(model.countyStatus(value));
+            fill = colorBy === "scope" ? value.county ? "#48c6ae" : "#d6ad65" : status.color;
+            detail = model.statusCategories.filter(c => value.statuses[c.id]).map(c => `${c.label}: ${value.statuses[c.id]}`).join("; ") + `. ${value.county} county-level; ${value.local} municipal or utility.`;
+          }
+          const label = `${county.name}, ${county.state}: ${detail}`;
+          el.setAttribute("fill", fill); el.setAttribute("fill-opacity", opacity);
           el.setAttribute("aria-label", label); el.querySelector("title").textContent = label;
-          el.setAttribute("tabindex", mode === "counties" && value ? "0" : "-1");
+          el.setAttribute("tabindex", isCounty && value ? "0" : "-1");
           el.setAttribute("aria-pressed", String(selectedCounty === `${county.state}:${county.key}`));
         }
         for (const state of states) {
           const el = statePaths.get(state.abbr), count = stateCounts.get(state.abbr) || 0;
-          el.setAttribute("fill", mode === "counties" ? "none" : stateColor(count));
+          el.setAttribute("fill", isCounty ? "none" : stateColor(count));
           el.setAttribute("aria-label", `${state.name}: ${count} matching research records`);
           el.querySelector("title").textContent = `${state.name}: ${count} matching research records`;
-          el.setAttribute("aria-pressed", String(mode === "states" && selectedState === state.abbr));
-          el.setAttribute("tabindex", mode === "states" ? "0" : "-1");
-          el.setAttribute("aria-hidden", String(mode === "counties"));
+          el.setAttribute("aria-pressed", String(!isCounty && selectedState === state.abbr));
+          el.setAttribute("tabindex", !isCounty ? "0" : "-1");
+          el.setAttribute("aria-hidden", String(isCounty));
         }
-        document.getElementById("mapTitle").textContent = mode === "counties" ? "County moratoria" : "Research coverage by state";
-        document.getElementById("mapLegend").innerHTML = mode === "counties" ? (colorBy === "scope" ? swatch("#36b9ac", "County-level action reported") + swatch("#d5a95e", "Municipal / utility action only") : swatch("#36b9ac", "In effect · official source reviewed") + swatch("#71b8e5", "In effect · reviewed reporting") + swatch("#d5a95e", "Enacted · current status unverified") + swatch("#a59acb", "Other selected status")) + swatch("#101e2b", "No matching record") : [["#12354a","1–9"],["#1d6572","10–29"],["#24998e","30–59"],["#56d9ba","60+"],["#101e2b","No matching records"]].map(([c,t]) => swatch(c,t)).join("");
-        document.getElementById("mapSummary").textContent = mode === "counties" ? `${summary.counties.size} ${summary.counties.size === 1 ? "county" : "counties"} with matching records · ${summary.mapped} mapped record${summary.mapped === 1 ? "" : "s"} · ${summary.unmapped} unresolved · ${summary.statewide} statewide records in the table` : "Counts reflect the collection and your filters.";
-        document.getElementById("mapNote").textContent = mode === "counties" ? (colorBy === "scope" ? "Color distinguishes county-level actions from municipal or utility context. A county-level action may cover only unincorporated areas. " : "Color shows the strongest matching status evidence in each county. Multiple local rules may coexist. ") + "No color establishes countywide applicability. Multi-county records count once in record totals." : "Record counts describe research coverage, not public sentiment.";
+        const currentTopic = topicById.get(selectedTopic);
+        document.getElementById("mapTitle").textContent = isTopic ? currentTopic?.label || "Main opposition topics" : isCounty ? "Moratorium status" : "Research coverage by state";
+        document.getElementById("mapLegend").innerHTML = isTopic ? (currentTopic ? [1, 2, 5].map((count, i) => `<span><i style="--swatch:${currentTopic.color};opacity:${topicOpacity(count)}"></i>${["1 record", "2–4 records", "5+ records"][i]}</span>`).join("") : topics.map(t => swatch(t.color, t.label)).join("") + swatch("#c7d1da", "Mixed topics (tie)")) + swatch(noRecord, "No matching record") : isCounty ? (colorBy === "scope" ? swatch("#48c6ae", "County government") + swatch("#d6ad65", "City, town or utility only") : model.statusCategories.map(c => swatch(c.color, c.label)).join("")) + swatch(noRecord, "No matching record") : [["#12354a","1–9"],["#1d6572","10–29"],["#24998e","30–59"],["#56d9ba","60+"],[noRecord,"No matching records"]].map(([c,t]) => swatch(c,t)).join("");
+        document.getElementById("mapSummary").textContent = isCounty ? `${summary.counties.size} counties with records · ${summary.mapped} mapped records · ${summary.unmapped} unresolved · ${summary.statewide} statewide` : "Counts reflect the collection and your filters.";
+        document.getElementById("mapNote").textContent = isTopic ? (currentTopic ? "Shading counts records tagged with this topic. " : "Color shows the most common specific topic in each county. Ties show Mixed topics; General rules means no specific topic was tagged. ") + "Workbook classifications are not independently verified and do not measure public opinion. Records can have several topics." : isCounty ? (colorBy === "scope" ? "Color identifies the level of government. County actions may cover only unincorporated land. " : "Where statuses overlap, color prioritizes Active, then Status unclear, Scheduled, Proposed, Ended and Not adopted. ") + "Open a county for the full mix. A color does not mean every facility in the county is covered." : "Record counts describe research coverage, not public sentiment.";
         const selected = counties.find(c => `${c.state}:${c.key}` === selectedCounty);
         const panel = document.getElementById("mapEvidence");
-        if (mode === "counties" && selected) {
+        if (isCounty && selected) {
           const value = summary.counties.get(selected.id), ids = value?.ids || [];
           const pipeline = (pipelineCounties?.[`${selected.state}:${selected.key}`] || []).map(id => facilities[id]);
-          panel.innerHTML = `<p class="eyebrow">${esc(stateNames.get(selected.state) || selected.state)}</p><h2>${esc(selected.name)}</h2><p>${ids.length} matching moratorium record${ids.length === 1 ? "" : "s"}.</p>${ids.length ? `<p class="secondary">${value.county} county-level · ${value.local} municipal or utility</p><div class="county-evidence-list">${ids.slice(0, 5).map(id => { const e = eventById.get(id); return `<article><button type="button" data-county-record="${esc(id)}">${esc(e.jurisdiction)}</button><p>${esc(e.lifecycle)}${e.statusReview ? `<br>Status checked ${esc(e.statusReview.checkedAt)}` : ""}</p></article>`; }).join("")}</div><a href="#recordsTitle">See all county records below</a>` : "<p>No matching record is in this collection. This does not establish that the county has no moratorium.</p>"}<p class="secondary">County boundaries provide context. Open a record to check the jurisdiction, reported dates, and sources.</p>${pipeline.length ? `<h3>Pipeline facilities in this county</h3><p class="secondary">${pipeline.length} Proposed / Development inventory records. Applicability is unverified unless a record documents it.</p><ul class="pipeline-list">${pipeline.slice(0, 5).map(f => `<li><a href="../?facility=${encodeURIComponent(f.id)}">${esc(f.name)}</a><span>${esc(f.phase)}</span></li>`).join("")}</ul>${pipeline.length > 5 ? `<p class="secondary">Showing 5 of ${pipeline.length}; full IDs are in the review queue.</p>` : ""}` : ""}`;
-          panel.querySelectorAll("[data-county-record]").forEach(button => button.addEventListener("click", () => onRecord(button.dataset.countyRecord)));
+          const breakdown = isTopic ? `<h3>Topics in matching records</h3>${topicList(value?.topics || {})}<p class="secondary">Workbook tags. One record can contribute to several topics.</p>` : value ? `<div class="county-statuses">${model.statusCategories.filter(c => value.statuses[c.id]).map(c => `<span class="status-pill ${c.id}">${esc(c.label)} <strong>${value.statuses[c.id]}</strong></span>`).join("")}</div><p class="secondary">${value.county} county-level · ${value.local} municipal or utility</p>` : "";
+          panel.innerHTML = `<p class="eyebrow">${esc(stateNames.get(selected.state) || selected.state)}</p><h2>${esc(selected.name)}</h2><p>${ids.length} matching ${isTopic ? "research" : "moratorium"} record${ids.length === 1 ? "" : "s"}.</p>${breakdown}${ids.length ? `<div class="county-evidence-list">${ids.slice(0, 5).map(id => { const e = eventById.get(id); return `<article><button type="button" data-county-record="${esc(id)}">${esc(e.jurisdiction)}</button><p>${isTopic ? (e.workbookTopics?.ids || []).map(id => esc(topicById.get(id).label)).join(", ") : `${esc(model.statusLabel(e))}${e.statusReview ? ` · Checked ${esc(e.statusReview.checkedAt)}` : " · Not reviewed"}`}</p></article>`; }).join("")}</div><a href="#recordsTitle">See all county records below</a>` : "<p>No matching record in this collection. Coverage remains unknown.</p>"}${!isTopic && pipeline.length ? `<h3>Pipeline facilities</h3><p class="secondary">${pipeline.length} Proposed / Development records in this county. Geographic context does not establish applicability.</p><ul class="pipeline-list">${pipeline.slice(0, 5).map(f => `<li><a href="../?facility=${encodeURIComponent(f.id)}">${esc(f.name)}</a><span>${esc(f.phase)}</span></li>`).join("")}</ul>` : ""}`;
+        } else if (isTopic) {
+          const counts = {};
+          for (const e of filtered) for (const id of new Set(e.workbookTopics?.ids || [])) counts[id] = (counts[id] || 0) + 1;
+          panel.innerHTML = `<p class="eyebrow">Workbook topics</p><h2>Topics in this selection</h2><p>Choose a topic to see where it appears, or select a county for its records.</p>${topicList(counts)}<p class="secondary">Counts include all matching records, including those without county locations. Several topics can occur in one record.</p><a href="#methodology">How topics are mapped</a>`;
         } else {
-          panel.innerHTML = `<p class="eyebrow">Explore the evidence</p><h2>${mode === "counties" ? "Where moratoria are reported" : "From a local action to its source"}</h2><p>${mode === "counties" ? "Select a county for dated status findings, sources, and pipeline facility context. Use the status filter to isolate official-source in-effect findings." : "Select a state to browse its local action records."}</p><dl><dt>County-level action</dt><dd>A record names the county jurisdiction. Its legal reach may be limited to unincorporated areas.</dd><dt>Municipal / utility action</dt><dd>A town, city, or utility is associated with this county. The action does not necessarily cover the whole county.</dd><dt>No matching record</dt><dd>Coverage is unknown; it does not mean no restriction exists.</dd></dl><a href="#methodology">Collection notes & attribution</a>`;
+          panel.innerHTML = `<p class="eyebrow">Read the map</p><h2>${isCounty ? "What statuses mean" : "Explore local actions"}</h2>${isCounty ? `<dl>${model.statusCategories.map(c => `<dt><span class="status-dot" style="--swatch:${c.color}"></span>${c.label}</dt><dd>${c.description}</dd>`).join("")}</dl>` : "<p>Select a state to browse local actions and their source links.</p>"}<p class="secondary">Cities, towns and utilities may affect only part of a county. No matching record means coverage is unknown.</p><a href="#methodology">Methods & sources</a>`;
         }
+        panel.querySelectorAll("[data-county-record]").forEach(button => button.addEventListener("click", () => onRecord(button.dataset.countyRecord)));
+        panel.querySelectorAll("[data-topic]").forEach(button => button.addEventListener("click", () => onTopic(button.dataset.topic)));
       }
     };
   };

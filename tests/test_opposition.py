@@ -24,6 +24,15 @@ class ImportRules(unittest.TestCase):
         self.assertEqual(opposition.lifecycle({"reportedStatus": "Enacted", "effectiveDate": "2027-01-01"}, "2026-12-10"), "Scheduled")
         self.assertEqual(opposition.lifecycle({"reportedStatus": "Defeated", "effectiveDate": "2027-01-01"}, "2026-12-10"), "Defeated")
 
+    def test_topic_import_preserves_codes_and_rejects_unknown_categories(self):
+        actual = opposition.workbook_topics({"framing_tags": "Environmental|Grid_Energy|Environmental", "framing_subtags": "water|utility"})
+        self.assertEqual(actual["ids"], ["environment", "energy"])
+        self.assertEqual(actual["tags"], ["Environmental", "Grid_Energy"])
+        self.assertEqual(actual["subtags"], ["water", "utility"])
+        self.assertEqual(opposition.workbook_topics({})["ids"], [])
+        with self.assertRaises(AssertionError):
+            opposition.workbook_topics({"framing_tags": "unknown"})
+
     def test_url_queries_are_preserved_and_schemes_restricted(self):
         u = "https://example.org/a?ID=123&search=x;y"
         self.assertEqual(opposition.urls(u + " | javascript:alert(1)"), [u])

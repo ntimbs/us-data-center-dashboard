@@ -323,9 +323,9 @@ Uses the project’s geocoded FracTracker local-action workbook. A county action
 
 **Version / snapshot:** DC_Opposition_Master.xlsx; imported 10 December 2026
 
-**Used for:** 879 source-linked NSI research records across 48 states, including a county moratorium map with dated status evidence and jurisdiction views; reviewed project relationships and proposed/development facility context.
+**Used for:** 879 source-linked NSI research records across 48 states: county moratoria with six clear statuses, a Main topics map of six workbook classifications, and reviewed project relationships with facility context.
 
-Sixteen of 595 moratorium records have a dated status review, including eight official-source in-effect findings; 17 records have a scoped source check overall. All 42 previously unmapped enacted-moratorium records are accounted for: 39 county-linked and three statewide. Two cities span multiple counties. Census relationships establish geographic context, not legal applicability. Original workbook claims are preserved separately from review findings. The priority queue uses Proposed and Development inventory phases; Development does not necessarily mean under construction. Unverified intensity, organization, project-name and concern classifications are omitted. Existing aggregate counts and facility inventory flags are not overwritten.
+Sixteen of 595 moratorium records have a dated status review, including eight official-source in-effect findings; 17 records have a scoped source check overall. All 42 previously unmapped enacted-moratorium records are accounted for: 39 county-linked and three statewide. Two cities span multiple counties. Census relationships establish geographic context, not legal applicability. Original workbook claims are preserved separately from review findings. The priority queue uses Proposed and Development inventory phases; Development does not necessarily mean under construction. Workbook topic tags and subtags were imported on December 11 and are explicitly unverified. Topic counts overlap; the leading county topic uses the most frequent specific tag, with ties shown separately. Source-checked concerns remain separate. Intensity scores, inferred organizations and project names are omitted. Existing aggregate counts and facility inventory flags are not overwritten.
 
 **Reuse: NSI project research; underlying source terms apply.** This collection forms part of NSI’s data-center research project. Attribution is retained for each underlying source; no blanket open-data license is asserted. FracTracker context carries its noncommercial sharing terms. The existing opposition tracker is credited under CC BY 4.0. The original workbook and inferred organization/venue tables are not redistributed.
 
@@ -338,6 +338,8 @@ Sixteen of 595 moratorium records have a dated status review, including eight of
 - [Moratorium review queue (CSV)](dist/sources/../opposition/review-priorities.csv)
 - [Census 2020 place-to-county relationships](https://www2.census.gov/geo/docs/reference/codes2020/national_place_by_county2020.txt)
 - [Census Gazetteer county subdivisions](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html)
+- [Moratorium categories and workbook topic methods](https://github.com/ntimbs/us-data-center-dashboard/blob/main/docs/opposition-topics.md)
+- [Main opposition topics map](dist/sources/../opposition/?map=topics)
 
 ## Elections
 

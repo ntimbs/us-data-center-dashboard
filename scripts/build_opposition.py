@@ -17,6 +17,23 @@ from urllib.parse import urlsplit
 
 SITE = Path(__file__).resolve().parents[1]
 CONTEXT = SITE.parent / "Local Opposition/US Opposition Layer/Layer 08 Local Opposition/US_Data_Centers_Local_Opposition.gpkg"
+TOPICS = [
+    {"id": "energy", "label": "Energy & grid", "sourceTag": "Grid_Energy", "color": "#60b7df"},
+    {"id": "land", "label": "Land use & noise", "sourceTag": "Land_Use_Noise", "color": "#d6ad65"},
+    {"id": "cost", "label": "Costs & taxes", "sourceTag": "Financial_Tax", "color": "#dc8b9c"},
+    {"id": "environment", "label": "Environment & water", "sourceTag": "Environmental", "color": "#58c3a5"},
+    {"id": "process", "label": "Government process", "sourceTag": "Governance_Transparency", "color": "#ad9cdd"},
+    {"id": "general", "label": "General rules", "sourceTag": "General_Regulatory", "color": "#728699"},
+]
+
+
+def workbook_topics(raw):
+    tags = list(dict.fromkeys(t.strip() for t in (raw.get("framing_tags") or "").split("|") if t.strip()))
+    by_tag = {t["sourceTag"]: t["id"] for t in TOPICS}
+    assert set(tags) <= set(by_tag), f"Unknown topic tags: {set(tags) - set(by_tag)}"
+    return {"ids": [by_tag[t] for t in tags], "tags": tags,
+            "subtags": list(dict.fromkeys(t.strip() for t in (raw.get("framing_subtags") or "").split("|") if t.strip())),
+            "basis": "Workbook classification; not independently verified"}
 
 
 def norm(value):
@@ -95,7 +112,7 @@ def csv_safe(value):
     return "'" + text if text.lstrip().startswith(("=", "+", "-", "@")) or text.startswith(("\t", "\r")) else text
 
 
-def build(workbook, snapshot, context):
+def build(workbook, snapshot, context, topics_imported_at=None):
     from openpyxl import load_workbook
     sheet = load_workbook(workbook, read_only=True, data_only=True)["1_Events"]
     rows = iter(sheet.values)
@@ -159,6 +176,7 @@ def build(workbook, snapshot, context):
             "candidateAddition": not (matching_places or matching_urls),
         }
         event.update(overrides.get(event["id"], {}))
+        event["workbookTopics"] = workbook_topics(raw)
         event["originalCounty"] = raw["county"] or None
         event["geographyReview"] = geography_reviews.get(event["id"])
         event["geographyScope"] = "statewide" if event["geographyReview"] and event["geographyReview"].get("scope") == "statewide" else "local"
@@ -225,16 +243,19 @@ def build(workbook, snapshot, context):
         "statusReviewed": len(status_reviews),
         "statusReviewedAt": max(r["checkedAt"] for r in status_reviews.values()),
         "inEffectReviewed": sum(e["lifecycle"] == "In effect at review" for e in events),
+        "topicsImportedAt": topics_imported_at or snapshot,
+        "topicSource": "DC_Opposition_Master.xlsx, 1_Events!N:O (framing_tags and framing_subtags)",
+        "topicCounts": {t["id"]: sum(t["id"] in e["workbookTopics"]["ids"] for e in events) for t in TOPICS},
         "recoveredCounty": sum(e["countyBasis"].startswith("Inherited") for e in events),
         "missingDate": sum(not e["eventDate"] for e in events),
         "sourceChecked": sum(bool(e["reviewedAt"]) for e in events),
         "credit": "University of Virginia National Security Institute (NSI), local opposition research; underlying sources credited on each record. Geographic context: FracTracker Alliance. Existing opposition references: Cam Acosta, George Ingebretsen and community contributors (CC BY 4.0).",
         "coverage": "A research collection of reported local actions, not a census of opposition or an opinion survey. No record means coverage is unknown. Existing map aggregates retain their October 8 context; these records are not added to them.",
-        "excludedFields": ["Intensity scores", "Inferred organizations and meeting venues", "Unverified project names and concern tags", "Automated key-pattern claims"],
+        "excludedFields": ["Intensity scores", "Inferred organizations and meeting venues", "Unverified project names", "Automated key-pattern claims"],
     }
     output = SITE / "dist/opposition"
     output.mkdir(exist_ok=True)
-    (output / "data.json").write_text(json.dumps({"meta": meta, "events": events, "states": [{k: s[k] for k in ("abbr", "name", "path")} for s in dashboard["states"]], "facilities": facilities, "pipelineCounties": dict(pipeline_counties)}, ensure_ascii=False, separators=(",", ":")) + "\n")
+    (output / "data.json").write_text(json.dumps({"meta": meta, "events": events, "topics": TOPICS, "states": [{k: s[k] for k in ("abbr", "name", "path")} for s in dashboard["states"]], "facilities": facilities, "pipelineCounties": dict(pipeline_counties)}, ensure_ascii=False, separators=(",", ":")) + "\n")
     (output / "facility-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n")
     with (output / "review-priorities.csv").open("w", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
@@ -250,5 +271,6 @@ if __name__ == "__main__":
     parser.add_argument("workbook", type=Path)
     parser.add_argument("--snapshot", required=True, type=date.fromisoformat)
     parser.add_argument("--context", type=Path, default=CONTEXT)
+    parser.add_argument("--topics-imported-at", type=date.fromisoformat)
     args = parser.parse_args()
-    build(args.workbook, args.snapshot.isoformat(), args.context)
+    build(args.workbook, args.snapshot.isoformat(), args.context, args.topics_imported_at.isoformat() if args.topics_imported_at else None)

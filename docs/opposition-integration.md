@@ -1,6 +1,6 @@
 # Local opposition research integration
 
-Released 10 December 2026. [Explore the collection](https://ntimbs.github.io/us-data-center-dashboard/opposition/).
+Updated 11 December 2026. [Explore the collection](https://ntimbs.github.io/us-data-center-dashboard/opposition/).
 
 The `DC_Opposition_Master.xlsx` workbook extends the University of Virginia National Security Institute’s opposition research with a source-linked collection in the dashboard. It is not a representative survey or a verified census of opposition. The original workbook is unchanged and is not distributed in this repository.
 
@@ -50,13 +50,13 @@ The explorer and source catalogue identify this as a University of Virginia Nati
 
 These initial reviews are supplemented by the [16 dated moratorium status reviews](moratorium-review-2026-12-10.md). Seventeen records in total have a scoped source check. Checks cover the stated claims, not every sentence in the original notes or current legal applicability. No end date is inferred solely from a stated minimum duration.
 
-Unverified intensity scores, organization and venue tables, inferred project names, concern tags and automatic pattern claims are omitted. Concern filters use only the explicitly reviewed tags. A source publisher is not treated as an organizer, and same-day actions are not presented as proof of coordination.
+Unverified intensity scores, organization and venue tables, inferred project names and automatic pattern claims are omitted. Workbook topic tags are now available in a separate, explicitly unverified view; see [topic mapping and category definitions](opposition-topics.md). Concern filters use only the explicitly reviewed tags. A source publisher is not treated as an organizer, and same-day actions are not presented as proof of coordination.
 
 ## County moratorium map
 
 The county moratorium map uses the existing 2024 Census county and county-equivalent boundaries for the 50 states and District of Columbia (3,144 features). It now has county associations for 794 records; 82 remain unresolved and three are explicitly statewide. Reviewed Census place-to-county and county-subdivision identities account for all 42 formerly unmapped enacted-moratorium records. Arvada and Raleigh retain both associated counties. No fuzzy or point-based geography is inferred.
 
-The default selection includes 521 moratorium records: eight official-source in-effect findings, one reported in-effect finding, and 512 enacted records whose current status remains unverified. The map colors reflect these evidence categories. Known ended, proposed, scheduled, and past-endpoint records remain available through the status filter; all statuses total 595 moratorium records. The alternative jurisdiction color view distinguishes county-level actions from municipal or utility context. Neither color establishes countywide applicability, and an uncolored county indicates unknown coverage. Multi-county records count once in record totals.
+The default selection includes all 595 moratorium records. Six short status categories show Active (9), Scheduled (1), Proposed (41), Ended (3), Not adopted (28), and Status unclear (513). Active combines official-source and reviewed-report findings while retaining source distinctions in record details. A passed endpoint without confirmed termination remains unclear. County panels list every matching status; county color prioritizes Active, Status unclear, Scheduled, Proposed, Ended, then Not adopted. The alternative jurisdiction color view distinguishes county government from municipal or utility context. Multi-county records count once in record totals. The [topic view](opposition-topics.md) maps the workbook's six topic classifications across all action types.
 
 Select a county for its supporting records and original source links. State selection fits the map to that state; zoom and pan support smaller counties. The state coverage view retains all action types. Map filters, county selection, and record links can be shared by URL.
 
@@ -65,7 +65,7 @@ Select a county for its supporting records and original source links. State sele
 The importer requires Python with `openpyxl` and the project's local October 8 GeoPackage. It opens the workbook and GeoPackage read-only. Scoped overrides live in `scripts/opposition-reviewed.json`; dated status findings and geographic corrections live in `scripts/opposition-status-reviewed.json` and `scripts/opposition-geography-reviewed.json`. The [review record](moratorium-review-2026-12-10.md) documents scope, sources, remaining work and geographic reproduction.
 
 ```sh
-python3 scripts/build_opposition.py /path/to/DC_Opposition_Master.xlsx --snapshot 2026-12-10
+python3 scripts/build_opposition.py /path/to/DC_Opposition_Master.xlsx --snapshot 2026-12-10 --topics-imported-at 2026-12-11
 python3 scripts/build_opposition_counties.py
 python3 scripts/build_sources.py
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
@@ -73,6 +73,6 @@ node --test tests/opposition.test.cjs
 python3 scripts/validate_data.py
 ```
 
-Outputs are `dist/opposition/data.json`, a smaller `facility-index.json`, `counties.json` with simplified display geometry and explicit event associations, and `review-priorities.csv` covering all 595 moratorium records. The explorer offers county moratorium and state coverage maps, state/county/action/status/review/concern/date and facility-context filters, pagination, shareable record URLs, and filtered CSV export with provenance. CSV cells neutralize spreadsheet formulas. The browser fetches local static assets and makes no automatic requests to source websites.
+Outputs are `dist/opposition/data.json`, a smaller `facility-index.json`, `counties.json` with simplified display geometry and explicit event associations, and `review-priorities.csv` covering all 595 moratorium records. The explorer offers county moratorium, opposition topic and state coverage maps, state/county/action/status/review/concern/date and facility-context filters, pagination, shareable record URLs, and filtered CSV export with provenance. CSV cells neutralize spreadsheet formulas. The browser fetches local static assets and makes no automatic requests to source websites.
 
 For a further source review, add the exact claims checked, supporting URLs, review date, and any corrected dates or facility association to the overrides file, rebuild, and rerun the checks. Keep the underlying workbook values and the review decisions distinguishable.
