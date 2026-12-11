@@ -140,8 +140,8 @@ test('topic map handles all actions, multiple tags, tied leaders and multi-count
 
 test('reviewed topics never fall back to unsupported or inaccessible workbook tags', () => {
   const rows = model.filterEvents(events, {topicBasis:'reviewed'});
-  assert.equal(rows.length, 30);
-  assert.equal(model.filterEvents(events, {topicBasis:'reviewed', topic:'cost'}).length, 6);
+  assert.equal(rows.length, 63);
+  assert.equal(model.filterEvents(events, {topicBasis:'reviewed', topic:'cost'}).length, 11);
   const pwc = events.find(e=>e.id==='EVT_0819');
   assert.ok(model.topicIds(pwc, 'workbook').includes('cost'));
   assert.deepEqual(model.topicIds(pwc, 'reviewed'), ['land']);
@@ -152,7 +152,7 @@ test('reviewed topics never fall back to unsupported or inaccessible workbook ta
   assert.equal(maricopa.topicReview.sources[0].outcome, 'reviewed');
   assert.deepEqual(model.topicIds(maricopa, 'reviewed'), []);
   assert.ok(!rows.includes(maricopa));
-  assert.equal(model.filterEvents(events, {topicBasis:'reviewed', state:'GA', topic:'cost'}).length, 2);
+  assert.equal(model.filterEvents(events, {topicBasis:'reviewed', state:'GA', topic:'cost'}).length, 4);
   const csv = model.toCsv([pwc], meta.importedAt);
   assert.ok(csv.includes('source_supported_topics'));
   assert.ok(csv.includes('cost: not supported in reviewed material'));
@@ -162,7 +162,8 @@ test('reviewed topics never fall back to unsupported or inaccessible workbook ta
 test('reviewed county topics and proposed-only priority remain independent from old tags and development', () => {
   const {eventAssociations} = JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../dist/opposition/counties.json')));
   const summary = model.topicSummary(events, eventAssociations, 'reviewed');
-  assert.equal(summary.mapped + summary.unmapped + summary.statewide, 30);
+  assert.equal(summary.mapped + summary.unmapped + summary.statewide, 63);
+  assert.equal(summary.counties.size, 35);
   const pwc = summary.counties.get('51153');
   assert.deepEqual(pwc.topics, {land:1});
   const fulton = summary.counties.get('13121');

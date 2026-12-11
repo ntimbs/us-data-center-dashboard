@@ -106,8 +106,8 @@ class PublishedResearch(unittest.TestCase):
 
     def test_topic_review_provenance_and_scope(self):
         reviewed = [e for e in self.events if e["topicReview"] and e["topicReview"]["outcome"] == "reviewed"]
-        self.assertEqual(len(reviewed), 30)
-        self.assertEqual(sum(bool(e["topicReview"]) for e in self.events), 36)
+        self.assertEqual(len(reviewed), 63)
+        self.assertEqual(sum(bool(e["topicReview"]) for e in self.events), 74)
         self.assertEqual(self.data["meta"]["sourceChecked"], 17)
         self.assertEqual(self.data["meta"]["statusReviewed"], 16)
         for e in reviewed:
@@ -140,6 +140,26 @@ class PublishedResearch(unittest.TestCase):
         self.assertEqual(inconclusive["sources"][0]["outcome"], "reviewed")
         self.assertEqual(inconclusive["unresolvedReason"], "insufficient_topic_evidence")
         self.assertEqual(inconclusive["supportedIds"], [])
+
+    def test_third_topic_batch_covers_three_proposal_counties_and_separate_actions(self):
+        cohort = [e for e in self.events if e["proposedFacilityCount"] == 3]
+        self.assertEqual(len(cohort), 38)
+        self.assertTrue(all(e["topicReview"]["reviewBatch"] == "2026-12-11-03" for e in cohort))
+        self.assertEqual(sum(e["topicReview"]["outcome"] == "reviewed" for e in cohort), 33)
+        unresolved = {e["id"] for e in cohort if e["topicReview"]["outcome"] == "unresolved"}
+        self.assertEqual(unresolved, {"EVT_0393", "EVT_0404", "EVT_0405", "EVT_0584", "EVT_0868"})
+        # Exempt projects, successor ordinances and neighboring jurisdictions
+        # cannot supply topics to the earlier or differently scoped action.
+        for id in ("EVT_0145", "EVT_0415", "EVT_0682", "EVT_0732"):
+            self.assertEqual(self.by_id[id]["topicReview"]["supportedIds"], ["land"])
+        self.assertNotIn("cost", self.by_id["EVT_0132"]["topicReview"]["supportedIds"])
+        self.assertIn("cost", self.by_id["EVT_0133"]["topicReview"]["supportedIds"])
+        self.assertNotIn("process", self.by_id["EVT_0133"]["topicReview"]["supportedIds"])
+        self.assertIn("process", self.by_id["EVT_0772"]["topicReview"]["supportedIds"])
+        self.assertNotIn("cost", self.by_id["EVT_0772"]["topicReview"]["supportedIds"])
+        self.assertEqual(self.by_id["EVT_0393"]["topicReview"]["unresolvedReason"], "insufficient_topic_evidence")
+        self.assertEqual(self.by_id["EVT_0405"]["topicReview"]["unresolvedReason"], "source_unavailable")
+        self.assertIn("Hampton row", self.by_id["EVT_0136"]["topicReview"]["findings"][0]["locator"])
 
     def test_topic_queue_uses_only_proposed_facilities(self):
         import csv

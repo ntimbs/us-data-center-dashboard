@@ -4,7 +4,7 @@
 
 This batch checks 24 records in descending order of Proposed facilities in their county context, including retries of the first batch’s four inaccessible records. Eighteen now have source-supported topic findings, including the recovered Throop article. Six remain unresolved: five because source text is unavailable and one because the accessible source is insufficiently specific.
 
-Combined coverage is **30 records across 18 counties**, from 36 distinct review attempts. Every research record in counties with **four or more Proposed facility records** now has a documented attempt. Of the 283 records in counties with any Proposed facilities, 253 still lack supported-topic findings: 247 have not yet been attempted and six remain unresolved. This is a completed priority batch, not a completed review of the collection.
+Coverage at the end of this batch was **30 records across 18 counties**, from 36 distinct review attempts. Every research record in counties with **four or more Proposed facility records** now has a documented attempt. Of the 283 records in counties with any Proposed facilities, 253 still lack supported-topic findings: 247 have not yet been attempted and six remain unresolved. This is a completed priority batch, not a completed review of the collection.
 
 Priority uses the inventory phase exactly equal to Proposed; Development is excluded. Repeated county counts are context, not unique affected-project counts. Municipal actions do not automatically apply to the county’s proposed facilities.
 
@@ -54,7 +54,7 @@ The signed Douglas County resolution and Lake County ordinance were visually ins
 
 These records remain excluded from the source-supported map. An accessible page without adequate evidence is labeled unresolved, rather than incorrectly labeled unavailable. Unresolved does not mean the original tags are false.
 
-The next unattempted records are in counties with three Proposed facilities, beginning with Cobb County, Coweta County, Griffin, Hampton and Marietta in the queue’s stable order. Higher-priority unresolved sources remain in the queue with their limitations.
+At this batch’s completion, the next unattempted records were in counties with three Proposed facilities. The [third batch](topic-review-2026-12-11-batch3.md) subsequently documented all 38 of those records. Higher-priority unresolved sources remain in the queue with their limitations.
 
 ## Reproduction and validation
 
