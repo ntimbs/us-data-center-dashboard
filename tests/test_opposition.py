@@ -12,6 +12,32 @@ spec.loader.exec_module(opposition)
 
 
 class ImportRules(unittest.TestCase):
+    def test_supplemental_topic_source_requires_provenance_and_matching_action(self):
+        import copy
+        review = {
+            "checkedAt": "2026-12-16", "outcome": "reviewed", "supportedIds": ["land"],
+            "originalAssessments": [{"topic": "general", "outcome": "replaced by specific topics"}],
+            "sources": [{"url": "https://example.org/meeting.pdf", "outcome": "reviewed",
+                         "provenance": "Supplemental source", "actionMatch": "Signed resolution for the recorded meeting."}],
+            "findings": [{"topic": "land", "basis": "Noise standards", "locator": "p. 2", "sourceIndexes": [0]}],
+        }
+        opposition.validate_topic_review(review, ["https://example.org/news"], ["general"])
+        for field in ("provenance", "actionMatch"):
+            invalid = copy.deepcopy(review)
+            del invalid["sources"][0][field]
+            with self.assertRaises(AssertionError):
+                opposition.validate_topic_review(invalid, [], ["general"])
+        for outcome in ("unavailable", "different action", "different jurisdiction"):
+            invalid = copy.deepcopy(review)
+            invalid["sources"][0]["outcome"] = outcome
+            with self.assertRaises(AssertionError):
+                opposition.validate_topic_review(invalid, [], ["general"])
+        for index in (-1, 1):
+            invalid = copy.deepcopy(review)
+            invalid["findings"][0]["sourceIndexes"] = [index]
+            with self.assertRaises(AssertionError):
+                opposition.validate_topic_review(invalid, [], ["general"])
+
     def test_successor_does_not_inherit_prior_moratorium_dates(self):
         event = {"jurisdiction": "Griffin", "state": "GA", "event_type": "Zoning restriction", "event_date": "2026-05-26"}
         earlier = {"jurisdiction": "Griffin", "state": "GA", "action": "Moratorium", "date_enacted": "2026-01-13"}
@@ -106,14 +132,14 @@ class PublishedResearch(unittest.TestCase):
 
     def test_topic_review_provenance_and_scope(self):
         reviewed = [e for e in self.events if e["topicReview"] and e["topicReview"]["outcome"] == "reviewed"]
-        self.assertEqual(len(reviewed), 238)
+        self.assertEqual(len(reviewed), 257)
         self.assertEqual(sum(bool(e["topicReview"]) for e in self.events), 283)
         self.assertEqual(self.data["meta"]["sourceChecked"], 17)
         self.assertEqual(self.data["meta"]["statusReviewed"], 16)
         for e in reviewed:
             self.assertGreater(e["proposedFacilityCount"], 0)
             r = e["topicReview"]
-            expected_date = "2026-12-15" if e["proposedFacilityCount"] == 1 else "2026-12-11"
+            expected_date = "2026-12-16" if r.get("reviewBatch") == "2026-12-16-06" else "2026-12-15" if e["proposedFacilityCount"] == 1 else "2026-12-11"
             self.assertEqual(r["checkedAt"], expected_date)
             self.assertEqual({a["topic"] for a in r["originalAssessments"]}, set(e["workbookTopics"]["ids"]))
             for f in r["findings"]:
@@ -121,11 +147,13 @@ class PublishedResearch(unittest.TestCase):
                 for i in f["sourceIndexes"]:
                     source = r["sources"][i]
                     self.assertEqual(source["outcome"], "reviewed")
-                    self.assertIn(opposition.url_key(source["url"]), [opposition.url_key(u) for u in e["sources"]])
+                    if opposition.url_key(source["url"]) not in [opposition.url_key(u) for u in e["sources"]]:
+                        self.assertEqual(source["provenance"], "Supplemental source")
+                        self.assertTrue(source["actionMatch"])
         self.assertEqual(self.by_id["EVT_0819"]["topicReview"]["supportedIds"], ["land"])
         self.assertEqual(self.by_id["EVT_0811"]["topicReview"]["supportedIds"], ["land"])
-        self.assertEqual(self.by_id["EVT_0147"]["topicReview"]["supportedIds"], [])
-        self.assertEqual(self.by_id["EVT_0147"]["topicReview"]["originalAssessments"][0]["outcome"], "unresolved")
+        self.assertEqual(self.by_id["EVT_0147"]["topicReview"]["supportedIds"], ["energy", "land", "environment"])
+        self.assertEqual(self.by_id["EVT_0147"]["topicReview"]["previousReview"]["outcome"], "unresolved")
 
     def test_second_topic_batch_covers_highest_remaining_priorities_without_inference(self):
         # Every record in the >=4 Proposed cohort has an attempt, including failures.
@@ -145,10 +173,10 @@ class PublishedResearch(unittest.TestCase):
     def test_third_topic_batch_covers_three_proposal_counties_and_separate_actions(self):
         cohort = [e for e in self.events if e["proposedFacilityCount"] == 3]
         self.assertEqual(len(cohort), 38)
-        self.assertTrue(all(e["topicReview"]["reviewBatch"] == "2026-12-11-03" for e in cohort))
-        self.assertEqual(sum(e["topicReview"]["outcome"] == "reviewed" for e in cohort), 33)
+        self.assertTrue(all(e["topicReview"].get("reviewBatch") in ("2026-12-11-03", "2026-12-16-06") for e in cohort))
+        self.assertEqual(sum(e["topicReview"]["outcome"] == "reviewed" for e in cohort), 36)
         unresolved = {e["id"] for e in cohort if e["topicReview"]["outcome"] == "unresolved"}
-        self.assertEqual(unresolved, {"EVT_0393", "EVT_0404", "EVT_0405", "EVT_0584", "EVT_0868"})
+        self.assertEqual(unresolved, {"EVT_0393", "EVT_0584"})
         # Exempt projects, successor ordinances and neighboring jurisdictions
         # cannot supply topics to the earlier or differently scoped action.
         for id in ("EVT_0145", "EVT_0415", "EVT_0682", "EVT_0732"):
@@ -159,16 +187,16 @@ class PublishedResearch(unittest.TestCase):
         self.assertIn("process", self.by_id["EVT_0772"]["topicReview"]["supportedIds"])
         self.assertNotIn("cost", self.by_id["EVT_0772"]["topicReview"]["supportedIds"])
         self.assertEqual(self.by_id["EVT_0393"]["topicReview"]["unresolvedReason"], "insufficient_topic_evidence")
-        self.assertEqual(self.by_id["EVT_0405"]["topicReview"]["unresolvedReason"], "source_unavailable")
+        self.assertEqual(self.by_id["EVT_0405"]["topicReview"]["supportedIds"], ["environment"])
         self.assertIn("Hampton row", self.by_id["EVT_0136"]["topicReview"]["findings"][0]["locator"])
 
     def test_fourth_topic_batch_covers_two_proposal_counties_without_cross_action_tags(self):
         cohort = [e for e in self.events if e["proposedFacilityCount"] == 2]
         self.assertEqual(len(cohort), 68)
-        self.assertTrue(all(e["topicReview"]["reviewBatch"] == "2026-12-11-04" for e in cohort))
-        self.assertEqual(sum(e["topicReview"]["outcome"] == "reviewed" for e in cohort), 62)
+        self.assertTrue(all(e["topicReview"].get("reviewBatch") in ("2026-12-11-04", "2026-12-16-06") for e in cohort))
+        self.assertEqual(sum(e["topicReview"]["outcome"] == "reviewed" for e in cohort), 66)
         unresolved = {e["id"] for e in cohort if e["topicReview"]["outcome"] == "unresolved"}
-        self.assertEqual(unresolved, {"EVT_0007", "EVT_0265", "EVT_0349", "EVT_0354", "EVT_0408", "EVT_0544"})
+        self.assertEqual(unresolved, {"EVT_0265", "EVT_0408"})
         # Later rules and neighboring jurisdictions cannot supply an earlier action's tags.
         self.assertIn("environment", self.by_id["EVT_0266"]["topicReview"]["supportedIds"])
         self.assertEqual(self.by_id["EVT_0265"]["topicReview"]["sources"][1]["outcome"], "different action")
@@ -178,8 +206,8 @@ class PublishedResearch(unittest.TestCase):
         for id in ("EVT_0378", "EVT_0392", "EVT_0399", "EVT_0416", "EVT_0417", "EVT_0439"):
             self.assertNotIn("energy", self.by_id[id]["topicReview"]["supportedIds"])
         self.assertIn("process", self.by_id["EVT_0417"]["topicReview"]["supportedIds"])
-        self.assertEqual(self.by_id["EVT_0544"]["topicReview"]["unresolvedReason"], "source_unavailable")
-        self.assertEqual(self.by_id["EVT_0349"]["topicReview"]["unresolvedReason"], "insufficient_topic_evidence")
+        self.assertEqual(self.by_id["EVT_0544"]["topicReview"]["supportedIds"], ["land"])
+        self.assertEqual(self.by_id["EVT_0349"]["topicReview"]["sources"][1]["outcome"], "different action")
 
     def test_topic_queue_uses_only_proposed_facilities(self):
         import csv
@@ -198,11 +226,11 @@ class PublishedResearch(unittest.TestCase):
     def test_fifth_topic_batch_covers_one_proposal_counties_and_preserves_scope(self):
         cohort = [e for e in self.events if e["proposedFacilityCount"] == 1]
         self.assertEqual(len(cohort), 141)
-        self.assertTrue(all(e["topicReview"]["reviewBatch"] == "2026-12-15-05" for e in cohort))
-        self.assertEqual(sum(e["topicReview"]["outcome"] == "reviewed" for e in cohort), 113)
+        self.assertTrue(all(e["topicReview"].get("reviewBatch") in ("2026-12-15-05", "2026-12-16-06") for e in cohort))
+        self.assertEqual(sum(e["topicReview"]["outcome"] == "reviewed" for e in cohort), 120)
         unresolved = [e["topicReview"] for e in cohort if e["topicReview"]["outcome"] == "unresolved"]
-        self.assertEqual(sum(r["unresolvedReason"] == "source_unavailable" for r in unresolved), 13)
-        self.assertEqual(sum(r["unresolvedReason"] == "insufficient_topic_evidence" for r in unresolved), 15)
+        self.assertEqual(sum(r["unresolvedReason"] == "source_unavailable" for r in unresolved), 7)
+        self.assertEqual(sum(r["unresolvedReason"] == "insufficient_topic_evidence" for r in unresolved), 14)
         # Similar jurisdiction names do not transfer city evidence to townships.
         for id in ("EVT_0601", "EVT_0625"):
             self.assertEqual(self.by_id[id]["topicReview"]["supportedIds"], [])
@@ -219,6 +247,24 @@ class PublishedResearch(unittest.TestCase):
         self.assertEqual(self.by_id["EVT_0634"]["topicReview"]["supportedIds"], ["land"])
         self.assertNotIn("process", self.by_id["EVT_0577"]["topicReview"]["supportedIds"])
         self.assertTrue(all("smithfieldtownship" not in s["url"] for s in self.by_id["EVT_0717"]["topicReview"]["sources"]))
+
+    def test_recheck_batch_resolves_evidence_without_transferring_unrelated_topics(self):
+        batch = [e for e in self.events if e["topicReview"] and e["topicReview"].get("reviewBatch") == "2026-12-16-06"]
+        self.assertEqual(len(batch), 45)
+        self.assertTrue(all(e["topicReview"]["previousReview"]["outcome"] == "unresolved" for e in batch))
+        self.assertEqual(sum(e["topicReview"]["outcome"] == "reviewed" for e in batch), 19)
+        self.assertNotIn("cost", self.by_id["EVT_0463"]["topicReview"]["supportedIds"])
+        self.assertNotIn("energy", self.by_id["EVT_0413"]["topicReview"]["supportedIds"])
+        self.assertNotIn("energy", self.by_id["EVT_0022"]["topicReview"]["supportedIds"])
+        self.assertEqual(self.by_id["EVT_0608"]["topicReview"]["sources"][1]["outcome"], "different action")
+        self.assertEqual(self.by_id["EVT_0485"]["topicReview"]["supportedIds"], [])
+        import csv
+        with (ROOT / "dist/opposition/topic-review-priorities.csv").open() as handle:
+            row = next(r for r in csv.DictReader(handle) if r["event_id"] == "EVT_0147")
+        extra = self.by_id["EVT_0147"]["topicReview"]["sources"][-1]
+        self.assertIn(extra["url"], row["topic_review_source_urls"])
+        self.assertNotIn(extra["url"], row["original_source_urls"])
+        self.assertIn(extra["actionMatch"], row["topic_review_source_provenance"])
 
     def test_pipeline_counts_and_priority_queue(self):
         import csv

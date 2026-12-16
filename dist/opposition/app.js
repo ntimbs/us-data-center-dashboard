@@ -6,7 +6,7 @@
   const { filterEvents, sortEvents, toCsv, countyKeys, countyLabel, statusCategory, statusLabel, statusCategories, topicIds } = window.OppositionModel;
   let data;
   try {
-    const response = await fetch("data.json?v=9");
+    const response = await fetch("data.json?v=10");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     data = await response.json();
   } catch (error) {
@@ -134,7 +134,7 @@
     const r = e.topicReview;
     if (!r) return '<h3>Topic review</h3><p>Topic tags have not yet been checked against the original sources.</p>';
     const label = id => esc(topicById.get(id)?.label || id);
-    return `<section class="status-review"><h3>Topic review · ${esc(displayDate(r.checkedAt))}</h3><p><strong>${r.outcome === "reviewed" ? "Source-supported topics" : "Topic review unresolved"}</strong>. ${esc(r.coverage)}.</p>${r.findings.map(f => `<p><strong>${label(f.topic)}</strong> — ${esc(f.basis)}<br><span class="secondary">${esc(f.locator)} · ${f.sourceIndexes.map(i => `<a href="${esc(r.sources[i].url)}" target="_blank" rel="noopener noreferrer">Source ${i + 1}</a>`).join(" · ")}</span></p>`).join("")}<h4>Original tag assessment</h4><ul>${r.originalAssessments.map(a => `<li>${label(a.topic)}: ${esc(a.outcome)}</li>`).join("")}</ul><p>${esc(r.scopeNote)}</p><p class="secondary">Supported means the source states a concern or regulatory theme, not that a claimed impact is proven. Not supported means no support found in the material reviewed; it does not disprove the concern.</p><details><summary>Topic sources & remaining checks</summary><ul>${r.sources.map((source, i) => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">Source ${i + 1}: ${esc(new URL(source.url).hostname)}</a> · ${esc(source.type)} · ${esc(source.outcome)}</li>`).join("")}</ul><p>${esc(r.followUp)}</p></details></section>`;
+    return `<section class="status-review"><h3>Topic review · ${esc(displayDate(r.checkedAt))}</h3><p><strong>${r.outcome === "reviewed" ? "Source-supported topics" : "Topic review unresolved"}</strong>. ${esc(r.coverage)}.</p>${r.findings.map(f => `<p><strong>${label(f.topic)}</strong> — ${esc(f.basis)}<br><span class="secondary">${esc(f.locator)} · ${f.sourceIndexes.map(i => `<a href="${esc(r.sources[i].url)}" target="_blank" rel="noopener noreferrer">Source ${i + 1}</a>`).join(" · ")}</span></p>`).join("")}<h4>Original tag assessment</h4><ul>${r.originalAssessments.map(a => `<li>${label(a.topic)}: ${esc(a.outcome)}</li>`).join("")}</ul><p>${esc(r.scopeNote)}</p><p class="secondary">Supported means the source states a concern or regulatory theme, not that a claimed impact is proven. Not supported means no support found in the material reviewed; it does not disprove the concern.</p><details><summary>Topic sources & remaining checks</summary><ul>${r.sources.map((source, i) => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">Source ${i + 1}: ${esc(new URL(source.url).hostname)}</a> · ${esc(source.type)} · ${esc(source.outcome)}${source.provenance ? `<br><span class="secondary">${esc(source.provenance)}: ${esc(source.actionMatch)}</span>` : ""}</li>`).join("")}</ul><p>${esc(r.followUp)}</p></details></section>`;
   }
   function statusReviewHtml(e) {
     const r = e.statusReview;

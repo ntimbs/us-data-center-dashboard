@@ -66,6 +66,29 @@ def url_key(value):
     return (p.netloc.lower().removeprefix("www."), p.path.rstrip("/"), p.query)
 
 
+def validate_topic_review(review, original_urls, workbook_ids):
+    valid_topics = {t["id"] for t in TOPICS}
+    assert iso(review["checkedAt"]), "Topic review requires a date"
+    assert set(review["supportedIds"]) <= valid_topics
+    assert len(review["supportedIds"]) == len(set(review["supportedIds"]))
+    assert set(review["supportedIds"]) == {f["topic"] for f in review["findings"]}
+    assert review["outcome"] in ("reviewed", "unresolved")
+    assert (review["outcome"] == "reviewed") == bool(review["findings"])
+    assert {a["topic"] for a in review["originalAssessments"]} == set(workbook_ids)
+    original_keys = {url_key(u) for u in original_urls}
+    for source in review["sources"]:
+        parsed = urlsplit(source["url"])
+        assert parsed.scheme in ("http", "https") and parsed.netloc, "Invalid topic source URL"
+        if url_key(source["url"]) not in original_keys:
+            assert source.get("provenance") == "Supplemental source", "Supplemental source must be identified"
+            assert source.get("actionMatch", "").strip(), "Supplemental source requires an action match"
+    for finding in review["findings"]:
+        assert finding["basis"] and finding["locator"] and finding["sourceIndexes"]
+        for index in finding["sourceIndexes"]:
+            assert type(index) is int and 0 <= index < len(review["sources"]), "Invalid topic source index"
+            assert review["sources"][index]["outcome"] == "reviewed", "Finding cites an unreviewed source"
+
+
 def action_name(value):
     return {"Protective ordinance/zoning restriction": "Zoning restriction"}.get(value, value)
 
@@ -180,18 +203,7 @@ def build(workbook, snapshot, context, topics_imported_at=None):
         event["workbookTopics"] = workbook_topics(raw)
         event["topicReview"] = topic_reviews.get(event["id"])
         if event["topicReview"]:
-            review = event["topicReview"]
-            valid_topics = {t["id"] for t in TOPICS}
-            assert iso(review["checkedAt"]), "Topic review requires a date"
-            assert set(review["supportedIds"]) <= valid_topics
-            assert len(review["supportedIds"]) == len(set(review["supportedIds"]))
-            assert set(review["supportedIds"]) == {f["topic"] for f in review["findings"]}
-            assert (review["outcome"] == "reviewed") == bool(review["findings"])
-            assert {a["topic"] for a in review["originalAssessments"]} == set(event["workbookTopics"]["ids"])
-            assert all(url_key(s["url"]) in {url_key(u) for u in record_urls} for s in review["sources"])
-            for finding in review["findings"]:
-                assert finding["basis"] and finding["locator"] and finding["sourceIndexes"]
-                assert all(review["sources"][i]["outcome"] == "reviewed" for i in finding["sourceIndexes"])
+            validate_topic_review(event["topicReview"], record_urls, event["workbookTopics"]["ids"])
         event["originalCounty"] = raw["county"] or None
         event["geographyReview"] = geography_reviews.get(event["id"])
         event["geographyScope"] = "statewide" if event["geographyReview"] and event["geographyReview"].get("scope") == "statewide" else "local"
@@ -283,10 +295,10 @@ def build(workbook, snapshot, context, topics_imported_at=None):
     (output / "facility-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n")
     with (output / "topic-review-priorities.csv").open("w", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
-        writer.writerow(["event_id", "jurisdiction", "state", "counties", "proposed_facility_count", "proposed_facility_ids", "workbook_topics", "topic_review_outcome", "topic_checked_at", "supported_topics", "original_tag_assessments", "scope_note", "follow_up", "original_source_urls"])
+        writer.writerow(["event_id", "jurisdiction", "state", "counties", "proposed_facility_count", "proposed_facility_ids", "workbook_topics", "topic_review_outcome", "topic_checked_at", "supported_topics", "original_tag_assessments", "scope_note", "follow_up", "original_source_urls", "topic_review_source_urls", "topic_review_source_provenance"])
         for e in sorted((e for e in events if e["proposedFacilityCount"]), key=lambda e: (-e["proposedFacilityCount"], e["state"], e["jurisdiction"], e["id"])):
             r = e["topicReview"] or {}
-            writer.writerow(list(map(csv_safe, [e["id"], e["jurisdiction"], e["state"], " | ".join(c["name"] for c in e["counties"]), e["proposedFacilityCount"], " | ".join(e["proposedFacilityIds"]), " | ".join(e["workbookTopics"]["tags"]), r.get("outcome", "not reviewed"), r.get("checkedAt", ""), " | ".join(r.get("supportedIds", [])), " | ".join(a["topic"] + ": " + a["outcome"] for a in r.get("originalAssessments", [])), r.get("scopeNote", ""), r.get("followUp", "Read original sources; match evidence to this action before assigning topics"), " | ".join(e["sources"])])))
+            writer.writerow(list(map(csv_safe, [e["id"], e["jurisdiction"], e["state"], " | ".join(c["name"] for c in e["counties"]), e["proposedFacilityCount"], " | ".join(e["proposedFacilityIds"]), " | ".join(e["workbookTopics"]["tags"]), r.get("outcome", "not reviewed"), r.get("checkedAt", ""), " | ".join(r.get("supportedIds", [])), " | ".join(a["topic"] + ": " + a["outcome"] for a in r.get("originalAssessments", [])), r.get("scopeNote", ""), r.get("followUp", "Read original sources; match evidence to this action before assigning topics"), " | ".join(e["sources"]), " | ".join(s["url"] for s in r.get("sources", [])), " | ".join(s["url"] + ": " + s.get("provenance", "Original workbook source") + (" — " + s["actionMatch"] if s.get("actionMatch") else "") for s in r.get("sources", []))])))
     with (output / "review-priorities.csv").open("w", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["event_id", "jurisdiction", "state", "counties", "pipeline_facility_count", "pipeline_facility_ids", "status_at_snapshot", "status_checked_at", "review_outcome", "next_step", "source_urls"])
