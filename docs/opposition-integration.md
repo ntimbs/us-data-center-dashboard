@@ -19,8 +19,8 @@ The `DC_Opposition_Master.xlsx` workbook extends the University of Virginia Nati
 | Records without a map association, excluding statewide | 82 |
 | Reported date missing | 130 |
 | Records with a status / other scoped source check (excluding separate topic reviews) | 17 |
-| Records with source-supported topic findings | 257 |
-| Additional topic checks unresolved | 26 |
+| Records with source-supported topic findings | 271 |
+| Additional topic checks unresolved | 12 |
 | Moratorium records with a dated status review | 16 |
 | Reviewed project associations | 2 |
 
@@ -50,7 +50,7 @@ The explorer and source catalogue identify this as a University of Virginia Nati
 | EVT_0048, Riverside; EVT_0132/0133, Griffin | Rule descriptions in the inferred project-name field are not published as facility names. | Internal consistency review of workbook fields; factual claims still await source checks. |
 | EVT_0665, Allentown | Suppressed the inferred direct-target association: the notes expressly exclude the Emaus proposal. | Internal consistency review of workbook fields; factual claims still await source checks. |
 
-These initial reviews are supplemented by the [16 dated moratorium status reviews](moratorium-review-2026-12-10.md). Seventeen records have a status or other scoped source check. The separate December 11–16 topic review ([first batch](topic-review-2026-12-11.md), [second batch](topic-review-2026-12-11-batch2.md), [third batch](topic-review-2026-12-11-batch3.md), [fourth batch](topic-review-2026-12-11-batch4.md), [fifth batch](topic-review-2026-12-15-batch5.md), [sixth batch](topic-review-2026-12-16-batch6.md)) provides findings for 257 records and logs 26 unresolved records; topic and status review sets overlap and must not be summed. Checks cover the stated claims, not every sentence in the original notes or current legal applicability. No end date is inferred solely from a stated minimum duration.
+These initial reviews are supplemented by the [16 dated moratorium status reviews](moratorium-review-2026-12-10.md). Seventeen records have a status or other scoped source check. The separate December 11–16 topic review ([first batch](topic-review-2026-12-11.md), [second batch](topic-review-2026-12-11-batch2.md), [third batch](topic-review-2026-12-11-batch3.md), [fourth batch](topic-review-2026-12-11-batch4.md), [fifth batch](topic-review-2026-12-15-batch5.md), [sixth batch](topic-review-2026-12-16-batch6.md), [seventh batch](topic-review-2026-12-16-batch7.md)) provides findings for 271 records and logs 12 unresolved records; topic and status review sets overlap and must not be summed. Checks cover the stated claims, not every sentence in the original notes or current legal applicability. No end date is inferred solely from a stated minimum duration.
 
 Unverified intensity scores, organization and venue tables, inferred project names and automatic pattern claims are omitted. The topic map defaults to dated source-supported findings, with original workbook tags available in a separate, explicitly unverified setting; see [topic mapping and category definitions](opposition-topics.md). Concern filters use only the explicitly reviewed tags. A source publisher is not treated as an organizer, and same-day actions are not presented as proof of coordination.
 

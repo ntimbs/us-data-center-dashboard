@@ -1086,7 +1086,7 @@
   },
   "EVT_0027": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
+    "reviewBatch": "2026-12-16-07",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -1103,10 +1103,24 @@
         "outcome": "reviewed",
         "provenance": "Supplemental source",
         "actionMatch": "December 10, 2025 zoning edition underlying the county release; definition at PDF p. 16 and use table at PDF p. 97."
+      },
+      {
+        "url": "https://ready.maricopa.gov/DocumentCenter/View/113693/MCZO_Draft-3_11-20-25",
+        "type": "Official ordinance draft",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "Draft 3 for the December 10, 2025 TA25001 zoning update."
+      },
+      {
+        "url": "https://ready.maricopa.gov/DocumentCenter/View/109569/Stakeholder-Meeting-2---FINAL-Presentation",
+        "type": "Official workshop presentation",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "August 28, 2025 workshop describing the same countywide zoning rewrite."
       }
     ],
-    "scopeNote": "The December 10, 2025 ordinance defines data centers and lists those with compensatory power generation in its use table. These provisions alone do not establish a substantive opposition concern; equipment in a definition is not evidence of grid strain.",
-    "followUp": "Review the TA25001 staff record for a data-center-specific protective rationale; do not infer concerns from definitions alone.",
+    "scopeNote": "Draft 3 and the stakeholder presentation add a data-center definition and use-table context but no specific protective rationale. The workshop describes general code modernization. Neither the definition of power equipment nor generic development standards establish a data-center opposition topic.",
+    "followUp": "Locate TA25001 staff or hearing material giving a data-center-specific rationale; do not transfer concerns from separate Maricopa development applications.",
     "originalAssessments": [
       {
         "topic": "general",
@@ -1114,7 +1128,8 @@
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
     },
@@ -2623,11 +2638,40 @@
   },
   "EVT_0393": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "energy",
+      "land",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "energy",
+        "basis": "The adopted recitals identify electrical load and reliability demands as reasons for tailored safeguards.",
+        "locator": "PDF p. 12, Resolution 26-31 recitals",
+        "sourceIndexes": [
+          3
+        ]
+      },
+      {
+        "topic": "land",
+        "basis": "The resolution identifies noise, building footprint, traffic and compatibility with neighboring zoning districts.",
+        "locator": "PDF p. 12, recitals and legislative findings",
+        "sourceIndexes": [
+          3
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "The resolution identifies water use, wastewater discharges and environmental safeguards.",
+        "locator": "PDF p. 12, recitals",
+        "sourceIndexes": [
+          3
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://www.wkar.org/wkar-news/2026-02-27/michigan-data-center-tracker-moratoria-legislation-and-grid-impact",
@@ -2645,22 +2689,29 @@
         "outcome": "different action",
         "provenance": "Supplemental source",
         "actionMatch": "June 16 minutes identify the earlier Pontiac pause; reviewed only to locate the initial action."
+      },
+      {
+        "url": "https://www.pontiacmi.gov/councilapprovedminutes-012026.pdf?t=202602091259270",
+        "type": "Official approved council minutes",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "January 20, 2026 approved minutes, Resolution 26-31: the initial six-month moratorium, rather than the later extension."
       }
     ],
-    "scopeNote": "The original tracker and later WXYZ report were reread. The tracker gives no Pontiac-specific rationale; the September report concerns later deliberations. June extension minutes identify January 20 rather than the workbook’s January 21, but do not supply the initial pause’s topics.",
-    "followUp": "Retrieve the original January council resolution and reconcile January 20 versus January 21.",
+    "scopeNote": "The adopted initial resolution supports these three topics. The approved meeting date is January 20, one day before the workbook date; the event date is preserved pending a separate correction. No household-cost tag is inferred from electrical demand.",
+    "followUp": "Reconcile the January 20 approved meeting date with the January 21 workbook date separately; current legal status remains outside this topic review.",
     "originalAssessments": [
       {
         "topic": "energy",
-        "outcome": "unresolved"
+        "outcome": "supported"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
-    },
-    "unresolvedReason": "insufficient_topic_evidence"
+    }
   },
   "EVT_0403": {
     "checkedAt": "2026-12-11",
@@ -2934,7 +2985,7 @@
   },
   "EVT_0584": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
+    "reviewBatch": "2026-12-16-07",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -2956,10 +3007,24 @@
         "outcome": "reviewed",
         "provenance": "Supplemental source",
         "actionMatch": "Covers the same Town of Canton moratorium proposal and scheduled July hearing, not the village."
+      },
+      {
+        "url": "https://cantonny.gov/Documents/Services/Clerk/Town%20Clerk/Minutes/2026/June%20Meeting%20Minutes%201.pdf?t=202607090930130",
+        "type": "Official town-board minutes",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "June 10, 2026 discussion of the proposed data-center moratorium reported in the June 18 record."
+      },
+      {
+        "url": "https://cantonny.gov/Documents/Services/Clerk/Town%20Clerk/Minutes/2026/Minutes%20July%208%202026.pdf?t=202608240729390",
+        "type": "Official town-board minutes",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "July 8, 2026 hearing and adoption of the same Town of Canton proposal, Local Law 2-2026."
       }
     ],
-    "scopeNote": "The 2024 code is now readable but predates the recorded June 2026 proposal. June 24 reporting describes a planned July 8 hearing and a wish to learn about community fit, without a specific cost concern. A 20-MW applicability threshold is not energy evidence.",
-    "followUp": "Obtain the June/July 2026 local-law rationale and reconcile the workbook’s June 18 date.",
+    "scopeNote": "The June minutes and July hearing/adoption minutes are now readable. They describe a threshold, duration, public support and time to develop rules, but no specific cost or resource concern. The July minutes refer to an attached local law that is absent from the posted five-page file. Unrelated solar-tax discussion is excluded.",
+    "followUp": "Retrieve the complete Town of Canton Local Law 2-2026. Reconcile proposal, hearing and adoption dates separately; a 20-MW threshold alone is not energy evidence.",
     "originalAssessments": [
       {
         "topic": "cost",
@@ -2967,9 +3032,10 @@
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
-      "unresolvedReason": "source_unavailable"
+      "unresolvedReason": "insufficient_topic_evidence"
     },
     "unresolvedReason": "insufficient_topic_evidence"
   },
@@ -4836,11 +4902,40 @@
   },
   "EVT_0265": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "energy",
+      "land",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "energy",
+        "basis": "The ordinance expressly identifies energy consumption and infrastructure capacity as matters requiring review.",
+        "locator": "PDF p. 6 (printed p. 768), Ordinance 18 recitals",
+        "sourceIndexes": [
+          2
+        ]
+      },
+      {
+        "topic": "land",
+        "basis": "The initial ordinance identifies land-use compatibility as a concern.",
+        "locator": "PDF p. 6 (printed p. 768), recitals",
+        "sourceIndexes": [
+          2
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "The ordinance identifies water resources among the impacts requiring assessment.",
+        "locator": "PDF p. 6 (printed p. 768), recitals",
+        "sourceIndexes": [
+          2
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://www.wsaz.com/2026/02/26/ordinance-passed-data-center-applications/",
@@ -4851,22 +4946,29 @@
         "url": "https://marketplace.dailyindependent.com/ashland-ky/public-notices/public-notice-ordinance-no.-81/AC1E04F01432600E9EmUbH233E81",
         "type": "Original source",
         "outcome": "different action"
+      },
+      {
+        "url": "https://www.ashlandky.gov/02262026.Regular.pdf?t=202604101132410",
+        "type": "Official commission minutes with ordinance",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "February 26, 2026 final reading of Ordinance 18, 2026; the initial moratorium recorded in this event."
       }
     ],
-    "scopeNote": "The February WSAZ report remains readable but describes study of impacts without naming a specific concern. The July replacement-ordinance notice is a separate action and was unavailable on this retry. No water tag is confirmed.",
-    "followUp": "Retrieve the February 26 moratorium ordinance or contemporaneous staff analysis.",
+    "scopeNote": "The original ordinance, adopted on final reading February 26, supports these topics. The later July replacement ordinance is not used to establish the initial concerns. No cost concern is inferred from utility capacity.",
+    "followUp": "Topic review only; current legal status and project applicability require separate checks.",
     "originalAssessments": [
       {
         "topic": "environment",
-        "outcome": "unresolved"
+        "outcome": "supported"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
-    },
-    "unresolvedReason": "insufficient_topic_evidence"
+    }
   },
   "EVT_0266": {
     "checkedAt": "2026-12-11",
@@ -6286,7 +6388,7 @@
   },
   "EVT_0408": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
+    "reviewBatch": "2026-12-16-07",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -6313,10 +6415,24 @@
         "outcome": "reviewed",
         "provenance": "Supplemental source",
         "actionMatch": "January 22 report expressly describes the January 13 Sylvan board action."
+      },
+      {
+        "url": "https://thesuntimesnews.com/sylvan-twp-board-meeting-synopsis-1-13-26/",
+        "type": "Published official board synopsis",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "Synopsis reports adoption of Ordinance 26-01, the January 13, 2026 initial pause; its body appears to misprint the year as 2025."
+      },
+      {
+        "url": "https://sylvantownshipmi.gov/wp-content/uploads/2026/01/PC-Packet-1_15_2026.pdf",
+        "type": "Official planning packet",
+        "outcome": "no relevant evidence",
+        "provenance": "Supplemental source",
+        "actionMatch": "January 15 packet checked for contemporaneous rationale following the January 13 action; no relevant passage located."
       }
     ],
-    "scopeNote": "A contemporaneous January report adds the intent to study rules with public input, but no specific energy concern. Routine participation and the unrelated water-treatment-plant computer purchase do not support process or water tags. July Resolution 26-05 remains a different action.",
-    "followUp": "Retrieve the initial January staff analysis for specific concerns; keep July reasons separate.",
+    "scopeNote": "The official synopsis confirms a vote without a substantive rationale. The nearby planning packet supplies no matching data-center discussion. Water-plant computer purchases and road complaints are unrelated. Later high-energy-use moratorium language cannot establish the January action's topics.",
+    "followUp": "Retrieve original Ordinance 26-01 or full January 13 board minutes from the township archive; distinguish it from later temporary moratorium procedures and July Resolution 26-05.",
     "originalAssessments": [
       {
         "topic": "energy",
@@ -6324,7 +6440,8 @@
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
     },
@@ -7520,36 +7637,63 @@
   },
   "EVT_0135": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "land",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "A resident letter urging continuation of the pause raises noise affecting nearby people and animals.",
+        "locator": "PDF p. 897, August 13 letter, data-center paragraph",
+        "sourceIndexes": [
+          1
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "The same letter raises water availability, water quality and effects on wildlife.",
+        "locator": "PDF p. 897, data-center paragraph",
+        "sourceIndexes": [
+          1
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/MG-329vm-minutes-20260828111631484887.pdf",
         "type": "Original source",
         "outcome": "reviewed"
+      },
+      {
+        "url": "https://nyc3.digitaloceanspaces.com/hall-county-agenda-pub/media/pdfs/MG-329vm-packet-20260827161500490712.pdf",
+        "type": "Official meeting packet containing resident correspondence",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "August 27, 2026 voting packet includes an August 13 resident letter requesting renewal of the data-center moratorium expiring that month; the August 27 minutes record the new 180-day pause."
       }
     ],
-    "scopeNote": "The August 27 minutes remain readable and establish a new pause rather than an extension, but the relevant motion gives no specific opposition topics. Unrelated residential-development discussion cannot supply data-center concerns.",
-    "followUp": "Obtain the adopted August 27 resolution and its staff rationale.",
+    "scopeNote": "These are reported concerns in an August 13 letter retained in the August 27 packet, not findings of actual harm or a transcript of August 27 testimony. The letter explicitly seeks continuation of the expiring pause. Separate detention-center and residential-development arguments are excluded.",
+    "followUp": "Topic review only; current legal status and project applicability require separate checks.",
     "originalAssessments": [
       {
         "topic": "cost",
-        "outcome": "unresolved"
+        "outcome": "not supported in reviewed material"
       },
       {
         "topic": "process",
-        "outcome": "unresolved"
+        "outcome": "not supported in reviewed material"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
-    },
-    "unresolvedReason": "insufficient_topic_evidence"
+    }
   },
   "EVT_0138": {
     "checkedAt": "2026-12-15",
@@ -8926,7 +9070,7 @@
   },
   "EVT_0322": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
+    "reviewBatch": "2026-12-16-07",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -8946,10 +9090,17 @@
         "url": "https://eastport-me.gov/AgendaCenter/ViewFile/Minutes/_08122026-143",
         "type": "Original source",
         "outcome": "reviewed"
+      },
+      {
+        "url": "https://eastport-me.gov/AgendaCenter/ViewFile/Agenda/_08122026-143?packet=true",
+        "type": "Official council agenda",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "August 12, 2026 agenda, item VI.a, the temporary moratorium in this event."
       }
     ],
-    "scopeNote": "The August 12 official minutes are now readable but record only the vote. Maine Public describes the pause without a specific concern. Additional August 5 hearing reporting discusses separate citizen-initiated ordinances; those topic claims are not assigned to the pause.",
-    "followUp": "Retrieve the August 12 moratorium text or review its recorded discussion at 28:00; distinguish the separate ban and voter-approval proposals.",
+    "scopeNote": "The official agenda adds only the title of the moratorium; the posted download contains two agenda pages, not the ordinance or supporting analysis. The previously read minutes record the vote without topic-specific reasons. Separate August 5 citizen proposals are not used to infer the pause's rationale.",
+    "followUp": "Obtain the actual August 12 moratorium text or supporting council material, distinguishing it from the separate ban and voter-approval proposals.",
     "originalAssessments": [
       {
         "topic": "environment",
@@ -8961,7 +9112,8 @@
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
     },
@@ -9246,7 +9398,7 @@
   },
   "EVT_0389": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
+    "reviewBatch": "2026-12-16-07",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -9256,10 +9408,24 @@
         "url": "https://www.oshtemo.org/files/assets/public/v/1/boards-and-committees/township-board/minutes/03102026-meeting-minutes_1.pdf",
         "type": "Original source",
         "outcome": "unavailable"
+      },
+      {
+        "url": "https://www.oshtemo.org/files/assets/public/v/1/boards-and-committees/township-board/agenda-packets/tb-agenda-packet-2-24-26.pdf",
+        "type": "Official agenda-packet lead",
+        "outcome": "unavailable",
+        "provenance": "Supplemental source",
+        "actionMatch": "First-reading packet for Ordinance 688 scheduled for second reading March 10; full PDF retrieval blocked."
+      },
+      {
+        "url": "https://www.oshtemo.org/files/assets/public/v/1/boards-and-committees/township-board/agenda-packets/tb-agenda-packet-3-10-26.pdf",
+        "type": "Official packet retrieval attempt",
+        "outcome": "unavailable",
+        "provenance": "Supplemental source",
+        "actionMatch": "Attempted March 10 packet route for the recorded adoption; the document could not be retrieved or authenticated."
       }
     ],
-    "scopeNote": "The original minutes are unavailable on this retry. The previous reading established only the vote, with unrelated tax, road and bond items; it did not establish topic-specific reasons. No new evidence resolves the tags.",
-    "followUp": "Retrieve the March 10 resolution or a readable staff explanation; prior absence of evidence is retained.",
+    "scopeNote": "Search indexing identifies a potentially useful February 24 staff memo for the March 10 ordinance, but both packet retrieval attempts return access errors. Indexed text is retained only as a research lead. The previously read adoption minutes support the vote, not specific topic reasons.",
+    "followUp": "Read the complete February 24 packet, especially memo p. 27 and draft Ordinance 688 p. 28, and match it to the March 10 adopted text before assigning tags.",
     "originalAssessments": [
       {
         "topic": "general",
@@ -9267,7 +9433,8 @@
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
     },
@@ -9512,7 +9679,7 @@
   },
   "EVT_0412": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
+    "reviewBatch": "2026-12-16-07",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -9522,10 +9689,17 @@
         "url": "https://www.wkar.org/wkar-news/2026-02-27/michigan-data-center-tracker-moratoria-legislation-and-grid-impact",
         "type": "Original source",
         "outcome": "reviewed"
+      },
+      {
+        "url": "https://villageofromeomi.gov/officials/clerk-administrator-office/agendas-and-minutes/",
+        "type": "Official village archive",
+        "outcome": "no relevant evidence",
+        "provenance": "Supplemental source",
+        "actionMatch": "Village archive checked for the January 26, 2026 moratorium; the accessible page lists older records without the required meeting."
       }
     ],
-    "scopeNote": "The original statewide tracker remains readable and lists Romeo’s pause but gives no Romeo-specific rationale. Statewide grid discussion and other municipalities’ projects do not verify the local energy tag.",
-    "followUp": "Retrieve the January 26 village resolution or meeting discussion.",
+    "scopeNote": "The village's current official archive page exposes older minutes but no readable January 26, 2026 record. The statewide source still gives no Romeo-specific rationale. A local-newspaper archive also failed to provide article text. Concerns elsewhere in Macomb County cannot establish Romeo's tags.",
+    "followUp": "Locate the January 26 village board minutes or original moratorium resolution; confirm the village rather than nearby Bruce or Armada townships.",
     "originalAssessments": [
       {
         "topic": "energy",
@@ -9533,7 +9707,8 @@
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
     },
@@ -9579,11 +9754,22 @@
   },
   "EVT_0447": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "process"
+    ],
+    "findings": [
+      {
+        "topic": "process",
+        "basis": "A council member argues that residents and ward representatives need greater control over siting decisions affecting their wards.",
+        "locator": "Paragraphs describing Kenny Stokes' remarks during Tuesday's moratorium debate",
+        "sourceIndexes": [
+          3
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://www.wlbt.com/2026/11/02/jackson-councilman-wants-appeal-data-center-moratorium/",
@@ -9599,22 +9785,29 @@
         "url": "https://jacksonms.gov/government/city-council/council-agendas-and-minutes/",
         "type": "Original source",
         "outcome": "unavailable"
+      },
+      {
+        "url": "https://mississippitoday.org/2026/07/14/jackson-data-center-moratorium/",
+        "type": "Contemporaneous local reporting",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "July 14, 2026 report on that day's city-council debate and passage of the six-month moratorium."
       }
     ],
-    "scopeNote": "The November 2 report discusses a proposal to repeal the earlier pause without stating its original rationale. The November 3 dispute concerns that proposed repeal; it does not establish July adoption topics. The city index provides no pertinent text.",
-    "followUp": "Retrieve the July moratorium ordinance and contemporaneous rationale; do not backdate November testimony.",
+    "scopeNote": "The article supports a local-control concern expressed in the adoption debate. General calls to study impacts and discussion of possible tax revenue do not establish land, environmental or cost opposition tags.",
+    "followUp": "Topic review only; current legal status and project applicability require separate checks.",
     "originalAssessments": [
       {
         "topic": "process",
-        "outcome": "unresolved"
+        "outcome": "supported"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
-    },
-    "unresolvedReason": "insufficient_topic_evidence"
+    }
   },
   "EVT_0451": {
     "checkedAt": "2026-12-15",
@@ -11356,7 +11549,7 @@
   },
   "EVT_0742": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
+    "reviewBatch": "2026-12-16-07",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -11376,10 +11569,24 @@
         "url": "https://www.wistv.com/2026/09/23/kershaw-county-council-passes-temporary-moratorium-data-centers/",
         "type": "Original source",
         "outcome": "reviewed"
+      },
+      {
+        "url": "https://www.kershaw.sc.gov/home/showpublisheddocument/17931/639229257003370000",
+        "type": "Official agenda-packet lead",
+        "outcome": "unavailable",
+        "provenance": "Supplemental source",
+        "actionMatch": "County agenda identified for the September moratorium reading sequence; full retrieval blocked."
+      },
+      {
+        "url": "https://www.kershaw.sc.gov/home/showpublisheddocument/18009/639245446751070000",
+        "type": "Official meeting-minutes lead",
+        "outcome": "unavailable",
+        "provenance": "Supplemental source",
+        "actionMatch": "Minutes linked in the county moratorium reading sequence; full retrieval blocked."
       }
     ],
-    "scopeNote": "The WIS report remains readable and describes September 22 passage and a broad AI concern, without specific land or energy evidence. The earlier unofficial August transcript has not been verified against the recording or matched to the September provisions; the newspaper source timed out.",
-    "followUp": "Retrieve the adopted September 22 ordinance and official rationale; verify any transcript passages against the recording.",
+    "scopeNote": "Official packet and minutes links were located, but both returned access errors. The readable WIS account still gives only a broad AI concern. Unofficial transcripts and later ordinance-register summaries have not been verified against the original recording or text, so no energy or land topic is assigned.",
+    "followUp": "Recover the adopted September 22 moratorium ordinance and its staff explanation. Verify the date and reading associated with each county packet before using it.",
     "originalAssessments": [
       {
         "topic": "general",
@@ -11387,7 +11594,8 @@
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
     },
@@ -11876,11 +12084,40 @@
   },
   "EVT_0574": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "energy",
+      "land",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "energy",
+        "basis": "Legislative findings identify high energy demand.",
+        "locator": "PDF p. 1, section II",
+        "sourceIndexes": [
+          3
+        ]
+      },
+      {
+        "topic": "land",
+        "basis": "Findings identify disturbing noise and effects on community character.",
+        "locator": "PDF p. 1, section II",
+        "sourceIndexes": [
+          3
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "Findings identify high water demand and environmental impacts.",
+        "locator": "PDF p. 1, section II",
+        "sourceIndexes": [
+          3
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://lysanderny.gov/sites/default/files/2026-11/11-5-2026_agenda_0.pdf",
@@ -11896,22 +12133,29 @@
         "url": "https://www.rockinst.org/blog/updates-on-the-cloud-more-moratoriums-on-data-centers/",
         "type": "Original source",
         "outcome": "reviewed"
+      },
+      {
+        "url": "https://lysanderny.gov/sites/default/files/2026-04/data_storage_moratorium_ll_no._4_docx.pdf",
+        "type": "Official local-law text",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "Local Law 4 of 2026, the six-month data-storage moratorium considered at the May 7 hearing; distinct from the November extension."
       }
     ],
-    "scopeNote": "The May agenda and Rockefeller account remain readable but provide no specific Lysander rationale. The agenda lists an adoption motion; meeting attendance and project capacity alone do not establish concerns. Energy and local-control statements belong to Perth. November concerns a later extension.",
-    "followUp": "Retrieve Local Law 4 of 2026 or the May 7 discussion, separate from the November extension.",
+    "scopeNote": "The original local-law findings support these topics. The broad reference to economic implications does not establish a specific cost concern. This posted law text alone does not certify its filing date or current force.",
+    "followUp": "Topic review only; current legal status and project applicability require separate checks.",
     "originalAssessments": [
       {
         "topic": "process",
-        "outcome": "unresolved"
+        "outcome": "not supported in reviewed material"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
-    },
-    "unresolvedReason": "insufficient_topic_evidence"
+    }
   },
   "EVT_0045": {
     "checkedAt": "2026-12-15",
@@ -12152,11 +12396,31 @@
   },
   "EVT_0280": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "land",
+      "process"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "Opponents welcomed the pause as protection of local land after proposals involving agricultural land and a drive-in site.",
+        "locator": "Opening section, local opposition and reaction to the vote",
+        "sourceIndexes": [
+          2
+        ]
+      },
+      {
+        "topic": "process",
+        "basis": "The report describes residents challenging officials over private dealings with the developer during the moratorium meeting.",
+        "locator": "Section on the firing of a county official and public comment",
+        "sourceIndexes": [
+          2
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://www.datacenterdynamics.com/en/news/kentuckys-oldham-county-passes-150-day-data-center-moratorium/",
@@ -12167,22 +12431,29 @@
         "url": "https://www.wave3.com/2026/08/19/oldham-county-data-center-moratorium-remains-place/",
         "type": "Original source",
         "outcome": "different action"
+      },
+      {
+        "url": "https://www.lpm.org/news/2025-07-02/oldham-county-passes-sweeping-data-center-moratorium-executive-fired-over-recording",
+        "type": "Contemporaneous public-media reporting",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "July 2, 2025 report on the July 1 fiscal-court meeting and its 150-day moratorium, matching the event date."
       }
     ],
-    "scopeNote": "The original industry article is unavailable on this retry. Readable August 2026 reporting concerns later proposed standards and keeping a pause in place; it does not establish the reasons for the recorded September 2025 action.",
-    "followUp": "Retrieve the September 2025 adopted instrument or contemporary account of its rationale.",
+    "scopeNote": "This review addresses the July 1, 2025 action, correcting the previous review note that mistakenly referred to September. The event date itself is unchanged. Process concerns are attributed public allegations, not findings of official wrongdoing. No energy tag is inferred from project megawatts.",
+    "followUp": "Topic review only; current legal status and project applicability require separate checks.",
     "originalAssessments": [
       {
         "topic": "general",
-        "outcome": "unresolved"
+        "outcome": "replaced by specific topics"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
-    },
-    "unresolvedReason": "insufficient_topic_evidence"
+    }
   },
   "EVT_0365": {
     "checkedAt": "2026-12-15",
@@ -12496,7 +12767,7 @@
   },
   "EVT_0614": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
+    "reviewBatch": "2026-12-16-07",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -12508,8 +12779,8 @@
         "outcome": "reviewed"
       }
     ],
-    "scopeNote": "The advocacy release remains readable. It links the local vote to national campaigning but gives its energy/tax claims for rural communities generally, and its water estimates are national. These do not establish Monroe Township-specific reasons.",
-    "followUp": "Retrieve the township resolution or local officials’ rationale; distinguish Sprigg Township and national claims.",
+    "scopeNote": "A renewed reading of the original March 9 advocacy release confirms that it reports the local pause but attributes energy, tax and benefit arguments to rural communities generally. Its water and energy estimates are national. No original township resolution or local explanation was located; national figures are not local topic verification.",
+    "followUp": "Retrieve the early-March 2026 Monroe Township, Adams County resolution or contemporaneous trustee testimony. Do not conflate it with Monroe townships in New Jersey or later Ohio zoning ballot measures.",
     "originalAssessments": [
       {
         "topic": "environment",
@@ -12517,7 +12788,8 @@
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
     },
@@ -12884,11 +13156,40 @@
   },
   "EVT_0148": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "energy",
+      "land",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "energy",
+        "basis": "Commissioners direct work on standards addressing data-center power usage.",
+        "locator": "PDF p. 11, data-center moratorium discussion",
+        "sourceIndexes": [
+          3
+        ]
+      },
+      {
+        "topic": "land",
+        "basis": "The discussion calls for size, noise and location standards; a resident supporting the pause also raises rural character.",
+        "locator": "PDF pp. 11 and 15",
+        "sourceIndexes": [
+          3
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "A resident explicitly thanking the board for the moratorium warns that limited purchased water supplies could be strained.",
+        "locator": "PDF p. 15, public comment following the moratorium vote",
+        "sourceIndexes": [
+          3
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://www.13wmaz.com/article/news/local/forsyth-monroe/monroe-county-passes-data-center-moratorium-will-review-potential-limitations/93-195cbb55-5a2a-4f29-879f-c0f3f859aef2",
@@ -12904,22 +13205,29 @@
         "url": "https://www.monroecoga.org/wp-content/uploads/2026/04/04-07-2026-Regular-Meeting-minutes.pdf",
         "type": "Original source",
         "outcome": "unavailable"
+      },
+      {
+        "url": "https://www.monroecoga.org/wp-content/uploads/2025/12/12-02-2025-Regular-Meeting-minutes.pdf",
+        "type": "Official posted commission minutes",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "December 2, 2025 meeting adopting the moratorium; discussion and public comments concern that pause and related data-center standards."
       }
     ],
-    "scopeNote": "December 16 minutes document the December 2 pause without a specific adoption rationale. Later public comments concern a particular project and the April 7 standards are a different action. Neither is retroactively assigned to the initial December 2 vote.",
-    "followUp": "Obtain the December 2 moratorium text or contemporaneous rationale; keep later project testimony separate.",
+    "scopeNote": "The posted December 2 minutes support these topics through official discussion and an expressly pro-moratorium public comment. Water impacts are a reported concern, not a demonstrated effect. Later December comments and April rules are not backdated; unrelated budget and annexation complaints are excluded.",
+    "followUp": "Topic review only; current legal status and project applicability require separate checks.",
     "originalAssessments": [
       {
         "topic": "energy",
-        "outcome": "unresolved"
+        "outcome": "supported"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
-    },
-    "unresolvedReason": "insufficient_topic_evidence"
+    }
   },
   "EVT_0463": {
     "checkedAt": "2026-12-16",
@@ -12990,11 +13298,49 @@
   },
   "EVT_0482": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "energy",
+      "land",
+      "cost",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "energy",
+        "basis": "Staff and a resident supporting the moratorium identify substantial electricity demand and grid strain.",
+        "locator": "PDF p. 4, item 14",
+        "sourceIndexes": [
+          2
+        ]
+      },
+      {
+        "topic": "land",
+        "basis": "Staff identifies compatibility and noise/vibration; a supporting resident raises noise and property values.",
+        "locator": "PDF p. 4, item 14",
+        "sourceIndexes": [
+          2
+        ]
+      },
+      {
+        "topic": "cost",
+        "basis": "A resident supporting the moratorium raises utility bills and questions promised employment benefits.",
+        "locator": "PDF p. 4, public hearing comment",
+        "sourceIndexes": [
+          2
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "Staff and supporting residents identify water consumption and pressure on municipal water supplies.",
+        "locator": "PDF pp. 4-5, item 14",
+        "sourceIndexes": [
+          2
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "http://www.hollyspringsnc.gov/m/newsflash/Home/Detail/1728",
@@ -13005,30 +13351,57 @@
         "url": "https://www.hollyspringsnc.gov/418/Unified-Development-Ordinance-UDO",
         "type": "Original source",
         "outcome": "reviewed"
+      },
+      {
+        "url": "https://hollyspringsnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream%28fileId=3212,plainText=false%29",
+        "type": "Official council minutes",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "June 16, 2026 public hearing and adoption of Ordinance 26-19, the recorded data-center moratorium."
       }
     ],
-    "scopeNote": "The official UDO landing page confirms the June 16 pause but still gives no specific rationale. The original news release and its standard desktop URL return unavailable responses. General UDO descriptions do not establish data-center concerns.",
-    "followUp": "Retrieve the June 16 adopted moratorium and staff report.",
+    "scopeNote": "The adoption meeting directly connects these concerns to the moratorium. Resident predictions are recorded concerns rather than verified effects. Routine public participation and the timetable for ordinance drafting do not independently support a process tag.",
+    "followUp": "Topic review only; current legal status and project applicability require separate checks.",
     "originalAssessments": [
       {
         "topic": "general",
-        "outcome": "unresolved"
+        "outcome": "replaced by specific topics"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
-    },
-    "unresolvedReason": "insufficient_topic_evidence"
+    }
   },
   "EVT_0601": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "energy",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "energy",
+        "basis": "The signed resolution identifies substantial energy demand and utility loads the township may be unable to support.",
+        "locator": "PDF p. 8, Resolution 44-26 recitals",
+        "sourceIndexes": [
+          2
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "The resolution identifies water-supply pressures and potential environmental effects.",
+        "locator": "PDF p. 8, recitals",
+        "sourceIndexes": [
+          2
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://www.wfmj.com/news/local-news/hubbard/hubbard-enacts-12-month-moratorium-on-data-centers/article_c62647d9-609a-4f1e-9880-a860b1df8afe.html",
@@ -13039,26 +13412,33 @@
         "url": "https://www.tribtoday.com/news/local-news/2026/02/hubbard-township-oks-moratorium-on-data-centers/",
         "type": "Original source",
         "outcome": "reviewed"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1ZNdGq7SFlb8lkwqwl8R-qq2_dcO9V1bB/view",
+        "type": "Official township minutes with signed resolution",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "February 10, 2026 Hubbard Township minutes and attached Resolution 44-26; posted through the township's public 2026 minutes archive. This is the township, not Hubbard city."
       }
     ],
-    "scopeNote": "The February 12 report is now readable and describes Hubbard Township’s proactive planning without a specific concern. Noise, power and water discussion in the next section belongs to Vienna. The other source concerns Hubbard city, a different jurisdiction.",
-    "followUp": "Retrieve the township’s February 10 resolution; exclude Vienna and Hubbard city evidence.",
+    "scopeNote": "The attached original resolution supports these topics. The meeting minutes at PDF p. 2 link it to the February 10 vote. Generic zoning-plan language does not independently support land or process tags; electrical demand is not evidence of higher bills.",
+    "followUp": "Topic review only; current legal status and project applicability require separate checks.",
     "originalAssessments": [
       {
         "topic": "general",
-        "outcome": "unresolved"
+        "outcome": "replaced by specific topics"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "insufficient_topic_evidence"
-    },
-    "unresolvedReason": "insufficient_topic_evidence"
+    }
   },
   "EVT_0625": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
+    "reviewBatch": "2026-12-16-07",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -13073,10 +13453,17 @@
         "url": "https://www.ravennatownship.com/wp-content/uploads/RES-26-056-Moratoriam-on-Data-Centers.pdf",
         "type": "Original source",
         "outcome": "unavailable"
+      },
+      {
+        "url": "https://ravennatownshipohio.gov/wp-content/uploads/2026/12/RES-26-146-Moratorium-on-Data-Centers.pdf",
+        "type": "Official later township resolution",
+        "outcome": "different action",
+        "provenance": "Supplemental source",
+        "actionMatch": "Current township homepage download points to Resolution 26-146 of November 4, 2026, not April 14 Resolution 26-056."
       }
     ],
-    "scopeNote": "The accessible Portager lead concerns Ravenna city’s April 20 action and the rest is subscriber content. The April 14 township resolution remains unavailable. City concerns cannot verify township topics.",
-    "followUp": "Retrieve Township Resolution 26-056 from its official archive; do not substitute the city action.",
+    "scopeNote": "The township homepage still labels a link as Resolution 26-056, but its current download is November 4 Resolution 26-146. The later document cannot establish April 14 concerns. The original April text remains unavailable, and Ravenna city reporting is a separate jurisdiction.",
+    "followUp": "Recover the April 14 signed Resolution 26-056 or the corresponding township minutes, using an archived original link rather than the replaced homepage download.",
     "originalAssessments": [
       {
         "topic": "energy",
@@ -13084,9 +13471,10 @@
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
-      "unresolvedReason": "insufficient_topic_evidence"
+      "unresolvedReason": "source_unavailable"
     },
     "unresolvedReason": "source_unavailable"
   },
@@ -13186,7 +13574,7 @@
   },
   "EVT_0233": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
+    "reviewBatch": "2026-12-16-07",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -13203,8 +13591,8 @@
         "outcome": "unavailable"
       }
     ],
-    "scopeNote": "Both original county document URLs still return unavailable responses. Search indexing identifies a data-center rezoning discussion, but the complete record was not retrieved and no topics are inferred from snippets.",
-    "followUp": "Retrieve the February 18, 2025 minutes and Ordinance 2025-1 from the county archive; verify the exact regulatory action.",
+    "scopeNote": "Both original county document routes remain inaccessible, including another attempt through the www host. Search indexing points to the February 18, 2025 rezoning discussion, but full readable evidence has not been recovered. Search extracts are not used to assign topics.",
+    "followUp": "Recover the complete February 18, 2025 commissioners minutes and Ordinance 2025-1; check whether the recorded action describes a project approval with conditions or a general restriction.",
     "originalAssessments": [
       {
         "topic": "general",
@@ -13212,7 +13600,8 @@
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "source_unavailable"
     },
@@ -13282,61 +13671,142 @@
   },
   "EVT_0473": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "land",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "land",
+        "basis": "Proposed standards address residential-edge buffers, equipment screening and enforceable noise controls.",
+        "locator": "PDF pp. 11-12, Ordinance 3",
+        "sourceIndexes": [
+          1
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "Staff explains that excessive parking pavement creates stormwater and heat impacts, motivating limits on parking.",
+        "locator": "PDF p. 13, Ordinance 4",
+        "sourceIndexes": [
+          1
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://www.fayobserver.com/story/news/local/2026/08/12/fayetteville-nc-delays-data-center-ordinance-after-tense-hearing/91202839007/",
         "type": "Original source",
         "outcome": "unavailable"
+      },
+      {
+        "url": "https://cityoffayetteville.legistar.com/View.ashx?M=F&ID=15754722&GUID=38E204FF-E310-4A2D-A1F9-8D1A213A7AA2",
+        "type": "Official dated staff presentation",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "TA26-01 presentation dated August 10, 2026, matching the proposed data-center rules discussed in the event's August 12 news source."
       }
     ],
-    "scopeNote": "The original Fayetteville Observer article still does not expose readable text. Later indexed legislative material is insufficient to reconstruct the undated recorded action or verify its topic tags.",
-    "followUp": "Obtain readable August hearing coverage or official minutes and identify the action/date before assigning topics.",
+    "scopeNote": "These topics describe the August 10 proposed zoning framework. This review does not certify adoption: the proposal was returned for further work. Generic review procedures, backup equipment and administrative efficiency do not alone establish process, energy or cost opposition.",
+    "followUp": "Verify the recorded zoning-action stage and date separately; the cited August 10 material is a proposal, not evidence of final enactment.",
     "originalAssessments": [
       {
         "topic": "general",
-        "outcome": "unresolved"
+        "outcome": "replaced by specific topics"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "source_unavailable"
-    },
-    "unresolvedReason": "source_unavailable"
+    }
   },
   "EVT_0485": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "energy",
+      "land",
+      "cost",
+      "environment",
+      "process"
+    ],
+    "findings": [
+      {
+        "topic": "energy",
+        "basis": "A speaker opposing the rules warns that the power grid is already at capacity.",
+        "locator": "Citizens said section, Eric Evanson comment",
+        "sourceIndexes": [
+          1
+        ]
+      },
+      {
+        "topic": "land",
+        "basis": "The same speaker raises nearby homes and resale concerns; the report also discusses noise standards.",
+        "locator": "Citizens said section and noise discussion",
+        "sourceIndexes": [
+          1
+        ]
+      },
+      {
+        "topic": "cost",
+        "basis": "An opposing speaker predicts higher household electric bills.",
+        "locator": "Citizens said section, Eric Evanson comment",
+        "sourceIndexes": [
+          1
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "A riverkeeper opposing the rules raises basin pollution and water-system concerns.",
+        "locator": "Citizens said section, Stephanie Stephens comment",
+        "sourceIndexes": [
+          1
+        ]
+      },
+      {
+        "topic": "process",
+        "basis": "Residents say the process was rushed and unrepresentative and request time to develop stronger rules.",
+        "locator": "Paragraph beginning Citizens repeated",
+        "sourceIndexes": [
+          1
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://nsjonline.com/article/2026/08/data-center-moratoriums-spreading/",
         "type": "Original source",
         "outcome": "reviewed"
+      },
+      {
+        "url": "https://sandhills.news/2026/04/20/lee-county-data-center-weak-udo-rules-concerns/",
+        "type": "Contemporaneous local reporting",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "April 20, 2026 Lee County hearing on the county data-center UDO amendment; distinct from Sanford's separate city action."
       }
     ],
-    "scopeNote": "The original regional report is now readable. It says Lee County and Sanford added regulations in April but gives no Lee-specific rationale. General energy, cost and transparency commentary and South Carolina examples cannot validate Lee County’s tag.",
-    "followUp": "Retrieve Lee County’s April amendment; distinguish it from Sanford’s separate action.",
+    "scopeNote": "The tags reflect attributed objections at the April 20 county hearing, not proof of predicted harms or agreement by officials. Utility representatives offered contrary claims. Sanford city rules and later project developments are excluded.",
+    "followUp": "Topic review only; current legal status and project applicability require separate checks.",
     "originalAssessments": [
       {
         "topic": "general",
-        "outcome": "unresolved"
+        "outcome": "replaced by specific topics"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
-      "unresolvedReason": "source_unavailable"
-    },
-    "unresolvedReason": "insufficient_topic_evidence"
+      "unresolvedReason": "insufficient_topic_evidence"
+    }
   },
   "EVT_0566": {
     "checkedAt": "2026-12-16",
@@ -13406,7 +13876,7 @@
   },
   "EVT_0568": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
+    "reviewBatch": "2026-12-16-07",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -13416,10 +13886,17 @@
         "url": "https://www.syracuse.com/business/2026/06/clay-passes-battery-storage-law-and-halts-data-centers-for-one-year.html",
         "type": "Original source",
         "outcome": "unavailable"
+      },
+      {
+        "url": "https://clayny.news/document/752/original",
+        "type": "Public archive of local-law filing",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "Archived Local Law 6 filing includes a clerk certification of the June 29, 2026 data-center vote at PDF p. 6."
       }
     ],
-    "scopeNote": "The original Syracuse article remains unavailable. The title combines battery-storage legislation with a data-center pause; it does not establish which topics belong to the latter.",
-    "followUp": "Retrieve the June 29 data-center local law and supporting record, separate from battery-storage legislation.",
+    "scopeNote": "The recovered six-page filing is internally inconsistent: pages 4-5 describe a six-month solar-battery pause, while the clerk certification on page 6 describes a twelve-month data-center pause. The data-center passage gives no specific substantive concern. Its environmental-review conclusion concerns the moratorium itself and is not opposition evidence.",
+    "followUp": "Obtain a corrected or complete data-center local law from the town/state archive. Reconcile the mixed battery-storage and data-center filing before relying on its operative text.",
     "originalAssessments": [
       {
         "topic": "general",
@@ -13427,48 +13904,114 @@
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "source_unavailable"
     },
-    "unresolvedReason": "source_unavailable"
+    "unresolvedReason": "insufficient_topic_evidence"
   },
   "EVT_0573": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "energy",
+      "land",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "energy",
+        "basis": "A resident supporting the moratorium objects to excessive power use.",
+        "locator": "PDF p. 1 (printed p. 92), public hearing",
+        "sourceIndexes": [
+          1
+        ]
+      },
+      {
+        "topic": "land",
+        "basis": "The same resident objects to the space occupied by data centers.",
+        "locator": "PDF p. 1 (printed p. 92), public hearing",
+        "sourceIndexes": [
+          1
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "The same resident objects to excessive water use.",
+        "locator": "PDF p. 1 (printed p. 92), public hearing",
+        "sourceIndexes": [
+          1
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://altamontenterprise.com/09172026/guilderland-adopts-12-month-data-center-freeze",
         "type": "Original source",
         "outcome": "unavailable"
+      },
+      {
+        "url": "https://guilderlandpd.org/AgendaCenter/ViewFile/Minutes/_09152026-694",
+        "type": "Official town-board minutes",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "September 15, 2026 hearing and adoption of Local Law 5, matching the event's moratorium action."
       }
     ],
-    "scopeNote": "The original local article remains unavailable; no topic is inferred from the freeze headline.",
-    "followUp": "Retrieve the September 15 local law or accessible meeting discussion.",
+    "scopeNote": "The tags reflect a resident's stated reasons for supporting the moratorium at its adoption hearing. They are not technical findings. Requests to remove an exception clause and ordinary hearing procedures are not independently coded as process concerns.",
+    "followUp": "Topic review only; current legal status and project applicability require separate checks.",
     "originalAssessments": [
       {
         "topic": "general",
-        "outcome": "unresolved"
+        "outcome": "replaced by specific topics"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "source_unavailable"
-    },
-    "unresolvedReason": "source_unavailable"
+    }
   },
   "EVT_0608": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "energy",
+      "land",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "energy",
+        "basis": "The initial ordinance identifies energy and utility demands the village may be unable to support.",
+        "locator": "PDF p. 1, recitals",
+        "sourceIndexes": [
+          2
+        ]
+      },
+      {
+        "topic": "land",
+        "basis": "The ordinance expressly seeks to preserve residential character and sustainable land use.",
+        "locator": "PDF p. 1, recitals",
+        "sourceIndexes": [
+          2
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "The ordinance identifies water-supply issues and protection of environmental resources.",
+        "locator": "PDF p. 1, recitals",
+        "sourceIndexes": [
+          2
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://www.wkbn.com/news/local-news/lordstown-news/hearing-could-determine-data-center-future-in-lordstown/",
@@ -13479,26 +14022,33 @@
         "url": "https://www.vindy.com/news/local-news/2026/06/lordstown-extends-data-center-moratorium/",
         "type": "Original source",
         "outcome": "different action"
+      },
+      {
+        "url": "https://www.lordstown.com/wp-content/uploads/1-2026.pdf",
+        "type": "Official signed ordinance",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "Ordinance 1-2026, passed January 5, 2026, establishing the initial pause; distinct from Ordinance 29-2026 extending it."
       }
     ],
-    "scopeNote": "The Vindy article is now readable, but its noise, heat and water concerns are in the June extension discussion. They are not evidence of the reasons for the recorded January 5 initial pause. The original January article remains unavailable.",
-    "followUp": "Retrieve the January 5 moratorium record; keep June extension testimony distinct.",
+    "scopeNote": "The original signed ordinance supports these three topics. No reliance is placed on the June extension to establish January concerns; utility demand does not independently establish a cost tag.",
+    "followUp": "Topic review only; current legal status and project applicability require separate checks.",
     "originalAssessments": [
       {
         "topic": "general",
-        "outcome": "unresolved"
+        "outcome": "replaced by specific topics"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
-      "unresolvedReason": "source_unavailable"
-    },
-    "unresolvedReason": "insufficient_topic_evidence"
+      "unresolvedReason": "insufficient_topic_evidence"
+    }
   },
   "EVT_0612": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
+    "reviewBatch": "2026-12-16-07",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -13513,10 +14063,17 @@
         "url": "https://www.youtube.com/watch?v=eJcbufJRLtI",
         "type": "Original source",
         "outcome": "unavailable"
+      },
+      {
+        "url": "https://www.maumee.org/163/Agendas-Minutes",
+        "type": "Official city meeting portal",
+        "outcome": "no relevant evidence",
+        "provenance": "Supplemental source",
+        "actionMatch": "City portal for the February 2, 2026 meeting; the public event listing identifies the meeting but exposes no readable packet or minutes in this retrieval."
       }
     ],
-    "scopeNote": "The Blade URL still exposes navigation without article text, and the linked video has no reviewed transcript. No topic is inferred from the headline or existence of a meeting video.",
-    "followUp": "Obtain the February 2 resolution or a reviewed meeting transcript.",
+    "scopeNote": "The city portal and public event listing identify the February 2 meeting, but no substantive packet or minutes were recovered. The original Blade article and video remain without reviewed full text or transcript. A secondary register points to Resolution 005-2026; that lead alone is not topic evidence.",
+    "followUp": "Retrieve signed Resolution 005-2026 and the February 2 council minutes from the city clerk or its public portal. Do not substitute the earlier January zoning amendment.",
     "originalAssessments": [
       {
         "topic": "general",
@@ -13524,7 +14081,8 @@
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "source_unavailable"
     },
@@ -13532,32 +14090,77 @@
   },
   "EVT_0681": {
     "checkedAt": "2026-12-16",
-    "reviewBatch": "2026-12-16-06",
-    "outcome": "unresolved",
+    "reviewBatch": "2026-12-16-07",
+    "outcome": "reviewed",
     "coverage": "Limited to the sources and passages listed below",
-    "supportedIds": [],
-    "findings": [],
+    "supportedIds": [
+      "energy",
+      "land",
+      "cost",
+      "environment"
+    ],
+    "findings": [
+      {
+        "topic": "energy",
+        "basis": "The draft requires evidence of available grid capacity and disclosure of effects on electricity availability for other users.",
+        "locator": "PDF p. 5, section H",
+        "sourceIndexes": [
+          1
+        ]
+      },
+      {
+        "topic": "land",
+        "basis": "The draft requires screening and noise and vibration controls to protect neighboring properties.",
+        "locator": "PDF pp. 3-4, sections E-F",
+        "sourceIndexes": [
+          1
+        ]
+      },
+      {
+        "topic": "cost",
+        "basis": "The draft assigns water-system upgrades and attributable residential electricity costs to the data-center owner.",
+        "locator": "PDF p. 5, sections G.4 and H.3",
+        "sourceIndexes": [
+          1
+        ]
+      },
+      {
+        "topic": "environment",
+        "basis": "The draft requires water studies showing withdrawals and discharges will not harm nearby groundwater or surface water.",
+        "locator": "PDF pp. 4-5, section G",
+        "sourceIndexes": [
+          1
+        ]
+      }
+    ],
     "sources": [
       {
         "url": "https://triblive.com/local/valley-news-dispatch/east-deer-commissioners-look-to-regulate-potential-data-centers-in-township/",
         "type": "Original source",
         "outcome": "unavailable"
+      },
+      {
+        "url": "https://eastdeertownship.org/wp-content/uploads/2026/07/Ordinance-860.pdf",
+        "type": "Official proposed ordinance",
+        "outcome": "reviewed",
+        "provenance": "Supplemental source",
+        "actionMatch": "Proposed Ordinance 860 posted in July 2026, matching the undated record about commissioners considering data-center rules; July 9 minutes confirm referral and advertising."
       }
     ],
-    "scopeNote": "The original article redirects to a publisher privacy page and supplies no substantive text. Its title alone cannot establish the content of the proposed regulations.",
-    "followUp": "Retrieve the township proposal or accessible original reporting and confirm the action date.",
+    "scopeNote": "These tags describe specific safeguards in the proposed ordinance. They do not certify eventual enactment or establish actual impacts. The original news article remains unavailable; this review uses the township's posted draft and does not substitute later adopted rules.",
+    "followUp": "Verify the action date and eventual adopted text separately; the July draft contains placeholders and is not a certified final ordinance.",
     "originalAssessments": [
       {
         "topic": "general",
-        "outcome": "unresolved"
+        "outcome": "replaced by specific topics"
       }
     ],
     "previousReview": {
-      "checkedAt": "2026-12-15",
+      "checkedAt": "2026-12-16",
+      "reviewBatch": "2026-12-16-06",
       "outcome": "unresolved",
       "unresolvedReason": "source_unavailable"
-    },
-    "unresolvedReason": "source_unavailable"
+    }
   },
   "EVT_0217": {
     "checkedAt": "2026-12-16",
