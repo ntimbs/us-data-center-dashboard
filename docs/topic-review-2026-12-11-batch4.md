@@ -2,6 +2,8 @@
 
 [Source-supported map](https://ntimbs.github.io/us-data-center-dashboard/opposition/?map=topics&topicBasis=reviewed) · [Priority queue](https://ntimbs.github.io/us-data-center-dashboard/opposition/topic-review-priorities.csv) · [Third batch](topic-review-2026-12-11-batch3.md)
 
+Historical batch record; see the [fifth batch](topic-review-2026-12-15-batch5.md) for current combined coverage. Counts below describe coverage at the end of this fourth batch.
+
 This batch documents all **68 opposition records in 31 counties with exactly two Proposed facility records**. It adds source-supported topics to **62 records** and leaves **six unresolved**. Proposed is the inventory phase exactly; Development is excluded. County counts provide context and do not identify projects subject to a local action.
 
 Combined coverage is **125 records across 65 counties**, from **142 distinct attempts**. Every record in counties with two or more Proposed facilities has now been attempted. Of 283 priority records, 158 still lack supported topics: 141 unattempted records in counties with one Proposed facility and 17 unresolved records from all four batches. The full collection remains 879 records.
@@ -106,7 +108,7 @@ This batch changes topic evidence only. Original workbook classifications, repor
 
 Five new records have insufficient action-specific evidence; Pemberton lacks readable substantive source text. Their original tags remain unresolved, not rejected, and do not appear in the source-supported map. Across all batches, nine unresolved records lack accessible text and eight lack sufficiently specific evidence.
 
-The next unattempted cohort has one Proposed facility in county context. Earlier unresolved records remain available for source recovery.
+The one-Proposed cohort was next at the close of this batch and is now documented in the [fifth review](topic-review-2026-12-15-batch5.md). Earlier unresolved records remain available for source recovery.
 
 ## Reproduction and validation
 

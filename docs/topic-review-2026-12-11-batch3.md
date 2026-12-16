@@ -2,7 +2,7 @@
 
 [Source-supported map](https://ntimbs.github.io/us-data-center-dashboard/opposition/?map=topics&topicBasis=reviewed) · [Priority queue](https://ntimbs.github.io/us-data-center-dashboard/opposition/topic-review-priorities.csv) · [Second batch](topic-review-2026-12-11-batch2.md)
 
-Historical batch record; see the [fourth batch](topic-review-2026-12-11-batch4.md) for current combined coverage.
+Historical batch record; see the [fifth batch](topic-review-2026-12-15-batch5.md) for current combined coverage.
 
 This batch documents all **38 opposition records in 18 counties with exactly three Proposed facility records**. It adds source-supported topics to **33 records** and leaves **five unresolved**. Proposed refers to the inventory phase exactly; Development is excluded. Counts describe county context, not facilities affected by an action.
 

@@ -106,14 +106,15 @@ class PublishedResearch(unittest.TestCase):
 
     def test_topic_review_provenance_and_scope(self):
         reviewed = [e for e in self.events if e["topicReview"] and e["topicReview"]["outcome"] == "reviewed"]
-        self.assertEqual(len(reviewed), 125)
-        self.assertEqual(sum(bool(e["topicReview"]) for e in self.events), 142)
+        self.assertEqual(len(reviewed), 238)
+        self.assertEqual(sum(bool(e["topicReview"]) for e in self.events), 283)
         self.assertEqual(self.data["meta"]["sourceChecked"], 17)
         self.assertEqual(self.data["meta"]["statusReviewed"], 16)
         for e in reviewed:
             self.assertGreater(e["proposedFacilityCount"], 0)
             r = e["topicReview"]
-            self.assertEqual(r["checkedAt"], "2026-12-11")
+            expected_date = "2026-12-15" if e["proposedFacilityCount"] == 1 else "2026-12-11"
+            self.assertEqual(r["checkedAt"], expected_date)
             self.assertEqual({a["topic"] for a in r["originalAssessments"]}, set(e["workbookTopics"]["ids"]))
             for f in r["findings"]:
                 self.assertTrue(f["basis"] and f["locator"])
@@ -189,9 +190,35 @@ class PublishedResearch(unittest.TestCase):
         self.assertEqual(counts, sorted(counts, reverse=True))
         self.assertEqual(rows[0]["event_id"], "EVT_0818")
         self.assertEqual(counts[0], 65)
+        self.assertTrue(all(e["topicReview"] for e in self.events if e["proposedFacilityCount"] > 0))
         for e in self.events:
             self.assertEqual(e["proposedFacilityCount"], len(set(e["proposedFacilityIds"])))
             self.assertEqual(e["proposedFacilityIds"], [id for id in e["pipelineFacilityIds"] if self.data["facilities"][id]["phase"] == "Proposed"])
+
+    def test_fifth_topic_batch_covers_one_proposal_counties_and_preserves_scope(self):
+        cohort = [e for e in self.events if e["proposedFacilityCount"] == 1]
+        self.assertEqual(len(cohort), 141)
+        self.assertTrue(all(e["topicReview"]["reviewBatch"] == "2026-12-15-05" for e in cohort))
+        self.assertEqual(sum(e["topicReview"]["outcome"] == "reviewed" for e in cohort), 113)
+        unresolved = [e["topicReview"] for e in cohort if e["topicReview"]["outcome"] == "unresolved"]
+        self.assertEqual(sum(r["unresolvedReason"] == "source_unavailable" for r in unresolved), 13)
+        self.assertEqual(sum(r["unresolvedReason"] == "insufficient_topic_evidence" for r in unresolved), 15)
+        # Similar jurisdiction names do not transfer city evidence to townships.
+        for id in ("EVT_0601", "EVT_0625"):
+            self.assertEqual(self.by_id[id]["topicReview"]["supportedIds"], [])
+            self.assertEqual(self.by_id[id]["topicReview"]["sources"][0]["outcome"], "different jurisdiction")
+        # Later rules do not establish topics for an earlier pause.
+        self.assertEqual(self.by_id["EVT_0134"]["topicReview"]["supportedIds"], ["land"])
+        self.assertEqual(self.by_id["EVT_0135"]["topicReview"]["supportedIds"], [])
+        self.assertEqual(self.by_id["EVT_0152"]["topicReview"]["supportedIds"], ["land"])
+        self.assertIn("energy", self.by_id["EVT_0153"]["topicReview"]["supportedIds"])
+        self.assertEqual(self.by_id["EVT_0794"]["topicReview"]["supportedIds"], ["land"])
+        # Generator noise, size thresholds and general utilities are not grid concerns.
+        for id in ("EVT_0222", "EVT_0310", "EVT_0685", "EVT_0780"):
+            self.assertNotIn("energy", self.by_id[id]["topicReview"]["supportedIds"])
+        self.assertEqual(self.by_id["EVT_0634"]["topicReview"]["supportedIds"], ["land"])
+        self.assertNotIn("process", self.by_id["EVT_0577"]["topicReview"]["supportedIds"])
+        self.assertTrue(all("smithfieldtownship" not in s["url"] for s in self.by_id["EVT_0717"]["topicReview"]["sources"]))
 
     def test_pipeline_counts_and_priority_queue(self):
         import csv
