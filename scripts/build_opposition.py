@@ -135,6 +135,25 @@ def csv_safe(value):
     return "'" + text if text.lstrip().startswith(("=", "+", "-", "@")) or text.startswith(("\t", "\r")) else text
 
 
+TOPIC_PRIORITY_PHASES = ("Operating", "Expanding", "Proposed", "Pre-proposal", "Development", "Cancelled")
+
+
+def facility_topic_priorities(events, facilities):
+    """Pending topic checks ranked by distinct qualifying same-county facilities."""
+    counties = defaultdict(set)
+    for f in facilities.values():
+        if f["phase"] in TOPIC_PRIORITY_PHASES and f.get("county"):
+            counties[(f["state"], county_key(f["county"]))].add(f["id"])
+    pending = []
+    for event in events:
+        if (event.get("topicReview") or {}).get("outcome") == "reviewed":
+            continue
+        ids = sorted({id for c in event["counties"] for id in counties[(event["state"], c["key"])]})
+        if ids:
+            pending.append((event, ids))
+    return sorted(pending, key=lambda row: (-len(row[1]), row[0]["state"], row[0]["jurisdiction"], row[0]["id"]))
+
+
 def build(workbook, snapshot, context, topics_imported_at=None):
     from openpyxl import load_workbook
     sheet = load_workbook(workbook, read_only=True, data_only=True)["1_Events"]
@@ -299,6 +318,13 @@ def build(workbook, snapshot, context, topics_imported_at=None):
         for e in sorted((e for e in events if e["proposedFacilityCount"]), key=lambda e: (-e["proposedFacilityCount"], e["state"], e["jurisdiction"], e["id"])):
             r = e["topicReview"] or {}
             writer.writerow(list(map(csv_safe, [e["id"], e["jurisdiction"], e["state"], " | ".join(c["name"] for c in e["counties"]), e["proposedFacilityCount"], " | ".join(e["proposedFacilityIds"]), " | ".join(e["workbookTopics"]["tags"]), r.get("outcome", "not reviewed"), r.get("checkedAt", ""), " | ".join(r.get("supportedIds", [])), " | ".join(a["topic"] + ": " + a["outcome"] for a in r.get("originalAssessments", [])), r.get("scopeNote", ""), r.get("followUp", "Read original sources; match evidence to this action before assigning topics"), " | ".join(e["sources"]), " | ".join(s["url"] for s in r.get("sources", [])), " | ".join(s["url"] + ": " + s.get("provenance", "Original workbook source") + (" — " + s["actionMatch"] if s.get("actionMatch") else "") for s in r.get("sources", []))])))
+    with (output / "topic-review-facility-priorities.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(["priority", "event_id", "jurisdiction", "state", "counties", "qualifying_facility_count", "qualifying_facility_ids", "qualifying_phase_counts", "included_phases", "topic_review_outcome", "topic_checked_at", "unresolved_reason", "workbook_topics", "scope_note", "follow_up", "original_source_urls", "topic_review_source_urls", "topic_review_source_provenance"])
+        for rank, (e, ids) in enumerate(facility_topic_priorities(events, facilities), 1):
+            r = e["topicReview"] or {}
+            counts = Counter(facilities[id]["phase"] for id in ids)
+            writer.writerow(list(map(csv_safe, [rank, e["id"], e["jurisdiction"], e["state"], " | ".join(c["name"] for c in e["counties"]), len(ids), " | ".join(ids), " | ".join(f"{phase}: {counts[phase]}" for phase in TOPIC_PRIORITY_PHASES if counts[phase]), " | ".join(TOPIC_PRIORITY_PHASES), r.get("outcome", "not reviewed"), r.get("checkedAt", ""), r.get("unresolvedReason", ""), " | ".join(e["workbookTopics"]["tags"]), r.get("scopeNote", ""), r.get("followUp", "Read original sources; match evidence to this action before assigning topics"), " | ".join(e["sources"]), " | ".join(s["url"] for s in r.get("sources", [])), " | ".join(s["url"] + ": " + s.get("provenance", "Original workbook source") + (" — " + s["actionMatch"] if s.get("actionMatch") else "") for s in r.get("sources", []))])))
     with (output / "review-priorities.csv").open("w", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["event_id", "jurisdiction", "state", "counties", "pipeline_facility_count", "pipeline_facility_ids", "status_at_snapshot", "status_checked_at", "review_outcome", "next_step", "source_urls"])

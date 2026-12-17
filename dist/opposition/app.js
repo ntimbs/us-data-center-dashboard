@@ -6,7 +6,7 @@
   const { filterEvents, sortEvents, toCsv, countyKeys, countyLabel, statusCategory, statusLabel, statusCategories, topicIds } = window.OppositionModel;
   let data;
   try {
-    const response = await fetch("data.json?v=12");
+    const response = await fetch("data.json?v=13");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     data = await response.json();
   } catch (error) {
@@ -196,7 +196,7 @@
   $("credit").textContent = meta.credit;
   $("completeness").textContent = `${meta.records} records across ${meta.states} states. ${meta.recoveredCounty} county labels recovered from existing geography; ${meta.geographyReviewed} records received a separate geography review; ${meta.missingCounty} have no county label. ${meta.multiCounty} records span multiple counties and ${meta.statewideRecords} are statewide. ${meta.missingDate} records have no reported date. Imported ${displayDate(meta.importedAt)}; import date is not a claim that all records were verified on that date.`;
   $("statusCoverage").textContent = `${meta.statusReviewed} of ${events.filter(e => e.action === "Moratorium").length} moratorium records have a dated status review; ${meta.inEffectReviewed} have an official-source in-effect finding. Reviewed ${displayDate(meta.statusReviewedAt)}. Remaining records require review.`;
-  $("topicCoverage").innerHTML = `${meta.topicsReviewed} of ${meta.records} records have source-supported topics as of ${esc(displayDate(meta.topicsReviewedAt))}. All ${meta.topicPriorityReviewed} are among ${meta.topicPriorityRecords} records in counties with Proposed facilities; ${meta.topicReviewAttempts - meta.topicsReviewed} additional checks remain unresolved. Review coverage is limited; uncolored counties do not establish an absence of opposition. <a href="topic-review-priorities.csv" download>Topic-review queue</a>.`;
+  $("topicCoverage").innerHTML = `${meta.topicsReviewed} of ${meta.records} records have source-supported topics as of ${esc(displayDate(meta.topicsReviewedAt))}; ${meta.topicReviewAttempts - meta.topicsReviewed} attempted checks remain unresolved. Review now also covers counties with operating, expanding, other pipeline or cancelled facilities. Within the original Proposed-only cohort, ${meta.topicPriorityReviewed} of ${meta.topicPriorityRecords} records have supported topics. Review coverage is limited; uncolored counties do not establish an absence of opposition. <a href="topic-review-facility-priorities.csv" download>Broader pending topic-review queue</a>.`;
   const params = new URLSearchParams(location.search);
   if (geography) mapMode = params.get("map") === "states" || (!params.has("map") && (params.has("facility") || params.has("event") || params.has("action") && params.get("action") !== "Moratorium")) ? "states" : "counties";
   if (geography && params.get("map") === "topics") mapMode = "topics";

@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="styles.css?v=5">
   <script src="model.js?v=7" defer></script>
   <script src="county-map.js?v=4" defer></script>
-  <script src="app.js?v=13" defer></script>
+  <script src="app.js?v=14" defer></script>
 </head>
 <body class="opposition-page">
   <a class="skip-link" href="#main">Skip to research</a>
@@ -66,7 +66,7 @@
           <div class="filter-actions"><label class="checkbox"><input id="undated" name="undated" type="checkbox" checked> Include undated records</label><button id="resetFilters" type="button">Reset filters</button></div>
         </form>
         <p id="dateError" class="error" role="alert" hidden>Choose an end date on or after the start date.</p>
-        <p class="secondary">Facility context uses the selected inventory phase in the same county. Topic-review priority uses Proposed only. Development does not necessarily mean construction has started; a county match does not establish that a restriction applies. <a href="review-priorities.csv" download>Download the status-review queue</a> · <a href="topic-review-priorities.csv" download>Download the topic-review queue</a>.</p>
+        <p class="secondary">Facility context uses the selected inventory phase in the same county. A county match does not establish that a restriction applies. The broader topic-review queue ranks unfinished checks by Operating, Expanding, Proposed, Pre-proposal, Development and Cancelled facilities; Suspended and Unknown are excluded. Development does not necessarily mean construction has started. <a href="topic-review-facility-priorities.csv" download>Download the broader topic-review queue</a> · <a href="topic-review-priorities.csv" download>Proposed-only topic reviews</a> · <a href="review-priorities.csv" download>Status-review queue</a>.</p>
         <div class="results-heading"><p id="resultsSummary" role="status" aria-live="polite"></p><label>Sort <select id="sort"><option value="newest">Latest reported date</option><option value="oldest">Earliest reported date</option><option value="place">Place name</option><option value="proposed">Most proposed facility records</option><option value="pipeline">Most pipeline facility records</option></select></label></div>
         <div class="table-scroll"><table><caption class="sr-only">Filtered local opposition and restriction records</caption><thead><tr><th scope="col">Place</th><th scope="col">Action</th><th scope="col">Reported date</th><th scope="col">Status</th><th id="topicColumn" scope="col">Topics</th><th scope="col">Status / project evidence</th></tr></thead><tbody id="records"></tbody></table></div>
         <p id="empty" class="empty" hidden>No records match these filters. Try another place or reset the filters. Missing coverage does not indicate support for development.</p>
