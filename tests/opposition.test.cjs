@@ -140,8 +140,8 @@ test('topic map handles all actions, multiple tags, tied leaders and multi-count
 
 test('reviewed topics never fall back to unsupported or inaccessible workbook tags', () => {
   const rows = model.filterEvents(events, {topicBasis:'reviewed'});
-  assert.equal(rows.length, 386);
-  assert.equal(model.filterEvents(events, {topicBasis:'reviewed', topic:'cost'}).length, 101);
+  assert.equal(rows.length, 399);
+  assert.equal(model.filterEvents(events, {topicBasis:'reviewed', topic:'cost'}).length, 104);
   const pwc = events.find(e=>e.id==='EVT_0819');
   assert.ok(model.topicIds(pwc, 'workbook').includes('cost'));
   assert.deepEqual(model.topicIds(pwc, 'reviewed'), ['land']);
@@ -150,8 +150,11 @@ test('reviewed topics never fall back to unsupported or inaccessible workbook ta
   assert.ok(rows.includes(milton));
   const maricopa = events.find(e=>e.id==='EVT_0027');
   assert.equal(maricopa.topicReview.sources[0].outcome, 'reviewed');
-  assert.deepEqual(model.topicIds(maricopa, 'reviewed'), []);
-  assert.ok(!rows.includes(maricopa));
+  assert.deepEqual(model.topicIds(maricopa, 'reviewed'), ['land']);
+  assert.ok(rows.includes(maricopa));
+  const canton = events.find(e=>e.id==='EVT_0584');
+  assert.deepEqual(model.topicIds(canton, 'reviewed'), []);
+  assert.ok(!rows.includes(canton));
   assert.equal(model.filterEvents(events, {topicBasis:'reviewed', state:'GA', topic:'cost'}).length, 7);
   const csv = model.toCsv([pwc], meta.importedAt);
   assert.ok(csv.includes('source_supported_topics'));
@@ -162,8 +165,8 @@ test('reviewed topics never fall back to unsupported or inaccessible workbook ta
 test('reviewed county topics and proposed-only priority remain independent from old tags and development', () => {
   const {eventAssociations} = JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../dist/opposition/counties.json')));
   const summary = model.topicSummary(events, eventAssociations, 'reviewed');
-  assert.equal(summary.mapped + summary.unmapped + summary.statewide, 386);
-  assert.equal(summary.counties.size, 231);
+  assert.equal(summary.mapped + summary.unmapped + summary.statewide, 399);
+  assert.equal(summary.counties.size, 233);
   const pwc = summary.counties.get('51153');
   assert.deepEqual(pwc.topics, {land:1});
   const fulton = summary.counties.get('13121');
@@ -181,7 +184,7 @@ test('two-proposal cohort filters use supported findings and keep unresolved rec
   const cohort = events.filter(e => e.proposedFacilityCount === 2);
   assert.equal(model.filterEvents(cohort, {topicBasis:'workbook'}).length, 68);
   const reviewed = model.filterEvents(cohort, {topicBasis:'reviewed'});
-  assert.equal(reviewed.length, 67);
+  assert.equal(reviewed.length, 68);
   for (const e of cohort.filter(e => e.topicReview.outcome === 'unresolved')) {
     assert.deepEqual(model.topicIds(e, 'reviewed'), []);
     assert.ok(!reviewed.includes(e));
@@ -199,7 +202,7 @@ test('one-proposal cohort maps supported topics and exports evidence without wor
   const cohort = events.filter(e => e.proposedFacilityCount === 1);
   assert.equal(model.filterEvents(cohort, {topicBasis:'workbook'}).length, 141);
   const reviewed = model.filterEvents(cohort, {topicBasis:'reviewed'});
-  assert.equal(reviewed.length, 134);
+  assert.equal(reviewed.length, 135);
   for (const e of cohort.filter(e => e.topicReview.outcome === 'unresolved')) {
     assert.deepEqual(model.topicIds(e, 'reviewed'), []);
     assert.ok(!reviewed.includes(e));
