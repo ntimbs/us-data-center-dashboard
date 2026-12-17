@@ -1,0 +1,137 @@
+{
+  "reviewedAt": "2026-12-17",
+  "additions": [
+    {
+      "id": "dc_cc8d7753325e",
+      "record": {
+        "facility_name": "QTS Santa Clara 1 DC2",
+        "address": "2807 Mission College Blvd, Building 2",
+        "city": "Santa Clara",
+        "state": "CA",
+        "zip": "95054",
+        "county": "Santa Clara County",
+        "lat": 37.394014,
+        "long": -121.978244,
+        "status": "Operating",
+        "operator_name": "QTS Data Centers",
+        "purpose": "Colocation",
+        "location_confidence": "Address matched; approximate building point",
+        "information_source": "NSI review: QTS and Bay Area Air District",
+        "date_created": "2026-12-17",
+        "date_updated": "2026-12-17"
+      }
+    }
+  ],
+  "reviews": {
+    "dc_cc8d7753325e": {
+      "fields": {
+        "address": "2807 Mission College Blvd, Building 2, Santa Clara, CA 95054"
+      },
+      "note": "QTS identifies this address as SJC1 DC2. The air district documents an operating data center at this address. Capacity and acreage for this individual building remain unknown; campus totals are not assigned to it. Facility-specific utility and grid proximity have not been assessed.",
+      "connections": [
+        {
+          "company": "China Telecom Americas",
+          "relationship": "Colocation service provider",
+          "status": "Documented offering; current occupancy unconfirmed",
+          "scope": "QTS Santa Clara campus; exact building supported by a directory",
+          "note": "China Telecom Americas lists QTS Santa Clara in its colocation services datasheet, hosted under a May 2022 URL. Gotcolo associates China Telecom with 2807 Mission College Boulevard. These sources do not establish present occupancy, ownership, a lease term, or dedicated capacity.",
+          "sources": [
+            {
+              "label": "China Telecom Americas colocation datasheet",
+              "url": "https://www.ctamericas.com/wp-content/uploads/2022/05/CTA_Colocation_Services_Datasheet-FINAL.pdf"
+            },
+            {
+              "label": "Gotcolo address listing (secondary)",
+              "url": "https://gotcolo.com/data-center/qts-sc2-data-center/"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "QTS compliance matrix (5 March 2026)",
+          "url": "https://q.com/wp-content/uploads/2025/03/QTS_ComplianceMatrix.pdf"
+        },
+        {
+          "label": "Bay Area Air District engineering evaluation (2020)",
+          "url": "https://www.baaqmd.gov/~/media/files/engineering/public-notices/2020/30654/b9010_nsr_30654_eval_110420-pdf.pdf?rev=bb4215687e63412593fd79c3abbe5c62&sc_lang=es-mx"
+        }
+      ]
+    },
+    "dc_c1028825c3d7": {
+      "fields": {
+        "address": "1760 Thomas Street NW, Atlanta, GA 30318"
+      },
+      "note": "Edged identifies 1760 Thomas Street as ATL01-2. The Alibaba association at this exact building remains unconfirmed; the documented contracted tenant connection is attached to ATL01-3 at 1740 Thomas Street.",
+      "connections": [
+        {
+          "company": "Alibaba Cloud",
+          "relationship": "Reported building association",
+          "status": "Unconfirmed at this address",
+          "scope": "1760 Thomas Street / ATL01-2",
+          "note": "Alibaba lists an Edged Atlanta Express Connect access point without a street address. That network listing does not establish tenancy at ATL01-2. See ATL01-3 for the documented tenant connection.",
+          "relatedFacilityId": "dc_851ac71d36fb",
+          "sources": [
+            {
+              "label": "Alibaba Cloud Express Connect access points",
+              "url": "https://www.alibabacloud.com/help/en/express-connect/getting-started/locations-of-access-points"
+            },
+            {
+              "label": "Edged Atlanta building addresses",
+              "url": "https://edged.us/atlanta"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Edged Atlanta building addresses",
+          "url": "https://edged.us/atlanta"
+        }
+      ]
+    },
+    "dc_851ac71d36fb": {
+      "fields": {
+        "address": "1740 Thomas Street NW, Atlanta, GA 30318",
+        "phase": "Development",
+        "activity": "Active pipeline",
+        "onlineYear": 2027
+      },
+      "priorValues": {
+        "phase": "Operating",
+        "activity": "Existing",
+        "onlineYear": null
+      },
+      "note": "DCD reports construction topping out on 28 April 2026 and an expected early-2027 opening. The dashboard phase is corrected from Operating to Development. This is a contracted future tenancy, not confirmation of live operations.",
+      "connections": [
+        {
+          "company": "Alibaba Cloud",
+          "relationship": "Contracted tenant",
+          "status": "Source-supported contract",
+          "scope": "ATL01-3 at 1740 Thomas Street",
+          "note": "Fitch identifies Alibaba as the contracted tenant of ATL01-3. Edged supplies the building address.",
+          "sources": [
+            {
+              "label": "Fitch Ratings (25 November 2026)",
+              "url": "https://www.fitchratings.com/research/infrastructure-project-finance/fitch-places-edged-compute-idr-senior-secured-notes-on-rating-watch-negative-25-11-2026/"
+            },
+            {
+              "label": "Edged Atlanta building addresses",
+              "url": "https://edged.us/atlanta"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Edged Atlanta building addresses",
+          "url": "https://edged.us/atlanta"
+        },
+        {
+          "label": "DCD construction report (28 April 2026)",
+          "url": "https://www.datacenterdynamics.com/en/news/edged-tops-out-42mw-data-center-in-atlanta-georgia/"
+        }
+      ]
+    }
+  }
+}

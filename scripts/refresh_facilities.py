@@ -230,15 +230,28 @@ def main(workbook: Path, districts_shp: Path, previous_workbook: Path, snapshot:
     dashboard_prefix, dashboard = read_js(dashboard_path)
     old_rows = load_records(previous_workbook)
     new_rows = load_records(workbook)
+    source_count = len(new_rows)
+    reviews = json.loads((SITE / "scripts/facilities-reviewed.json").read_text())
+    additions = reviews["additions"]
     # Match the previous source to published IDs independently of row order.
     # Comparing only with the original baseline would miss later corrections.
-    published = dashboard["facilities"]
+    published = [f for f in dashboard["facilities"] if f.get("inventoryOrigin") != "NSI reviewed addition"]
     published_rows = [{"facility_name": f["name"], "city": f["city"], "state": f["state"],
                        "lat": f["lat"], "long": f["lon"]} for f in published]
     old_ids, retained, _ = assign_ids(old_rows, published_rows, [f["id"] for f in published])
     if retained != len(published) or len(old_rows) != len(published):
         raise RuntimeError("Previous workbook must match every currently published facility")
-    ids, matched_count, new_count = assign_ids(new_rows, old_rows, old_ids)
+    # Match later source imports against reviewed additions too, retaining their
+    # IDs if the upstream inventory incorporates the same physical facility.
+    extra = [a for a in additions if a["id"] not in old_ids]
+    reference_rows = old_rows + [a["record"] for a in extra]
+    reference_ids = old_ids + [a["id"] for a in extra]
+    ids, matched_count, new_count = assign_ids(new_rows, reference_rows, reference_ids)
+    source_ids = set(ids)
+    for addition in additions:
+        if addition["id"] not in source_ids:
+            new_rows.append(addition["record"])
+            ids.append(addition["id"])
     if len(set(ids)) != len(ids):
         raise RuntimeError("Facility IDs are not unique")
 
@@ -261,7 +274,7 @@ def main(workbook: Path, districts_shp: Path, previous_workbook: Path, snapshot:
         with geography_path.open(newline="", encoding="utf-8") as source:
             geography = {row["id"]: row for row in csv.DictReader(source)}
 
-    baseline_by_id = {identifier: record for identifier, record in zip(old_ids, old_rows)}
+    baseline_by_id = dict(zip(reference_ids, reference_rows))
     facilities = []
     for record, item, identifier in zip(new_rows, prepared, ids):
         fresh = source_fields(item)
@@ -285,7 +298,19 @@ def main(workbook: Path, districts_shp: Path, previous_workbook: Path, snapshot:
                 facility["oppositionClass"] = "County tracker context only" if old["countyEvents"] or old["localActions"] else "State tracker context only" if state_events[facility["state"]] else "No tracker match; opposition unknown"
         else:
             facility = fresh | contextual_fields(geo, fresh["state"], states_by_abbr, state_events, fresh["directOpposition"])
+        if identifier not in source_ids:
+            facility["inventoryOrigin"] = "NSI reviewed addition"
+        else:
+            facility.pop("inventoryOrigin", None)
         facilities.append(facility)
+    source_updated_through = max((f["dateUpdated"] for f in facilities if f["id"] in source_ids and f["dateUpdated"]), default=None)
+    by_id = {f["id"]: f for f in facilities}
+    for identifier, review in reviews["reviews"].items():
+        if identifier not in by_id:
+            raise RuntimeError(f"Reviewed facility missing from inventory: {identifier}")
+        by_id[identifier].update(deepcopy(review["fields"]))
+        by_id[identifier]["facilityReview"] = {k: deepcopy(v) for k, v in review.items() if k != "fields"}
+        by_id[identifier]["facilityReview"]["reviewedAt"] = reviews["reviewedAt"]
     dashboard["facilities"] = facilities
     dashboard["meta"].update({
         "snapshot": snapshot, "facilitySnapshot": snapshot,
@@ -293,8 +318,11 @@ def main(workbook: Path, districts_shp: Path, previous_workbook: Path, snapshot:
         "facilitySource": workbook.name,
         "facilitySourceUrl": "https://docs.google.com/spreadsheets/d/1JJ6kcVo-NjlAYtznwHOki2DVl4WWV6lhy-eXhFCdKKU/edit?gid=386766486",
         "facilitySourceSha256": hashlib.sha256(workbook.read_bytes()).hexdigest(),
-        "facilityRecordUpdatedThrough": max((f["dateUpdated"] for f in facilities if f["dateUpdated"]), default=None),
-        "note": f"Facility inventory retrieved {snapshot}. Grid, resource, policy, and tracker context remains from the prior spatial snapshot; new or relocated facility-specific grid proximity has not been assessed.",
+        "facilityRecordUpdatedThrough": source_updated_through,
+        "facilitySourceCount": source_count,
+        "facilityAdditionCount": len(facilities) - source_count,
+        "facilityReviewedAt": reviews["reviewedAt"],
+        "note": f"Base facility inventory retrieved {snapshot}; {len(facilities) - source_count} NSI reviewed addition(s), with selected facility reviews dated {reviews['reviewedAt']}. Grid, resource, policy, and tracker context remains from the prior spatial snapshot; new or relocated facility-specific grid proximity has not been assessed.",
     })
 
     hex_path = SITE / "dist/hex/hex-data.js"
@@ -318,7 +346,7 @@ def main(workbook: Path, districts_shp: Path, previous_workbook: Path, snapshot:
     hex_data["meta"].update({"snapshot": snapshot, "facilityCount": len(facilities)})
     for variable in hex_data["variables"]:
         if variable["key"] == "facilityCount":
-            variable["source"] = f"FracTracker {workbook.name} (DB_Output_V2); {len(facilities):,} facility records retrieved {snapshot}."
+            variable["source"] = f"FracTracker {workbook.name} (DB_Output_V2), retrieved {snapshot}, plus NSI facility reviews through {reviews['reviewedAt']}; {len(facilities):,} facility records."
     hex_totals = aggregate(facilities, hex50)
     for cell in hex_data["cells"]:
         cell.update(hex_totals.get(cell["id"], {key: 0 for key in METRICS}))
@@ -342,7 +370,7 @@ def main(workbook: Path, districts_shp: Path, previous_workbook: Path, snapshot:
     va_data["meta"].update({"snapshot": snapshot, "facilityCount": len(va_facilities)})
     for variable in va_data["variables"]:
         if variable["key"] in {"facilityCount", "reportedMw", "operatingCount", "pipelineCount"}:
-            variable["source"] = f"FracTracker {workbook.name} (DB_Output_V2); {len(va_facilities)} Virginia facility records in the {len(facilities):,}-record national snapshot."
+            variable["source"] = f"FracTracker {workbook.name} (DB_Output_V2), plus NSI facility reviews through {reviews['reviewedAt']}; {len(va_facilities)} Virginia facility records in the {len(facilities):,}-record national inventory."
     va_totals = aggregate(facilities, va_membership)
     for cell in va_data["cells"]:
         cell.update(va_totals.get(cell["id"], {key: 0 for key in METRICS}))
@@ -380,7 +408,7 @@ def main(workbook: Path, districts_shp: Path, previous_workbook: Path, snapshot:
     update_download(SITE / "dist/hex/downloads/us_hex_grid_50km", hex_totals)
     update_download(SITE / "dist/hex/downloads/us_hex_grid_100km", aggregate(facilities, hex100))
     update_download(SITE / "dist/virginia/downloads/virginia_county_data", va_totals)
-    print(f"Refreshed {len(facilities)} facilities: {matched_count} retained IDs, {new_count} new IDs; {len(va_facilities)} Virginia facilities; {len(districts)} district matches")
+    print(f"Refreshed {len(facilities)} facilities: {matched_count} retained IDs, {new_count} new source IDs, {len(facilities) - source_count} reviewed additions; {len(va_facilities)} Virginia facilities; {len(districts)} district matches")
 
 
 if __name__ == "__main__":

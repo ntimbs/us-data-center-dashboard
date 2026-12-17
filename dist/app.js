@@ -69,7 +69,7 @@
     status: {
       title: "Operating status",
       insight: ["Project status is the outcome anchor", "Use proposed, development, operating, suspended, and cancelled records to define comparison groups. Preserve the snapshot date before modeling transitions."],
-      source: "FracTracker U.S. Data Centers Tracker, facility inventory retrieved 10 December 2026 (latest record update: 27 October 2026); reported project-status field.",
+      source: "FracTracker base inventory retrieved 10 December 2026, with targeted NSI additions and facility reviews through 17 December 2026.",
       sourceUrl: "https://experience.arcgis.com/experience/5a4d072ad01449bba5698a80103fb909",
       categories: [
         ["Operating", "#2dd4bf"], ["Development", "#60a5fa"], ["Expanding", "#a78bfa"],
@@ -336,7 +336,7 @@
   }
 
   async function voteJson(path) {
-    const response = await fetch(`votes/${path}?v=20261210`);
+    const response = await fetch(`votes/${path}?v=20261217`);
     if (!response.ok) throw new Error(`Could not load ${path}`);
     return response.json();
   }
@@ -846,7 +846,7 @@
   }
 
   function matchesFilters(f, q, omitGroup = null) {
-    const haystack = [f.name, f.operator, f.city, f.county, f.state].filter(Boolean).join(" ").toLowerCase();
+    const haystack = [f.name, f.operator, f.city, f.county, f.state, window.FacilityReview?.searchText(f)].filter(Boolean).join(" ").toLowerCase();
     if (q.query && !haystack.includes(q.query)) return false;
     if (q.state && f.state !== q.state) return false;
     if (!matchesTimeline(f)) return false;
@@ -1157,6 +1157,8 @@
     els.detailPanel.innerHTML = `<div class="detail-content">
       <div class="detail-top"><div><span class="eyebrow">${escapeHtml(f.id)}</span><h2>${escapeHtml(f.name)}</h2><p class="detail-location">${escapeHtml([f.city, f.county, f.state].filter(Boolean).join(" · "))}</p></div><button class="close-detail" type="button" aria-label="Close facility details">×</button></div>
       <span class="phase-pill">${escapeHtml(f.phase || "Unknown status")}</span>
+      ${f.address ? `<p class="detail-location">${escapeHtml(f.address)}</p>` : ""}
+      ${window.FacilityReview?.render(f) || ""}
       ${detailSection("Facility", [detailItem("Operator", f.operator), detailItem("Purpose", f.purpose), detailItem("Capacity", f.mw == null ? "Unknown" : `${fmt.format(f.mw)} MW`), detailItem("Capacity class", f.capacity), detailItem("Power source", f.power), detailItem("Reported acreage", f.acres == null ? f.acreageClass : `${fmt.format(f.acres)} acres`), detailItem("Added to inventory", f.dateCreated), detailItem("Last updated in inventory", f.dateUpdated), detailItem("Reported/expected online", f.onlineYear == null ? null : String(f.onlineYear))])}
       ${detailSection("Power and grid", [detailItem("Candidate utility", f.utility), detailItem("Utility match", f.utilityMatch), detailItem("eGRID subregion", f.subregion), detailItem("State industrial price", statePrice ? `${priceFmt.format(statePrice.industrial)} ¢/kWh (${statePrice.year})` : "Unknown"), detailItem("200+ kV line", f.txKm == null ? "Unknown" : `${fmt.format(f.txKm)} km`), detailItem("Nearest substation", f.substationKm == null ? "Unknown" : `${fmt.format(f.substationKm)} km`), detailItem("Active queue MW", f.queueActiveMw == null ? "Unknown" : `${fmt.format(f.queueActiveMw)} MW`)])}
       ${detailSection("Water", [detailItem("Water scarcity", f.waterClass), detailItem("AWARE factor", f.waterFactor)])}
@@ -1280,6 +1282,8 @@
   function exportCsv() {
     const headers = ["facility_id", "facility_name", "city", "state", "county", "project_phase", "date_added_to_inventory", "date_last_updated_in_inventory", "reported_expected_online_year", "mw_mid", "capacity_class", "power_source", "state_industrial_price_2024_cents_kwh", "water_scarcity", "aware_factor", "overall_hazard", "drought_hazard", "riverine_flood_hazard", "heat_wave_hazard", "wildfire_hazard", "state_incentive", "moratorium_tracker_count", "opposition_evidence", "latitude", "longitude"];
     const rows = filtered.map(f => [f.id, f.name, f.city, f.state, f.county, f.phase, f.dateCreated, f.dateUpdated, f.onlineYear, f.mw, f.capacity, f.power, stateByAbbr.get(f.state)?.electricityPrice?.industrial, f.waterClass, f.waterFactor, f.risk, f.drought, f.flood, f.heat, f.wildfire, f.incentive, f.moratoriumCount, f.oppositionClass, f.lat, f.lon]);
+    headers.push("address", "operator", "company_connections", "facility_reviewed_at", "facility_review_notes", "facility_review_sources");
+    rows.forEach((row, index) => row.push(...window.FacilityReview.csvFields(filtered[index])));
     const csv = [headers, ...rows].map(row => row.map(cell => `"${String(cell ?? "").replaceAll('"', '""')}"`).join(",")).join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = "us_data_centers_filtered.csv"; link.click(); URL.revokeObjectURL(link.href);

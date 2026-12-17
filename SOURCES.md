@@ -2,7 +2,7 @@
 
 [Repository overview](README.md) · [Searchable source directory](https://ntimbs.github.io/us-data-center-dashboard/sources/)
 
-The 24 source entries below cover the published national facility, U.S. hexagon, Virginia county, and local opposition views. Each entry identifies the publisher, the snapshot used, its contribution to the dashboard, and the original source links.
+The 25 source entries below cover the published national facility, U.S. hexagon, Virginia county, and local opposition views. Each entry identifies the publisher, the snapshot used, its contribution to the dashboard, and the original source links.
 
 Facility inventory retrieved: **10 December 2026**. Spatial and policy context reviewed: **8 October 2026**. Preliminary 2026 House results retrieved: **10 December 2026**. Source websites may show newer data; these dates describe the versions used by the dashboard.
 
@@ -27,6 +27,25 @@ Uses Data_Centers_Database_121026.xlsx, sheet DB_Output_V2, exported from the li
 - [Tracker and methodology](https://fractracker.org/data-centers/)
 - [Interactive source map](https://experience.arcgis.com/experience/5a4d072ad01449bba5698a80103fb909)
 - [Live inventory workbook](https://docs.google.com/spreadsheets/d/1JJ6kcVo-NjlAYtznwHOki2DVl4WWV6lhy-eXhFCdKKU/edit?gid=386766486)
+
+### NSI facility additions and company connections
+
+**Publisher:** UVA National Security Institute; underlying QTS, China Telecom Americas, Edged, Alibaba Cloud, air-district, ratings and directory sources
+
+**Version / snapshot:** Targeted review: 17 December 2026; one added site and two existing sites reviewed
+
+**Used for:** One QTS Santa Clara building added; company connections with role, address, evidence scope, source links and review date; corrected ATL01-3 development phase.
+
+Adds one publicly documented physical site to the 1,733-record FracTracker base, for 1,734 total. The Santa Clara service offering has historical primary-source support and a secondary building match; current occupancy remains unconfirmed. The Atlanta review distinguishes the buildings at 1740 and 1760 Thomas Street. Source review is targeted, not an inventory-wide update. Review records are maintained in scripts/facilities-reviewed.json; building capacity remains unknown where only campus figures are available.
+
+**Reuse: Linked factual review; underlying rights retained.** Publishes concise factual annotations and links, not source documents. Operator, tenant, colocation-service and network-access roles are recorded separately; an association does not establish ownership.
+
+- [Review methods and findings](https://github.com/ntimbs/us-data-center-dashboard/blob/main/docs/facility-review-2026-12-17.md)
+- [QTS compliance matrix](https://q.com/wp-content/uploads/2025/03/QTS_ComplianceMatrix.pdf)
+- [China Telecom Americas colocation services](https://www.ctamericas.com/wp-content/uploads/2022/05/CTA_Colocation_Services_Datasheet-FINAL.pdf)
+- [Gotcolo exact-address listing](https://gotcolo.com/data-center/qts-sc2-data-center/)
+- [Edged Atlanta addresses](https://edged.us/atlanta)
+- [Alibaba Cloud Express Connect access points](https://www.alibabacloud.com/help/en/express-connect/getting-started/locations-of-access-points)
 
 ## Power & grid
 

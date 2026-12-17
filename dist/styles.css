@@ -282,3 +282,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   outline: 2px solid var(--teal);
   outline-offset: 2px;
 }
+
+/* Reviewed company roles remain separate from the physical facility operator. */
+.connection-card { margin: 12px 0; padding: 12px; border: 1px solid var(--border, #294151); border-radius: 10px; }
+.connection-card h4 { margin: 0 0 6px; font-size: 14px; }
+.connection-card p { margin: 7px 0; font-size: 12px; line-height: 1.6; }
+.connection-status { color: var(--accent, #6bdac7); font-weight: 650; }
+.connection-sources, .connection-card a { font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }

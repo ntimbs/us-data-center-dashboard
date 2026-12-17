@@ -29,6 +29,45 @@
       }
     },
     {
+      "id": "facility-reviews",
+      "category": "Facilities",
+      "title": "NSI facility additions and company connections",
+      "publisher": "UVA National Security Institute; underlying QTS, China Telecom Americas, Edged, Alibaba Cloud, air-district, ratings and directory sources",
+      "vintage": "Targeted review: 17 December 2026; one added site and two existing sites reviewed",
+      "use": "One QTS Santa Clara building added; company connections with role, address, evidence scope, source links and review date; corrected ATL01-3 development phase.",
+      "notes": "Adds one publicly documented physical site to the 1,733-record FracTracker base, for 1,734 total. The Santa Clara service offering has historical primary-source support and a secondary building match; current occupancy remains unconfirmed. The Atlanta review distinguishes the buildings at 1740 and 1760 Thomas Street. Source review is targeted, not an inventory-wide update. Review records are maintained in scripts/facilities-reviewed.json; building capacity remains unknown where only campus figures are available.",
+      "links": [
+        {
+          "label": "Review methods and findings",
+          "url": "https://github.com/ntimbs/us-data-center-dashboard/blob/main/docs/facility-review-2026-12-17.md"
+        },
+        {
+          "label": "QTS compliance matrix",
+          "url": "https://q.com/wp-content/uploads/2025/03/QTS_ComplianceMatrix.pdf"
+        },
+        {
+          "label": "China Telecom Americas colocation services",
+          "url": "https://www.ctamericas.com/wp-content/uploads/2022/05/CTA_Colocation_Services_Datasheet-FINAL.pdf"
+        },
+        {
+          "label": "Gotcolo exact-address listing",
+          "url": "https://gotcolo.com/data-center/qts-sc2-data-center/"
+        },
+        {
+          "label": "Edged Atlanta addresses",
+          "url": "https://edged.us/atlanta"
+        },
+        {
+          "label": "Alibaba Cloud Express Connect access points",
+          "url": "https://www.alibabacloud.com/help/en/express-connect/getting-started/locations-of-access-points"
+        }
+      ],
+      "reuse": {
+        "status": "Linked factual review; underlying rights retained",
+        "notes": "Publishes concise factual annotations and links, not source documents. Operator, tenant, colocation-service and network-access roles are recorded separately; an association does not establish ownership."
+      }
+    },
+    {
       "id": "egrid-plants",
       "category": "Power & grid",
       "title": "eGRID 2024 power plants",
