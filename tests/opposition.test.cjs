@@ -140,7 +140,7 @@ test('topic map handles all actions, multiple tags, tied leaders and multi-count
 
 test('reviewed topics never fall back to unsupported or inaccessible workbook tags', () => {
   const rows = model.filterEvents(events, {topicBasis:'reviewed'});
-  assert.equal(rows.length, 411);
+  assert.equal(rows.length, 412);
   assert.equal(model.filterEvents(events, {topicBasis:'reviewed', topic:'cost'}).length, 109);
   const pwc = events.find(e=>e.id==='EVT_0819');
   assert.ok(model.topicIds(pwc, 'workbook').includes('cost'));
@@ -168,7 +168,7 @@ test('reviewed topics never fall back to unsupported or inaccessible workbook ta
 test('reviewed county topics and proposed-only priority remain independent from old tags and development', () => {
   const {eventAssociations} = JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'../dist/opposition/counties.json')));
   const summary = model.topicSummary(events, eventAssociations, 'reviewed');
-  assert.equal(summary.mapped + summary.unmapped + summary.statewide, 411);
+  assert.equal(summary.mapped + summary.unmapped + summary.statewide, 412);
   assert.equal(summary.counties.size, 238);
   const pwc = summary.counties.get('51153');
   assert.deepEqual(pwc.topics, {land:1});
