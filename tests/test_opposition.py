@@ -96,9 +96,13 @@ class PublishedResearch(unittest.TestCase):
         cls.events = cls.data["events"]
         cls.by_id = {e["id"]: e for e in cls.events}
         # Historical checks inspect the preserved state at the end of each batch.
+        cls.batch13_events = [dict(e, topicReview=e["topicReview"]["previousReview"])
+                              if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-18-14"
+                              else e for e in cls.events]
+        cls.batch13_by_id = {e["id"]: e for e in cls.batch13_events}
         cls.batch12_events = [dict(e, topicReview=e["topicReview"]["previousReview"])
                               if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-18-13"
-                              else e for e in cls.events]
+                              else e for e in cls.batch13_events]
         cls.batch12_by_id = {e["id"]: e for e in cls.batch12_events}
         cls.batch11_events = [dict(e, topicReview=e["topicReview"]["previousReview"])
                               if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-17-12"
@@ -441,7 +445,7 @@ class PublishedResearch(unittest.TestCase):
         self.assertEqual(self.batch12_by_id["EVT_0614"]["topicReview"]["supportedIds"], [])
 
     def test_batch13_preserves_five_reviews_and_distinguishes_richfield_sources(self):
-        batch = [e for e in self.events if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-18-13"]
+        batch = [e for e in self.batch13_events if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-18-13"]
         expected = {e["id"] for e in self.batch12_events if (e["topicReview"] or {}).get("outcome") == "unresolved"}
         self.assertEqual({e["id"] for e in batch}, expected)
         self.assertEqual(len(batch), 5)
@@ -453,7 +457,7 @@ class PublishedResearch(unittest.TestCase):
                 self.assertEqual(review["outcome"], "unresolved")
                 self.assertEqual(review["supportedIds"], [])
                 self.assertEqual(review["findings"], [])
-        richfield = self.by_id["EVT_0626"]["topicReview"]
+        richfield = self.batch13_by_id["EVT_0626"]["topicReview"]
         self.assertEqual(richfield["outcome"], "reviewed")
         self.assertEqual(richfield["supportedIds"], ["energy", "land", "environment"])
         for finding in richfield["findings"]:
@@ -462,6 +466,25 @@ class PublishedResearch(unittest.TestCase):
             self.assertTrue(all(urlsplit(source["url"]).hostname == expected_host for source in sources))
         self.assertIn("not a reconstruction of the March 3 adoption debate", richfield["scopeNote"])
         self.assertIn("not reproduced in the shorter official council minutes", richfield["scopeNote"])
+
+    def test_batch14_keeps_unresolved_evidence_separate_and_preserves_prior_reviews(self):
+        batch = [e for e in self.events if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-18-14"]
+        expected = {e["id"] for e in self.batch13_events if (e["topicReview"] or {}).get("outcome") == "unresolved"}
+        self.assertEqual({e["id"] for e in batch}, expected)
+        self.assertEqual(expected, {"EVT_0624", "EVT_0623", "EVT_0642", "EVT_0614"})
+        for e in batch:
+            review = e["topicReview"]
+            self.assertEqual(review["previousReview"], self.batch13_by_id[e["id"]]["topicReview"])
+            self.assertEqual(review["outcome"], "unresolved")
+            self.assertEqual(review["supportedIds"], [])
+            self.assertEqual(review["findings"], [])
+            self.assertTrue(all(a["outcome"] == "unresolved" for a in review["originalAssessments"]))
+            opposition.validate_topic_review(review, e["sources"], e["workbookTopics"]["ids"])
+        plain = self.by_id["EVT_0623"]["topicReview"]
+        other_township = [source for source in plain["sources"] if urlsplit(source["url"]).hostname == "www.news5cleveland.com"]
+        self.assertEqual(len(other_township), 1)
+        self.assertEqual(other_township[0]["outcome"], "different jurisdiction")
+        self.assertTrue(any(source["outcome"] == "source unavailable" for source in self.by_id["EVT_0624"]["topicReview"]["sources"]))
 
     def test_pipeline_counts_and_priority_queue(self):
         import csv
