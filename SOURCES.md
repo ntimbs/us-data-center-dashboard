@@ -340,7 +340,7 @@ Uses the project’s geocoded FracTracker local-action workbook. A county action
 
 **Publisher:** University of Virginia National Security Institute (NSI); source publications credited per record
 
-**Version / snapshot:** DC_Opposition_Master.xlsx imported 10 December 2026; topic reviews through 17 December 2026
+**Version / snapshot:** DC_Opposition_Master.xlsx imported 10 December 2026; topic reviews through 18 December 2026
 
 **Used for:** 879 source-linked NSI records across 48 states; county moratoria, source-supported topics, original workbook classifications, and reviewed project relationships.
 
