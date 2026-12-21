@@ -1,6 +1,8 @@
 (() => {
   "use strict";
-  const { cells, variables, meta, facilityHex = [] } = window.HEX_DASHBOARD_DATA;
+  const { cells, variables: sourceVariables, meta, facilityHex = [] } = window.HEX_DASHBOARD_DATA;
+  const spatial = window.SpatialExplorer;
+  const variables = spatial.capacityVariables(sourceVariables);
   const base = window.DASHBOARD_DATA;
   cells.forEach(c => { c.neighbors = Array.isArray(c.neighbors) ? c.neighbors : (typeof c.neighbors === "string" && c.neighbors ? [c.neighbors] : []); });
   const fmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
@@ -9,7 +11,7 @@
   const varByKey = new Map(variables.map(v => [v.key, v]));
   const palette = ["#102333", "#15505b", "#188d8a", "#2dd4bf", "#a7f3d0"];
   const bivar = { LL:"#304b5c", LH:"#6f62a6", HL:"#cf8f42", HH:"#16a393", missing:"#172938" };
-  const outcomeKeys = new Set(["facilityCount", "reportedMw", "operatingCount", "pipelineCount"]);
+  const outcomeKeys = new Set(["facilityCount", ...spatial.capacityKeys, "operatingCount", "pipelineCount"]);
   const fixedFacilityCountKeys = new Set(["facilityCount", "operatingCount", "pipelineCount", "directOppositionCount"]);
   const facilityHexById = new Map(facilityHex.map(row => [row.id, row.hexId]));
   const allFacilities = base.facilities.map(f => ({ ...f, hexId:facilityHexById.get(f.id) })).filter(f => f.hexId && byId.has(f.hexId));
@@ -26,7 +28,7 @@
     "interpretTitle","interpretText","cellArea","pairCount","detailPanel","resetButton","outcomeHelp","compareHelp",
     "guideButton","guideModal","guideClose","guideNav","guideContent","statusChecks","activityChecks","capacityChecks","powerChecks",
     "statusSelection","activitySelection","capacitySelection","powerSelection","timelineBasis","timelineRange",
-    "timelineYearLabel","timelineMin","timelineMax","timelineCoverage","timelinePlay"
+    "timelineYearLabel","timelineMin","timelineMax","timelineCoverage","timelinePlay","capacitySummary"
   ].map(id => [id, document.getElementById(id)]));
   let outcome = "facilityCount";
   let comparison = "hvLineKm";
@@ -41,6 +43,7 @@
   let timelineMode = "inventory";
   let timelineYear = 0;
   let timelineTimer = null;
+  let sharing = null;
 
   function inventoryAddedYear(f) {
     const match=String(f.dateCreated||"").match(/^(\d{4})/);
@@ -137,15 +140,7 @@
   function reaggregateFacilities() {
     const q=currentFacilityFilters();
     selectedFacilities=allFacilities.filter(f=>matchesFacilityFilters(f,q));
-    cells.forEach(c=>{c.facilityCount=0;c.reportedMw=0;c.knownMwCount=0;c.operatingCount=0;c.pipelineCount=0;c.directOppositionCount=0;});
-    selectedFacilities.forEach(f=>{
-      const c=byId.get(f.hexId); if(!c)return;
-      c.facilityCount+=1;
-      if(Number.isFinite(f.mw)){c.reportedMw+=f.mw;c.knownMwCount+=1;}
-      if(f.phase==="Operating")c.operatingCount+=1;
-      if(f.activity==="Active pipeline")c.pipelineCount+=1;
-      if(f.directOpposition===1)c.directOppositionCount+=1;
-    });
+    spatial.aggregateFacilities(cells, selectedFacilities, "hexId");
   }
   function updateCheckboxCounts() {
     const q=currentFacilityFilters(), visibleIds=new Set(filtered.map(c=>c.id));
@@ -160,6 +155,42 @@
   }
   initializeFilterGroups();
   configureTimeline(true);
+
+  const viewDefaults = {
+    outcome:"facilityCount", comparison:"hvLineKm", display:"outcome", state:"", land:"0", points:false,
+    basis:"inventory", year:timelineBounds("inventory").max, hex:"",
+    ...Object.fromEntries(Object.entries(filterGroups).map(([name, group]) => [name, group.categories.map(([label]) => label)]))
+  };
+  const viewChoices = {
+    outcome:[...outcomeKeys], comparison:variables.filter(v => !outcomeKeys.has(v.key)).map(v => v.key),
+    display:["outcome", "comparison", "bivariate"], state:["", ...new Set(cells.map(c => c.state).filter(Boolean))],
+    land:["0", "0.25", "0.5"], basis:["inventory", "online"], hex:["", ...byId.keys()]
+  };
+  function viewState() {
+    return { outcome, comparison, display, state:els.stateFilter.value, land:els.landFilter.value, points:els.pointToggle.checked,
+      basis:timelineMode, year:timelineYear, hex:selectedId || "",
+      ...Object.fromEntries(Object.keys(filterGroups).map(name => [name, selectedValues(name)])) };
+  }
+  function applyViewState(saved, params) {
+    stopTimeline();
+    outcome=els.outcomeSelect.value=saved.outcome;
+    comparison=els.compareSelect.value=saved.comparison;
+    display=saved.display;
+    els.stateFilter.value=saved.state;
+    els.landFilter.value=saved.land;
+    els.pointToggle.checked=saved.points;
+    timelineMode=els.timelineBasis.value=saved.basis;
+    const bounds=timelineBounds();
+    timelineYear=params.has("year") ? Math.max(bounds.min, Math.min(bounds.max, saved.year)) : bounds.max;
+    configureTimeline();
+    Object.keys(filterGroups).forEach(name => setGroupSelection(name, saved[name]));
+    document.querySelectorAll(".display-button").forEach(button => button.classList.toggle("active", button.dataset.display===display));
+    selectedId=null;
+    els.detailPanel.classList.remove("open");
+    resetView();
+    update({reaggregate:true});
+    if(saved.hex && filtered.some(cell => cell.id===saved.hex)) selectCell(saved.hex);
+  }
 
   function groupId(group) { return `guide-${group.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`; }
   function renderGuide() {
@@ -241,6 +272,7 @@
   function breaksFor(key) {
     if (fixedFacilityCountKeys.has(key)) return [0,1,4,14,Infinity];
     const values = filtered.map(c => c[key]).filter(Number.isFinite).sort((a,b)=>a-b);
+    if (!values.length) return [];
     const positives = values.filter(v => v > 0);
     if (values.length && positives.length && values.filter(v => v === 0).length / values.length > .15) {
       return [...new Set([0, .25, .5, .75, 1].map((p, i) => i === 0 ? 0 : quantile(positives, p)))].sort((a,b)=>a-b);
@@ -259,6 +291,7 @@
     els.outlineLayer.innerHTML = base.states.map(s => `<path class="state-outline" d="${s.path}"></path>`).join("");
   }
   function renderMap() {
+    sharing?.sync();
     const selectedSet = new Set(filtered.map(c => c.id));
     const key = display === "comparison" ? comparison : outcome;
     const breaks = breaksFor(key);
@@ -270,20 +303,21 @@
       if (visible && display === "bivariate") {
         if (Number.isFinite(c[outcome]) && Number.isFinite(c[comparison])) fill=bivar[`${c[outcome]>=outMean?"H":"L"}${c[comparison]>=compMean?"H":"L"}`]; else fill=bivar.missing;
       } else if (visible) fill=binColor(c[key],breaks);
-      return `<path class="hex-cell${c.id===selectedId?" selected":""}" data-id="${c.id}" d="${c.path}" fill="${fill}" opacity="${visible?.9:.08}"></path>`;
+      return `<path class="hex-cell${c.id===selectedId?" selected":""}" data-id="${c.id}" d="${c.path}" fill="${fill}" opacity="${visible?.9:.08}" role="button" tabindex="${visible?0:-1}" aria-disabled="${!visible}" aria-label="Inspect ${escapeHtml(c.id)}"></path>`;
     }).join("");
     els.hexLayer.querySelectorAll(".hex-cell").forEach(path => {
       path.addEventListener("pointerenter", e => showTooltip(e, byId.get(path.dataset.id)));
       path.addEventListener("pointermove", positionTooltip);
       path.addEventListener("pointerleave", () => els.tooltip.hidden=true);
       path.addEventListener("click", e => { e.stopPropagation(); selectCell(path.dataset.id); });
+      path.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();selectCell(path.dataset.id);} });
     });
     els.facilityLayer.innerHTML = els.pointToggle.checked ? selectedFacilities.filter(f=>selectedSet.has(f.hexId)).map(f => `<circle class="facility-point" cx="${f.x}" cy="${f.y}" r="1.6"><title>${escapeHtml(f.name)}</title></circle>`).join("") : "";
     renderLegend(key, breaks);
   }
   function renderLegend(key, breaks) {
     if (display === "bivariate") {
-      els.legend.innerHTML = `<div class="legend-title">Outcome / comparison</div>${[["HH","High / high"],["HL","High / low"],["LH","Low / high"],["LL","Low / low"]].map(([k,l])=>`<div class="legend-item"><span class="legend-swatch" style="background:${bivar[k]}"></span>${l}</div>`).join("")}`;
+      els.legend.innerHTML = `<div class="legend-title">Outcome / comparison</div>${[["HH","High / high"],["HL","High / low"],["LH","Low / high"],["LL","Low / low"],["missing","Unknown"]].map(([k,l])=>`<div class="legend-item"><span class="legend-swatch" style="background:${bivar[k]}"></span>${l}</div>`).join("")}`;
       return;
     }
     const v=varByKey.get(key);
@@ -302,7 +336,9 @@
     const occupiedCells=filtered.filter(c=>c.facilityCount>0);
     const occupied=occupiedCells.length;
     const visibleIds=new Set(filtered.map(c=>c.id));
-    const visibleFacilities=selectedFacilities.filter(f=>visibleIds.has(f.hexId)).length;
+    const sampleFacilities=selectedFacilities.filter(f=>visibleIds.has(f.hexId));
+    const visibleFacilities=sampleFacilities.length;
+    spatial.renderCapacity(els.capacitySummary, sampleFacilities, "Capacity across visible hexagons");
     els.sampleCount.textContent=`${fmt.format(filtered.length)} hexagons`;
     els.coverageText.textContent=`${fmt.format(visibleFacilities)} selected facilities · ${fmt.format(occupied)} occupied · ${fmt.format(stats.pairs)} areas with both measures`;
     els.metricHexes.textContent=fmt.format(filtered.length);
@@ -340,15 +376,18 @@
     renderMap();
   }
   function selectCell(id) {
-    selectedId=id; const c=byId.get(id); if(!c)return;
+    const c=byId.get(id); if(!c || !filtered.some(cell => cell.id===id))return;
+    selectedId=id;
     const ov=varByKey.get(outcome),cv=varByKey.get(comparison);
-    els.detailPanel.innerHTML=`<div class="detail-content"><div class="detail-top"><div><span class="eyebrow">Analysis cell</span><h2>${escapeHtml(c.id)}</h2><p class="detail-location">${escapeHtml(c.countyName||"County unavailable")}, ${escapeHtml(c.stateName||c.state||"")}</p></div><button class="close-detail" type="button" aria-label="Close hexagon details">×</button></div><span class="detail-badge">${number(c.landFraction*100,"% land")}</span>${section("Selected analysis",[item(ov.label,number(c[outcome],ov.unit)),item(cv.label,number(c[comparison],cv.unit)),item("Neighbor cells",fmt.format(c.neighbors.length)),item("Centroid",`${c.lat.toFixed(3)}, ${c.lon.toFixed(3)}`)])}${section("Data centers",[item("Facilities",number(c.facilityCount)),item("Reported MW",number(c.reportedMw,"MW")),item("Operating",number(c.operatingCount)),item("Active pipeline",number(c.pipelineCount)),item("Known MW records",`${c.knownMwCount} of ${c.facilityCount}`),item("Direct opposition",number(c.directOppositionCount))])}${section("Power",[item("Operating generation",number(c.plantOperatingMw,"MW")),item("Power plants",number(c.plantCount)),item("≥200 kV lines",number(c.hvLineKm,"km")),item("Active queue",number(c.queueActiveMw,"MW")),item("Industrial price",number(c.industrialPrice2024,"¢/kWh"))])}${section("Resources & policy",[item("Water scarcity",number(c.waterFactor)),item("Drought risk",number(c.droughtScore)),item("State bills",number(c.policyBills)),item("Dedicated incentive",c.incentive===1?"Yes":c.incentive===0?"No":"Unknown"),item("Moratorium records",number(c.moratoriums)),item("Local actions",number(c.localActionCount))])}</div>`;
+    els.detailPanel.innerHTML=`<div class="detail-content"><div class="detail-top"><div><span class="eyebrow">Analysis cell</span><h2>${escapeHtml(c.id)}</h2><p class="detail-location">${escapeHtml(c.countyName||"County unavailable")}, ${escapeHtml(c.stateName||c.state||"")}</p></div><button class="close-detail" type="button" aria-label="Close hexagon details">×</button></div><span class="detail-badge">${number(c.landFraction*100,"% land")}</span>${section("Selected analysis",[item(ov.label,number(c[outcome],ov.unit)),item(cv.label,number(c[comparison],cv.unit)),item("Neighbor cells",fmt.format(c.neighbors.length)),item("Centroid",`${c.lat.toFixed(3)}, ${c.lon.toFixed(3)}`)])}${spatial.capacityMarkup(c.capacitySummary, "Capacity in this hexagon", true)}${section("Data centers",[item("Facilities",number(c.facilityCount)),item("Operating",number(c.operatingCount)),item("Active pipeline",number(c.pipelineCount)),item("Direct opposition",number(c.directOppositionCount))])}${section("Power",[item("Operating generation",number(c.plantOperatingMw,"MW")),item("Power plants",number(c.plantCount)),item("≥200 kV lines",number(c.hvLineKm,"km")),item("Active queue",number(c.queueActiveMw,"MW")),item("Industrial price",number(c.industrialPrice2024,"¢/kWh"))])}${section("Resources & policy",[item("Water scarcity",number(c.waterFactor)),item("Drought risk",number(c.droughtScore)),item("State bills",number(c.policyBills)),item("Dedicated incentive",c.incentive===1?"Yes":c.incentive===0?"No":"Unknown"),item("Moratorium records",number(c.moratoriums)),item("Local actions",number(c.localActionCount))])}</div>`;
+    els.detailPanel.querySelector(".detail-badge").insertAdjacentHTML("afterend", spatial.detailShareMarkup());
     els.detailPanel.querySelector(".close-detail").addEventListener("click", clearSelection);
     els.detailPanel.classList.add("open"); renderMap();
   }
   function update(options={}) {
     if(options.reaggregate)reaggregateFacilities();
     filtered=currentCells();
+    if(selectedId && !filtered.some(cell => cell.id===selectedId)) clearSelection();
     updateCheckboxCounts();
     renderSummary();renderMap();
     if(selectedId)selectCell(selectedId);
@@ -358,6 +397,7 @@
   function resetView(){transform={x:0,y:0,scale:1};updateTransform();}
   function exportCsv(){
     const keys=["id","region","state","countyFips","countyName","xAea","yAea","lon","lat","landFraction","facilityCount","reportedMw","knownMwCount","operatingCount","pipelineCount","directOppositionCount","plantCount","plantOperatingMw","plantNameplateMw","hvLineKm","queueActiveMw","industrialPrice2024","industrialPriceReal2020","industrialPriceVariance","waterFactor","waterClass","waterWithdrawalMgd","riskScore","droughtScore","wildfireScore","floodScore","heatScore","cbpEstablishments","incentive","electricityTax","moratoriums","policyBills","policyPassed","localActionCount","neighbors"];
+    keys.push(...spatial.capacityExportKeys);
     const rows=[keys,...filtered.map(c=>keys.map(k=>Array.isArray(c[k])?c[k].join(";"):c[k]))];
     const csv=rows.map(row=>row.map(v=>`"${String(v??"").replaceAll('"','""')}"`).join(",")).join("\n");
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`us_hex_grid_${meta.cellWidthKm}km_filtered.csv`;a.click();URL.revokeObjectURL(a.href);
@@ -391,5 +431,6 @@
     register({name:"select_hexagon",title:"Select hexagon",description:"Open details for one exact analysis-cell ID.",inputSchema:{type:"object",properties:{hexId:{type:"string"}},required:["hexId"],additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:false},execute(input){if(!input||Object.keys(input).length!==1||typeof input.hexId!=="string"||!byId.has(input.hexId))throw new Error("Unknown hexagon ID.");selectCell(input.hexId);return{selected:input.hexId};}});
     register({name:"read_spatial_summary",title:"Read spatial summary",description:"Return the current grid selection, facility filters, and descriptive spatial statistics.",inputSchema:{type:"object",properties:{},additionalProperties:false},annotations:{readOnlyHint:true,untrustedContentHint:false},execute(input){if(input&&Object.keys(input).length)throw new Error("This tool takes no inputs.");const visibleIds=new Set(filtered.map(c=>c.id));return{hexagons:filtered.length,occupied:filtered.filter(c=>c.facilityCount>0).length,selectedFacilities:selectedFacilities.filter(f=>visibleIds.has(f.hexId)).length,facilityFilters:currentFacilityFilters(),outcome,comparison,pearson:stats.pearson,moransI:stats.moran,spatialLagR:stats.spatial,snapshot:meta.snapshot};}});
   }
-  renderStates();update({reaggregate:true});registerWebMcp();
+  sharing=spatial.createSharing({defaults:viewDefaults, choices:viewChoices, read:viewState, apply:applyViewState});
+  renderStates();sharing.restore();registerWebMcp();
 })();

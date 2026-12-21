@@ -17,6 +17,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M32 9l19 11v22L32 53 13 42V20z' fill='none' stroke='%232dd4bf' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=3.3">
   <link rel="stylesheet" href="../layout.css?v=1">
+  <link rel="stylesheet" href="../spatial-explorer.css?v=1">
 </head>
 <body>
   <header class="topbar">
@@ -33,7 +34,7 @@
   </header>
 
   <main class="workspace">
-    <div class="workspace-toolbar"><button id="controlsToggle" class="controls-toggle" type="button" aria-expanded="true" aria-controls="explorerControls" data-label="controls">Hide controls</button><p>Select a hexagon on the map to explore its details.</p></div>
+    <div class="workspace-toolbar"><button id="controlsToggle" class="controls-toggle" type="button" aria-expanded="true" aria-controls="explorerControls" data-label="controls">Hide controls</button><p>Select a hexagon on the map to explore its details.</p><button id="shareView" class="controls-toggle" type="button">Copy view link</button><span id="shareStatus" role="status"></span><input id="shareLink" aria-label="Link to this view" readonly hidden></div>
     <aside id="explorerControls" class="controls" aria-label="Spatial analysis controls">
       <div class="panel-heading">
         <div><span class="eyebrow">Model setup</span><h2>Compare variables</h2></div>
@@ -105,6 +106,8 @@
         <article><span>Spatial-lag r</span><strong id="metricSpatial">—</strong><small>Outcome vs. neighbors’ comparison</small></article>
       </div>
 
+      <div id="capacitySummary" aria-live="polite"></div>
+
       <article class="map-card">
         <div class="map-toolbar">
           <div><span class="eyebrow">Equal-area grid</span><h2 id="mapTitle">Data-center count</h2></div>
@@ -173,7 +176,9 @@
 
   <script src="../dashboard-data.js?v=2.1"></script>
   <script src="hex-data.js?v=2.0"></script>
-  <script src="app.js?v=1.9"></script>
+  <script src="../facility-explorer.js?v=1"></script>
+  <script src="../spatial-explorer.js?v=1"></script>
+  <script src="app.js?v=2.0"></script>
   <script src="../layout.js?v=1"></script>
 </body>
 </html>
