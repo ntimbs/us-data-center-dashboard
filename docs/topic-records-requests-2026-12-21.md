@@ -1,5 +1,7 @@
 # Local records requests for the four unresolved topic reviews
 
+**On hold:** the current research scope is public sources only. Do not send these drafts or contact anyone. See the [public-source follow-up](topic-review-2026-12-21-batch16.md).
+
 Prepared December 21, 2026 for NSI’s opposition research. **Drafts only: none has been sent, and no response is pending.** These requests seek existing documents that could resolve topic attribution. They do not assume a specific rationale or confirm the current legal force of a moratorium.
 
 Requests are ordered by qualifying facilities in the associated county: 11, two, two and one. County counts set research priority; they do not establish that a township action applies to those facilities.

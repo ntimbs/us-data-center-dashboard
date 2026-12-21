@@ -96,9 +96,13 @@ class PublishedResearch(unittest.TestCase):
         cls.events = cls.data["events"]
         cls.by_id = {e["id"]: e for e in cls.events}
         # Historical checks inspect the preserved state at the end of each batch.
+        cls.batch15_events = [dict(e, topicReview=e["topicReview"]["previousReview"])
+                              if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-21-16"
+                              else e for e in cls.events]
+        cls.batch15_by_id = {e["id"]: e for e in cls.batch15_events}
         cls.batch14_events = [dict(e, topicReview=e["topicReview"]["previousReview"])
                               if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-21-15"
-                              else e for e in cls.events]
+                              else e for e in cls.batch15_events]
         cls.batch14_by_id = {e["id"]: e for e in cls.batch14_events}
         cls.batch13_events = [dict(e, topicReview=e["topicReview"]["previousReview"])
                               if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-18-14"
@@ -492,7 +496,7 @@ class PublishedResearch(unittest.TestCase):
 
     def test_batch15_custodian_checks_do_not_become_supported_topics(self):
         expected = {"EVT_0624", "EVT_0623", "EVT_0642", "EVT_0614"}
-        batch = [e for e in self.events if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-21-15"]
+        batch = [e for e in self.batch15_events if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-21-15"]
         self.assertEqual({e["id"] for e in batch}, expected)
         self.assertEqual(self.data["meta"]["topicsReviewedAt"], "2026-12-21")
         for e in batch:
