@@ -93,7 +93,7 @@ def main():
     assert set(membership) == {f["id"] for f in va_facilities}
     assert len(virginia["facilities"]) == len(membership) == virginia["meta"]["facilityCount"]
     for f in virginia["facilities"]:
-        for key in ("name", "phase", "activity", "mw", "directOpposition", "onlineYear", "dateCreated"):
+        for key in ("name", "operator", "phase", "activity", "mw", "directOpposition", "onlineYear", "dateCreated"):
             assert f[key] == by_id[f["id"]][key], (f["id"], key)
     check_cells(virginia, membership, by_id)
     check_download(ROOT / "virginia/downloads/virginia_county_data", va_facilities, virginia["cells"])

@@ -190,6 +190,7 @@ facility_screen <- screen_xy(st_coordinates(facility_join))
 facility_points <- lapply(seq_len(nrow(facility_join)), function(i) list(
   id = as.character(facility_join$facility_id[i]),
   name = as.character(facility_join$facility_name[i]),
+  operator = if (is.na(facility_join$operator_name[i]) || !nzchar(facility_join$operator_name[i])) NULL else as.character(facility_join$operator_name[i]),
   countyId = as.character(facility_join$county_id[i]),
   phase = as.character(facility_join$project_phase[i]),
   activity = as.character(facility_join$activity_group[i]),

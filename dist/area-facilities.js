@@ -3,7 +3,7 @@
   const core = typeof module !== "undefined" && module.exports ? require("./facility-explorer.js") : root.FacilityExplorer;
   const fmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
   const escape = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-  const columns = [["name", "Facility"], ["phase", "Status"], ["mw", "Reported MW"]];
+  const columns = [["name", "Facility"], ["operator", "Operator"], ["phase", "Status"], ["mw", "Reported MW"]];
   const sortKeys = columns.map(([key]) => key);
   const defaults = { query: "", sort: "name", direction: "asc", page: 1 };
   const pageSize = 25;
@@ -13,7 +13,7 @@
   const normalize = value => String(value ?? "").trim().replace(/\s+/g, " ").toLocaleLowerCase("en-US");
   function searchRows(records, query) {
     const term = normalize(queryText(query));
-    return term ? records.filter(f => normalize(f.name).includes(term)) : records;
+    return term ? records.filter(f => [f.name, f.operator].some(value => normalize(value).includes(term))) : records;
   }
 
   function tablePage(records, options = {}) {
@@ -34,29 +34,30 @@
     return `<section class="area-facilities" aria-label="${escape(context.title)}">
       <div class="area-facility-heading"><h3>${escape(context.title)}</h3><button type="button" class="controls-toggle" data-area-export ${result.total ? "" : "disabled"}>Export facilities</button></div>
       <p>Matches the current filters and timeline. Names open facility details and sources in a new tab.</p>
-      <div class="area-facility-search"><label for="areaFacilitySearch">Find a facility</label><div><input id="areaFacilitySearch" type="search" data-area-search placeholder="Search facility names…" value="${escape(result.query)}" maxlength="2000" autocomplete="off" aria-describedby="areaFacilitySearchHint" aria-controls="areaFacilityResults"><button type="button" class="controls-toggle" data-area-clear ${result.query ? "" : "disabled"}>Clear search</button></div><p id="areaFacilitySearchHint">Search this area's list. Exports include the matching facilities.</p></div>
+      <div class="area-facility-search"><label for="areaFacilitySearch">Find a facility</label><div><input id="areaFacilitySearch" type="search" data-area-search placeholder="Facility or operator…" value="${escape(result.query)}" maxlength="2000" autocomplete="off" aria-describedby="areaFacilitySearchHint" aria-controls="areaFacilityResults"><button type="button" class="controls-toggle" data-area-clear ${result.query ? "" : "disabled"}>Clear search</button></div><p id="areaFacilitySearchHint">Search facility or operator names in this area. Exports include the matching facilities.</p></div>
+      <p class="area-table-scroll-hint">Swipe or scroll sideways to see all columns.</p>
       <div id="areaFacilityResults" data-area-results>${resultsMarkup(result, records.length, context)}</div>
     </section>`;
   }
 
   function resultsMarkup(result, areaTotal, context) {
     const searching = Boolean(normalize(result.query));
-    const emptyMessage = searching ? `No facilities match “${escape(result.query.trim())}” in this area. Try another name or clear the search.` : "No facilities in this area match the current filters and timeline.";
+    const emptyMessage = searching ? `No facilities match “${escape(result.query.trim())}” in this area. Try another facility or operator name, or clear the search.` : "No facilities in this area match the current filters and timeline.";
     return `<div class="area-facility-scroll" role="region" aria-label="Facility table" tabindex="0">
-        <table><caption class="area-table-caption">${escape(context.areaName)}: ${fmt.format(result.total)} matching facilities. Unknown MW values sort last.</caption>
+        <table><caption class="area-table-caption">${escape(context.areaName)}: ${fmt.format(result.total)} matching facilities. Unknown operators and MW values sort last.</caption>
           <thead><tr>${columns.map(([key, label]) => {
             const active = key === result.sort;
             return `<th scope="col" aria-sort="${active ? (result.direction === "asc" ? "ascending" : "descending") : "none"}"><button type="button" data-area-sort="${key}">${label} <span aria-hidden="true">${active ? (result.direction === "asc" ? "↑" : "↓") : "↕"}</span></button></th>`;
           }).join("")}</tr></thead>
-          <tbody>${result.rows.map(f => `<tr><td><a href="${escape(facilityHref(f.id))}" target="_blank" rel="noopener noreferrer" aria-label="${escape(f.name || "Unnamed facility")} — details in a new tab">${escape(f.name || "Unnamed facility")} <span aria-hidden="true">↗</span></a></td><td>${escape(f.phase || "Unknown")}</td><td${Number.isFinite(f.mw) ? "" : ' class="unknown-capacity"'}>${Number.isFinite(f.mw) ? fmt.format(f.mw) : "Unknown"}</td></tr>`).join("") || `<tr><td colspan="3" class="area-table-empty">${emptyMessage}</td></tr>`}</tbody>
+          <tbody>${result.rows.map(f => `<tr><td><a href="${escape(facilityHref(f.id))}" target="_blank" rel="noopener noreferrer" aria-label="${escape(f.name || "Unnamed facility")} — details in a new tab">${escape(f.name || "Unnamed facility")} <span aria-hidden="true">↗</span></a></td><td>${escape(f.operator || "Unknown")}</td><td>${escape(f.phase || "Unknown")}</td><td${Number.isFinite(f.mw) ? "" : ' class="unknown-capacity"'}>${Number.isFinite(f.mw) ? fmt.format(f.mw) : "Unknown"}</td></tr>`).join("") || `<tr><td colspan="${columns.length}" class="area-table-empty">${emptyMessage}</td></tr>`}</tbody>
         </table>
       </div>
       <div class="area-facility-pagination"><span role="status" aria-atomic="true">${result.total ? `${fmt.format(result.from)}–${fmt.format(result.to)} of ${fmt.format(result.total)} ${searching ? "matches" : "facilities"}` : searching ? "0 matches" : "0 facilities"}${searching ? ` · ${fmt.format(areaTotal)} facilities in area` : ""}</span><div><button type="button" class="controls-toggle" data-area-page="previous" ${result.page === 1 ? "disabled" : ""}>Previous</button><span>Page ${result.page} of ${result.pages}</span><button type="button" class="controls-toggle" data-area-page="next" ${result.page === result.pages ? "disabled" : ""}>Next</button></div></div>`;
   }
 
   function facilityCsv(records, context, pageUrl) {
-    const headers = ["facility_id", "facility_name", "project_status", "reported_capacity_mw", "reported_expected_online_year", "added_to_inventory", "area_id", "area_name", "timeline_basis", "through_year", "search_query", "details_url"];
-    const rows = records.map(f => [f.id, f.name, f.phase, Number.isFinite(f.mw) ? f.mw : null, f.onlineYear, f.dateCreated,
+    const headers = ["facility_id", "facility_name", "operator", "project_status", "reported_capacity_mw", "reported_expected_online_year", "added_to_inventory", "area_id", "area_name", "timeline_basis", "through_year", "search_query", "details_url"];
+    const rows = records.map(f => [f.id, f.name, f.operator, f.phase, Number.isFinite(f.mw) ? f.mw : null, f.onlineYear, f.dateCreated,
       context.areaId, context.areaName, context.basis, context.year, context.query, new URL(facilityHref(f.id), pageUrl).href]);
     const csvCell = value => {
       let text = String(value ?? "");

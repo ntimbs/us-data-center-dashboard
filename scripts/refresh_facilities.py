@@ -360,7 +360,7 @@ def main(workbook: Path, districts_shp: Path, previous_workbook: Path, snapshot:
             continue
         geo = geography[identifier]
         va_facilities.append({
-            "id": identifier, "name": facility["name"], "countyId": va_membership[identifier],
+            "id": identifier, "name": facility["name"], "operator": facility["operator"], "countyId": va_membership[identifier],
             "phase": facility["phase"], "activity": facility["activity"],
             "directOpposition": facility["directOpposition"], "onlineYear": facility["onlineYear"],
             "dateCreated": facility["dateCreated"], "mw": facility["mw"],

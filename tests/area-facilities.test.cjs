@@ -36,6 +36,7 @@ test('every hex and county roster reconciles with the published area count and n
         found.add(row.id);
         assert.equal(row.phase, byId.get(row.id).phase);
         assert.equal(row.mw, byId.get(row.id).mw);
+        assert.equal(row.operator, byId.get(row.id).operator);
       }
     }
     assert.equal(found.size, total);
@@ -61,9 +62,12 @@ test('pagination sorts numerically, keeps unknowns last, and clamps invalid or s
 
 test('table markup escapes source text and provides usable links and empty-state controls', () => {
   const id = 'dc_<"&test';
-  const html = table.tableMarkup([{ id, name: '<img onerror=bad>', phase: '<script>', mw: null }], table.defaults, context);
+  const html = table.tableMarkup([{ id, name: '<img onerror=bad>', operator: '<svg onload=bad>', phase: '<script>', mw: null }], table.defaults, context);
   assert.doesNotMatch(html, /<img|<script>/);
   assert.match(html, /&lt;img onerror=bad&gt;/);
+  assert.doesNotMatch(html, /<svg/);
+  assert.match(html, /&lt;svg onload=bad&gt;/);
+  assert.match(html, /data-area-sort="operator"/);
   assert.match(html, /target="_blank" rel="noopener noreferrer"/);
   assert.equal(new URL(table.facilityHref(id), 'https://example.test/virginia/').searchParams.get('facility'), id);
   assert.match(html, /Unknown/);
@@ -72,31 +76,52 @@ test('table markup escapes source text and provides usable links and empty-state
   assert.match(empty, /data-area-export disabled/);
   assert.match(empty, /data-area-page="next" disabled/);
   assert.match(empty, /data-area-page="previous" disabled/);
+  assert.match(empty, /colspan="4"/);
 });
 
 test('shared table state preserves search, sort and page without changing geography', () => {
   const defaults = { ...table.defaults, county: '', year: 2026 };
-  const state = { query: 'AWS & Equinix "A"', sort: 'mw', direction: 'desc', page: 4, county: '51107', year: 2025 };
+  const state = { query: 'AWS & Equinix "A"', sort: 'operator', direction: 'desc', page: 4, county: '51107', year: 2025 };
   assert.deepEqual(core.readState(core.writeState(state, defaults), defaults, { sort: table.sortKeys, direction: ['asc', 'desc'], county: ['', '51107'] }), state);
   assert.equal(core.readState('?county=51107', defaults).query, '');
 });
 
-test('search matches partial names without case or spacing differences inside the filtered area', () => {
+test('search matches facility or operator names without case or spacing differences inside the filtered area', () => {
   const records = [
     { id: 'a', countyId: '51059', name: 'Amazon AWS Campus', phase: 'Proposed' },
-    { id: 'b', countyId: '51059', name: 'AMAZON   AWS Campus 2', phase: 'Operating' },
-    { id: 'c', countyId: '51600', name: 'Amazon AWS Campus 3', phase: 'Proposed' },
-    { id: 'd', countyId: '51059', name: 'Equinix', phase: 'Proposed' },
-    { id: 'e', countyId: '51059', name: null, phase: 'Proposed' }
+    { id: 'b', countyId: '51059', name: 'AMAZON   AWS Campus 2', operator: 'Amazon AWS', phase: 'Operating' },
+    { id: 'c', countyId: '51600', name: 'Amazon AWS Campus 3', operator: 'Equinix', phase: 'Proposed' },
+    { id: 'd', countyId: '51059', name: 'Equinix', operator: 'Equinix', phase: 'Proposed' },
+    { id: 'e', countyId: '51059', name: null, operator: 'Equinix', phase: 'Proposed' },
+    { id: 'f', countyId: '51059', name: 'East Campus', operator: 'Cloud   Holdings', phase: 'Operating' },
+    { id: 'g', countyId: '51059', name: 'West Campus', operator: null, phase: 'Proposed' }
   ];
   const area = table.areaRows(records, 'countyId', '51059');
   assert.deepEqual(table.searchRows(area, ' aMaZoN   aWs ').map(f => f.id), ['a', 'b']);
   assert.deepEqual(table.searchRows(area.filter(f => f.phase === 'Proposed'), 'amazon').map(f => f.id), ['a']);
-  assert.deepEqual(table.searchRows(area, 'quin').map(f => f.id), ['d']);
+  assert.deepEqual(table.searchRows(area, 'quin').map(f => f.id), ['d', 'e']);
+  assert.deepEqual(table.searchRows(area, ' cLoUd  holdings ').map(f => f.id), ['f']);
+  assert.deepEqual(table.searchRows(area.filter(f => f.phase === 'Proposed'), 'holdings'), []);
   assert.equal(table.searchRows(area, '   ').length, area.length);
   assert.equal(table.searchRows(area, '[.*]').length, 0);
   assert.equal(table.searchRows(area, 'Proposed').length, 0);
-  assert.equal(records.length, 5);
+  assert.equal(records.length, 7);
+});
+
+test('operator sorting is alphabetical, stable, and keeps unknown operators last in both directions', () => {
+  const records = [
+    { id: 'a', name: 'East Campus', operator: 'Zeta' },
+    { id: 'b', name: 'North Campus', operator: 'Alpha' },
+    { id: 'c', name: 'West Campus', operator: 'Alpha' },
+    { id: 'd', name: 'Null Campus', operator: null },
+    { id: 'e', name: 'Unknown Campus', operator: 'Unknown' },
+    { id: 'f', name: 'Empty Campus', operator: '' }
+  ];
+  assert.deepEqual(table.tablePage(records, { sort: 'operator' }).rows.map(f => f.id), ['b', 'c', 'a', 'f', 'd', 'e']);
+  assert.deepEqual(table.tablePage(records, { sort: 'operator', direction: 'desc' }).rows.map(f => f.id), ['a', 'b', 'c', 'f', 'd', 'e']);
+  const html = table.tableMarkup([records[3]], { sort: 'operator' }, context);
+  assert.match(html, /<td>Unknown<\/td>/);
+  assert.match(html, /aria-sort="ascending"><button type="button" data-area-sort="operator"/);
 });
 
 test('searched pages count only matches, clamp stale pages, and escape no-results text', () => {
@@ -116,7 +141,7 @@ test('searched pages count only matches, clamp stale pages, and escape no-result
   assert.match(html, /data-area-clear >Clear search/);
 });
 
-test('typing preserves the input, resets pages, and exports all search matches; clearing or changing areas removes search', async () => {
+test('typing preserves the input, resets pages, and exports all operator matches; clearing or changing areas removes search', async () => {
   let blob, focused;
   const handlers = new Map();
   const controls = new Map(['[data-area-results]', '[data-area-export]', '[data-area-clear]', '[data-area-search]'].map(key => [key, { disabled: false, value: '', innerHTML: '', focus() { focused = key; } }]));
@@ -125,7 +150,7 @@ test('typing preserves the input, resets pages, and exports all search matches; 
     URL: { createObjectURL(value) { blob = value; return 'blob:test'; }, revokeObjectURL() {} },
     document: { createElement() { return { click() {} }; } }, setTimeout(callback) { callback(); } };
   const controller = table.createTable(() => {}, env);
-  const records = Array.from({ length: 70 }, (_, i) => ({ id: `dc_${i}`, countyId: '51059', name: `${i < 40 ? 'Alpha' : 'Beta'} ${i}`, phase: 'Operating', mw: i }));
+  const records = Array.from({ length: 70 }, (_, i) => ({ id: `dc_${i}`, countyId: '51059', name: `Site ${i}`, operator: i < 40 ? 'Alpha' : 'Beta', phase: 'Operating', mw: i }));
   const input = value => handlers.get('input')({ target: { value, matches: selector => selector === '[data-area-search]' } });
   const click = attribute => handlers.get('click')({ target: { closest: () => ({ disabled: false, hasAttribute: key => key === attribute }) } });
   controller.mount(target, records, context);
@@ -142,6 +167,8 @@ test('typing preserves the input, resets pages, and exports all search matches; 
   assert.equal(csv.split('\n').length, 41, 'Export includes both pages of matches');
   assert.doesNotMatch(csv, /Beta/);
   assert.match(csv, /"search_query"/);
+  assert.match(csv, /"operator"/);
+  assert.match(csv, /"Alpha","Operating"/);
   assert.match(csv, /"2025","alpha"/);
   input('missing');
   assert.equal(controls.get('[data-area-export]').disabled, true);
@@ -178,7 +205,7 @@ test('table controller resets pagination on a new area or filtered roster and ex
   eventHandlers.get('click')({ target: { closest: () => ({ disabled: false, hasAttribute: key => key === 'data-area-export' }) } });
   const csv = await blob.text();
   assert.equal(csv.split('\n').length, 61);
-  assert.match(csv, /"dc_0","Site 0","Operating",""/);
+  assert.match(csv, /"dc_0","Site 0","","Operating",""/);
   assert.match(csv, /"51059","Fairfax County","inventory","2025"/);
   assert.match(csv, /https:\/\/example.test\/\?facility=dc_/);
   assert.equal(downloadName, '51059_facilities.csv');
@@ -192,10 +219,11 @@ test('table controller resets pagination on a new area or filtered roster and ex
 
 test('CSV preserves zero and unknown capacity, quotes names, and neutralizes spreadsheet formulas', () => {
   const csv = table.facilityCsv([
-    { id: 'a', name: '=HYPERLINK("x")', phase: 'Operating', mw: 0 },
+    { id: 'a', name: '=HYPERLINK("x")', operator: '+Operator, "one"', phase: 'Operating', mw: 0 },
     { id: 'b', name: 'Site, "two"', phase: 'Proposed', mw: null }
   ], context, 'https://example.test/hex/');
   assert.match(csv, /"'=HYPERLINK\(""x""\)"/);
   assert.match(csv, /"Operating","0"/);
-  assert.match(csv, /"Site, ""two""","Proposed",""/);
+  assert.match(csv, /"'\+Operator, ""one"""/);
+  assert.match(csv, /"Site, ""two""","","Proposed",""/);
 });
