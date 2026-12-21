@@ -1,6 +1,6 @@
 # Local records requests for the four unresolved topic reviews
 
-**On hold:** the current research scope is public sources only. Do not send these drafts or contact anyone. See the [public-source follow-up](topic-review-2026-12-21-batch17.md).
+**On hold:** the current research scope is public sources only. Do not send these drafts or contact anyone. See the [public-source follow-up](topic-review-2026-12-21-batch18.md).
 
 Prepared December 21, 2026 for NSI’s opposition research. **Drafts only: none has been sent, and no response is pending.** These requests seek existing documents that could resolve topic attribution. They do not assume a specific rationale or confirm the current legal force of a moratorium.
 

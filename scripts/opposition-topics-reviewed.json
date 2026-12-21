@@ -15900,43 +15900,43 @@
   },
   "EVT_0624": {
     "checkedAt": "2026-12-21",
-    "reviewBatch": "2026-12-21-17",
+    "reviewBatch": "2026-12-21-18",
     "outcome": "unresolved",
-    "coverage": "Limited to the sources and passages listed below",
+    "coverage": "Posted highlights, available captions around the gaps, and isolated visual samples; no independent audio review",
     "supportedIds": [],
     "findings": [],
     "sources": [
       {
-        "url": "http://www.pleasanttownship.com/2026-meeting-minutes.html",
-        "type": "Official recording archive",
-        "outcome": "reviewed",
-        "actionMatch": "Recording provenance for the July 14, October 27 and November 10 meetings; this pass retried the three previously inaccessible transcripts.",
-        "provenance": "Supplemental source"
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=V6vizPWI0S8",
-        "type": "October 27 recording — recovered automatic transcript",
-        "outcome": "reviewed",
-        "actionMatch": "Available captions from 0:07 to 49:39 searched. The 5:17–8:10 noise discussion concerns existing complaints and enforcement, without an explicit data-center connection.",
+        "url": "https://www.youtube.com/watch?v=0BcX_xMGi14",
+        "type": "July 14 recording — caption and audio access checks",
+        "outcome": "source unavailable",
+        "actionMatch": "The public 56:18 player opens, but a fresh transcript export timed out and the interface marked captions unavailable. The supported browser media-retrieval attempt failed without producing an audio/video file. No listening review was completed.",
         "provenance": "Supplemental source"
       },
       {
         "url": "https://www.youtube.com/watch?v=vZnzROBi2aU",
-        "type": "November 10 recording — recovered automatic transcript",
+        "type": "November 10 recording — partial captions and visual samples only",
         "outcome": "reviewed",
-        "actionMatch": "Available captions searched through 1:40:28. Substantive text starts at 39:27 after an isolated caption at 1:41; there is also a 71-second gap at 1:29:59–1:31:10. Big Darby Accord, annexation and township representation discussion is not explicitly tied to Resolution 11.",
+        "actionMatch": "Re-read the existing captions surrounding 1:29:59–1:31:10. The preceding text discusses an injured-worker transitional-work program; text resumes with a throat-clear and a brief continuation before sign equipment. One visual sample at 10:00 shows a participant-name tile; a paused frame at 1:30:39 shows the meeting room. These samples establish neither silence nor the words in either gap. Browser media retrieval failed; no independent audio review was completed.",
         "provenance": "Supplemental source"
       },
       {
-        "url": "https://www.youtube.com/watch?v=0BcX_xMGi14",
-        "type": "July 14 recording — repeated caption-access check",
-        "outcome": "source unavailable",
-        "actionMatch": "The public player opens, but caption export timed out twice in this pass, including after starting playback. The interface marked captions unavailable and the settings menu offered no subtitle track. No audio review was completed.",
+        "url": "https://nebula.wsimg.com/639a9923b875a2ce363981b3390671fc?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+        "type": "Official July 14 meeting highlights — previously retrieved document re-read",
+        "outcome": "reviewed",
+        "actionMatch": "The highlights cover township administration, department matters, a property complaint, the trustee vacancy and budget business. They supply no data-center discussion or explanation tied to February 24 Resolution 11. The archive warns that an address in the property complaint is erroneous; it is not reproduced here. Highlights cannot substitute for missing audio.",
+        "provenance": "Supplemental source"
+      },
+      {
+        "url": "https://nebula.wsimg.com/831e3c288525008fa26aa5bab0b1862d?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+        "type": "Official November 10 meeting highlights — previously retrieved document re-read",
+        "outcome": "reviewed",
+        "actionMatch": "The posted outline records the injured-worker transitional-work program and sign-equipment discussion seen around the late caption gap. It provides context, but not a transcript of the missing interval or a data-center rationale tied to Resolution 11.",
         "provenance": "Supplemental source"
       }
     ],
-    "scopeNote": "Recovered the October 27 and November 10 automatic transcripts that were inaccessible in the preceding pass. October’s noise-enforcement discussion and November’s Big Darby Accord, annexation and township-representation discussion do not explicitly connect to data centers or February 24 Resolution 11. November captions have substantial gaps: only an isolated caption appears before 39:27, and another gap runs from 1:29:59 to 1:31:10. No inference is made about those intervals. July 14 still yielded no transcript after repeated checks; the video page itself is accessible. Automatic text is not an independent audio review. The missing local instrument and action-specific testimony remain unresolved.",
-    "followUp": "Continue with publicly posted Resolution 11, its supporting file, and accessible July 14 testimony or captions covering the November 10 gaps. Public-source research only; do not contact anyone or submit requests. No request has been sent.",
+    "scopeNote": "Focused on the July 14 recording and November 10 caption gaps. July remains inaccessible for transcription or independent listening despite an accessible public player. November’s available captions begin the meeting opening at 39:27; an isolated 10:00 frame shows a participant-name tile, which cannot establish whether earlier speech exists. The later gap at 1:29:59–1:31:10 falls between available discussion of an injured-worker transitional-work program and its brief continuation; a frame at 1:30:39 shows the meeting room. The posted highlights corroborate the surrounding agenda topics but do not establish the missing words. Public media retrieval failed for both recordings. No silence, absence of testimony or topic support is inferred from the gaps. Previously retrieved July and November highlights were re-read, not newly discovered. Resolution 11 and action-specific testimony remain missing; no topic is newly verified.",
+    "followUp": "Public sources only: look for an accessible transcript or playable audio that can be independently reviewed for July 14 and November 10 before 39:27 and at 1:29:59–1:31:10, or for the publicly posted February 24 Resolution 11 and supporting testimony. Isolated frames and surrounding captions do not close the audio gaps. Do not contact anyone or submit requests; none has been sent.",
     "originalAssessments": [
       {
         "topic": "general",
@@ -15945,7 +15945,7 @@
     ],
     "previousReview": {
       "checkedAt": "2026-12-21",
-      "reviewBatch": "2026-12-21-16",
+      "reviewBatch": "2026-12-21-17",
       "outcome": "unresolved",
       "coverage": "Limited to the sources and passages listed below",
       "supportedIds": [],
@@ -15953,56 +15953,35 @@
       "sources": [
         {
           "url": "http://www.pleasanttownship.com/2026-meeting-minutes.html",
-          "type": "Official meeting archive",
+          "type": "Official recording archive",
           "outcome": "reviewed",
-          "actionMatch": "Used the posted recording links to extend the search for testimony explaining February 24 Resolution 11.",
-          "provenance": "Supplemental source"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=Cz0eWwUFtZU",
-          "type": "August 11 recording — automatic transcript",
-          "outcome": "reviewed",
-          "actionMatch": "Searched available captions through 48:39. At 45:57–46:17, an upcoming Grove City task-force meeting is announced; the written highlights identify it as the data-center task force. No rationale for Pleasant’s February moratorium is supplied.",
-          "provenance": "Supplemental source"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=97Y5Ia8KapA",
-          "type": "September 22 recording — automatic transcript",
-          "outcome": "reviewed",
-          "actionMatch": "Searched available captions through 2:22:08. Sewer, drainage and water discussion concerns existing infrastructure and properties, without an explicit data-center connection.",
-          "provenance": "Supplemental source"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=zqU9TQoNXA4",
-          "type": "November 24 recording — automatic transcript",
-          "outcome": "reviewed",
-          "actionMatch": "Searched available captions through 30:42. The Big Darby watershed discussion concerns a truck-parking matter, not the data-center moratorium.",
-          "provenance": "Supplemental source"
-        },
-        {
-          "url": "https://www.youtube.com/watch?v=0BcX_xMGi14",
-          "type": "July 14 recording — caption retrieval",
-          "outcome": "source unavailable",
-          "actionMatch": "The archive links a recording, but transcript export timed out; its audio and testimony were not reviewed in this pass.",
+          "actionMatch": "Recording provenance for the July 14, October 27 and November 10 meetings; this pass retried the three previously inaccessible transcripts.",
           "provenance": "Supplemental source"
         },
         {
           "url": "https://www.youtube.com/watch?v=V6vizPWI0S8",
-          "type": "October 27 recording — caption retrieval",
-          "outcome": "source unavailable",
-          "actionMatch": "Transcript export timed out; no conclusion about its testimony is drawn.",
+          "type": "October 27 recording — recovered automatic transcript",
+          "outcome": "reviewed",
+          "actionMatch": "Available captions from 0:07 to 49:39 searched. The 5:17–8:10 noise discussion concerns existing complaints and enforcement, without an explicit data-center connection.",
           "provenance": "Supplemental source"
         },
         {
           "url": "https://www.youtube.com/watch?v=vZnzROBi2aU",
-          "type": "November 10 recording — caption retrieval",
+          "type": "November 10 recording — recovered automatic transcript",
+          "outcome": "reviewed",
+          "actionMatch": "Available captions searched through 1:40:28. Substantive text starts at 39:27 after an isolated caption at 1:41; there is also a 71-second gap at 1:29:59–1:31:10. Big Darby Accord, annexation and township representation discussion is not explicitly tied to Resolution 11.",
+          "provenance": "Supplemental source"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=0BcX_xMGi14",
+          "type": "July 14 recording — repeated caption-access check",
           "outcome": "source unavailable",
-          "actionMatch": "Transcript export timed out; no conclusion about its testimony is drawn.",
+          "actionMatch": "The public player opens, but caption export timed out twice in this pass, including after starting playback. The interface marked captions unavailable and the settings menu offered no subtitle track. No audio review was completed.",
           "provenance": "Supplemental source"
         }
       ],
-      "scopeNote": "Public-source follow-up added three automatic transcripts: August 11, September 22 and November 24. The August announcement points to Grove City’s data-center task force but gives no substantive explanation for Pleasant’s February 24 Resolution 11. September’s water and drainage discussion and November’s Big Darby/truck-parking discussion are not explicitly tied to that action. Three other transcript exports timed out and remain unreviewed; this does not establish that the recordings or captions are permanently unavailable. Captions can omit or misrecognize speech, and no independent audio review is claimed. The full local instrument and action-specific testimony are still missing. No new topic is verified.",
-      "followUp": "Continue with publicly posted Resolution 11, supporting exhibits and action-specific testimony, including accessible versions of the July 14, October 27 and November 10 recordings. Public-source research only; do not contact officials or submit records requests. No request has been sent.",
+      "scopeNote": "Recovered the October 27 and November 10 automatic transcripts that were inaccessible in the preceding pass. October’s noise-enforcement discussion and November’s Big Darby Accord, annexation and township-representation discussion do not explicitly connect to data centers or February 24 Resolution 11. November captions have substantial gaps: only an isolated caption appears before 39:27, and another gap runs from 1:29:59 to 1:31:10. No inference is made about those intervals. July 14 still yielded no transcript after repeated checks; the video page itself is accessible. Automatic text is not an independent audio review. The missing local instrument and action-specific testimony remain unresolved.",
+      "followUp": "Continue with publicly posted Resolution 11, its supporting file, and accessible July 14 testimony or captions covering the November 10 gaps. Public-source research only; do not contact anyone or submit requests. No request has been sent.",
       "originalAssessments": [
         {
           "topic": "general",
@@ -16011,7 +15990,7 @@
       ],
       "previousReview": {
         "checkedAt": "2026-12-21",
-        "reviewBatch": "2026-12-21-15",
+        "reviewBatch": "2026-12-21-16",
         "outcome": "unresolved",
         "coverage": "Limited to the sources and passages listed below",
         "supportedIds": [],
@@ -16021,40 +16000,54 @@
             "url": "http://www.pleasanttownship.com/2026-meeting-minutes.html",
             "type": "Official meeting archive",
             "outcome": "reviewed",
-            "actionMatch": "Rechecked the missing adoption/testimony records: no February 24, March 10 or April 14 video is linked; December 8 has a recording but no linked highlights.",
+            "actionMatch": "Used the posted recording links to extend the search for testimony explaining February 24 Resolution 11.",
             "provenance": "Supplemental source"
           },
           {
-            "url": "http://www.pleasanttownship.com/resolutions.html",
-            "type": "Official resolutions index",
+            "url": "https://www.youtube.com/watch?v=Cz0eWwUFtZU",
+            "type": "August 11 recording — automatic transcript",
             "outcome": "reviewed",
-            "actionMatch": "The index still provides no full text for February 24 Resolution 11.",
+            "actionMatch": "Searched available captions through 48:39. At 45:57–46:17, an upcoming Grove City task-force meeting is announced; the written highlights identify it as the data-center task force. No rationale for Pleasant’s February moratorium is supplied.",
             "provenance": "Supplemental source"
           },
           {
-            "url": "https://nebula.wsimg.com/a02731e8c8a13f90bc2ead9b90108778?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-            "type": "Official June 9 highlights link",
+            "url": "https://www.youtube.com/watch?v=97Y5Ia8KapA",
+            "type": "September 22 recording — automatic transcript",
+            "outcome": "reviewed",
+            "actionMatch": "Searched available captions through 2:22:08. Sewer, drainage and water discussion concerns existing infrastructure and properties, without an explicit data-center connection.",
+            "provenance": "Supplemental source"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=zqU9TQoNXA4",
+            "type": "November 24 recording — automatic transcript",
+            "outcome": "reviewed",
+            "actionMatch": "Searched available captions through 30:42. The Big Darby watershed discussion concerns a truck-parking matter, not the data-center moratorium.",
+            "provenance": "Supplemental source"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=0BcX_xMGi14",
+            "type": "July 14 recording — caption retrieval",
             "outcome": "source unavailable",
-            "actionMatch": "Retried the previously empty supporting-record lead on December 21; it again returned an empty body.",
+            "actionMatch": "The archive links a recording, but transcript export timed out; its audio and testimony were not reviewed in this pass.",
             "provenance": "Supplemental source"
           },
           {
-            "url": "https://www.youtube.com/watch?v=4rIkMwmz4EI",
-            "type": "Officially linked December 8 recording — automatic transcript",
-            "outcome": "reviewed",
-            "actionMatch": "Complete available transcript through 37:43 checked for later testimony explaining the February moratorium; no data-center discussion found.",
+            "url": "https://www.youtube.com/watch?v=V6vizPWI0S8",
+            "type": "October 27 recording — caption retrieval",
+            "outcome": "source unavailable",
+            "actionMatch": "Transcript export timed out; no conclusion about its testimony is drawn.",
             "provenance": "Supplemental source"
           },
           {
-            "url": "http://www.pleasanttownship.com/fiscal-officer.html",
-            "type": "Official fiscal-office contact",
-            "outcome": "reviewed",
-            "actionMatch": "Identifies Paula Wilkins and the fiscal office’s published contact route for the missing Resolution 11 and supporting record.",
+            "url": "https://www.youtube.com/watch?v=vZnzROBi2aU",
+            "type": "November 10 recording — caption retrieval",
+            "outcome": "source unavailable",
+            "actionMatch": "Transcript export timed out; no conclusion about its testimony is drawn.",
             "provenance": "Supplemental source"
           }
         ],
-        "scopeNote": "Focused on the missing instrument and testimony. The resolutions index still exposes no Resolution 11 text, and the archive supplies no recording for the adoption meeting or the March 10 and April 14 comments identified previously. The June 9 document remains empty. Searched the complete available December 8 automatic transcript through 37:43; no data-center or moratorium discussion was found. Captions may omit speech, and no independent audio review is claimed. Verified the fiscal-office contact and prepared a targeted records request; it has not been sent. No new topic is supported.",
-        "followUp": "Send the prepared request to Pleasant Township, Franklin County’s fiscal office for the complete February 24 Resolution 11, exhibits and supporting material, plus retained testimony or recordings from February 10–March 10. Paula Wilkins is the listed fiscal officer. Request a working June 9 highlights copy separately. No request has been sent and no response has been received.",
+        "scopeNote": "Public-source follow-up added three automatic transcripts: August 11, September 22 and November 24. The August announcement points to Grove City’s data-center task force but gives no substantive explanation for Pleasant’s February 24 Resolution 11. September’s water and drainage discussion and November’s Big Darby/truck-parking discussion are not explicitly tied to that action. Three other transcript exports timed out and remain unreviewed; this does not establish that the recordings or captions are permanently unavailable. Captions can omit or misrecognize speech, and no independent audio review is claimed. The full local instrument and action-specific testimony are still missing. No new topic is verified.",
+        "followUp": "Continue with publicly posted Resolution 11, supporting exhibits and action-specific testimony, including accessible versions of the July 14, October 27 and November 10 recordings. Public-source research only; do not contact officials or submit records requests. No request has been sent.",
         "originalAssessments": [
           {
             "topic": "general",
@@ -16062,8 +16055,8 @@
           }
         ],
         "previousReview": {
-          "checkedAt": "2026-12-18",
-          "reviewBatch": "2026-12-18-14",
+          "checkedAt": "2026-12-21",
+          "reviewBatch": "2026-12-21-15",
           "outcome": "unresolved",
           "coverage": "Limited to the sources and passages listed below",
           "supportedIds": [],
@@ -16071,63 +16064,42 @@
           "sources": [
             {
               "url": "http://www.pleasanttownship.com/2026-meeting-minutes.html",
-              "type": "Official 2026 meeting archive",
+              "type": "Official meeting archive",
               "outcome": "reviewed",
-              "actionMatch": "Searched the 21 retrievable meeting-highlight documents dated January 13 through November 24 for fuller context following Resolution 11; the separate June 9 link returned an empty response, and the December 8 listing provides a video link only.",
+              "actionMatch": "Rechecked the missing adoption/testimony records: no February 24, March 10 or April 14 video is linked; December 8 has a recording but no linked highlights.",
               "provenance": "Supplemental source"
             },
             {
-              "url": "https://nebula.wsimg.com/3079d88bfd19950795b063de654bf5ff?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-              "type": "Official March 10 meeting highlights",
+              "url": "http://www.pleasanttownship.com/resolutions.html",
+              "type": "Official resolutions index",
               "outcome": "reviewed",
-              "actionMatch": "First subsequent meeting highlights record a resident objecting to unspecified harm from a data center.",
-              "provenance": "Supplemental source"
-            },
-            {
-              "url": "https://nebula.wsimg.com/7ae421353f41544a998b222f3a665611?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-              "type": "Official April 14 meeting highlights",
-              "outcome": "reviewed",
-              "actionMatch": "Post-moratorium comments describe petition activity and a proposed size limit, without a specific impact rationale.",
-              "provenance": "Supplemental source"
-            },
-            {
-              "url": "https://nebula.wsimg.com/9edeca5199c28dab46afce84126a30ce?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-              "type": "Official April 28 meeting highlights",
-              "outcome": "reviewed",
-              "actionMatch": "Post-moratorium discussion mentions opposition to annexations and the data center, without explaining the connection or impacts.",
-              "provenance": "Supplemental source"
-            },
-            {
-              "url": "https://nebula.wsimg.com/43b300b6f3573835959f7f963b638142?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-              "type": "Official May 26 meeting highlights",
-              "outcome": "reviewed",
-              "actionMatch": "Resident objects to a data center; a separate roads complaint is not explicitly linked to it.",
-              "provenance": "Supplemental source"
-            },
-            {
-              "url": "https://nebula.wsimg.com/395cc40b366474cf3f71dd1d922ebe86?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-              "type": "Official June 23 meeting highlights",
-              "outcome": "reviewed",
-              "actionMatch": "Records an appointment to Grove City’s separate data-center task force, not the rationale for Pleasant’s February pause.",
+              "actionMatch": "The index still provides no full text for February 24 Resolution 11.",
               "provenance": "Supplemental source"
             },
             {
               "url": "https://nebula.wsimg.com/a02731e8c8a13f90bc2ead9b90108778?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-              "type": "Official archive link labeled June 9 highlights",
+              "type": "Official June 9 highlights link",
               "outcome": "source unavailable",
-              "actionMatch": "Checked twice as possible follow-up on Resolution 11; both requests returned HTTP 200 with an empty body.",
+              "actionMatch": "Retried the previously empty supporting-record lead on December 21; it again returned an empty body.",
+              "provenance": "Supplemental source"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=4rIkMwmz4EI",
+              "type": "Officially linked December 8 recording — automatic transcript",
+              "outcome": "reviewed",
+              "actionMatch": "Complete available transcript through 37:43 checked for later testimony explaining the February moratorium; no data-center discussion found.",
               "provenance": "Supplemental source"
             },
             {
               "url": "http://www.pleasanttownship.com/fiscal-officer.html",
-              "type": "Official fiscal-office page",
+              "type": "Official fiscal-office contact",
               "outcome": "reviewed",
-              "actionMatch": "Identifies the township fiscal office as the practical route to the missing February 24 resolution and supporting record.",
+              "actionMatch": "Identifies Paula Wilkins and the fiscal office’s published contact route for the missing Resolution 11 and supporting record.",
               "provenance": "Supplemental source"
             }
           ],
-          "scopeNote": "Searched the 21 retrievable meeting-highlight documents in the current 2026 archive and read the relevant March 10, April 14, April 28, May 26 and June 23 passages. March 10 mentions unspecified harm; April 14 describes petition activity; April 28 mentions annexation and data-center opposition without explaining the relationship. These references do not establish a specific topic for Resolution 11. Separate complaints about neighbor music, electricity aggregation and roads are not attributed to the data center. Later Grove City task-force participation does not supply Pleasant’s adoption rationale. The June 9 file returned an empty response twice and was not reviewed. The full resolution and substantive adoption testimony remain missing; the topic stays unresolved.",
-          "followUp": "Obtain the full February 24 Resolution 11 and its supporting staff material, submitted testimony or meeting record through Pleasant Township’s fiscal office. The public highlights do not supply the substance needed; the inaccessible June 9 highlights are an additional, narrower follow-up lead.",
+          "scopeNote": "Focused on the missing instrument and testimony. The resolutions index still exposes no Resolution 11 text, and the archive supplies no recording for the adoption meeting or the March 10 and April 14 comments identified previously. The June 9 document remains empty. Searched the complete available December 8 automatic transcript through 37:43; no data-center or moratorium discussion was found. Captions may omit speech, and no independent audio review is claimed. Verified the fiscal-office contact and prepared a targeted records request; it has not been sent. No new topic is supported.",
+          "followUp": "Send the prepared request to Pleasant Township, Franklin County’s fiscal office for the complete February 24 Resolution 11, exhibits and supporting material, plus retained testimony or recordings from February 10–March 10. Paula Wilkins is the listed fiscal officer. Request a working June 9 highlights copy separately. No request has been sent and no response has been received.",
           "originalAssessments": [
             {
               "topic": "general",
@@ -16136,7 +16108,7 @@
           ],
           "previousReview": {
             "checkedAt": "2026-12-18",
-            "reviewBatch": "2026-12-18-13",
+            "reviewBatch": "2026-12-18-14",
             "outcome": "unresolved",
             "coverage": "Limited to the sources and passages listed below",
             "supportedIds": [],
@@ -16146,33 +16118,61 @@
                 "url": "http://www.pleasanttownship.com/2026-meeting-minutes.html",
                 "type": "Official 2026 meeting archive",
                 "outcome": "reviewed",
-                "actionMatch": "Archive identifies the February 24 adoption meeting and the next available recording, March 24.",
+                "actionMatch": "Searched the 21 retrievable meeting-highlight documents dated January 13 through November 24 for fuller context following Resolution 11; the separate June 9 link returned an empty response, and the December 8 listing provides a video link only.",
                 "provenance": "Supplemental source"
               },
               {
-                "url": "https://www.youtube.com/watch?v=e5GvRHb_aJQ",
-                "type": "Township-linked meeting recording — automatic transcript",
+                "url": "https://nebula.wsimg.com/3079d88bfd19950795b063de654bf5ff?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+                "type": "Official March 10 meeting highlights",
                 "outcome": "reviewed",
-                "actionMatch": "The township links this as its March 24 trustee meeting, checked for a fuller explanation following the February 24 moratorium.",
+                "actionMatch": "First subsequent meeting highlights record a resident objecting to unspecified harm from a data center.",
                 "provenance": "Supplemental source"
               },
               {
-                "url": "http://www.pleasanttownship.com/resolutions.html",
-                "type": "Official resolutions page",
+                "url": "https://nebula.wsimg.com/7ae421353f41544a998b222f3a665611?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+                "type": "Official April 14 meeting highlights",
                 "outcome": "reviewed",
-                "actionMatch": "Checked for the full text of Pleasant Township Resolution 11.",
+                "actionMatch": "Post-moratorium comments describe petition activity and a proposed size limit, without a specific impact rationale.",
                 "provenance": "Supplemental source"
               },
               {
-                "url": "https://grovecityohio.new.swagit.com/videos/384779",
-                "type": "Official Grove City meeting transcript",
+                "url": "https://nebula.wsimg.com/9edeca5199c28dab46afce84126a30ce?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+                "type": "Official April 28 meeting highlights",
                 "outcome": "reviewed",
-                "actionMatch": "May 4 testimony explicitly mentions Pleasant’s February 24 pause, but requests a separate Grove City moratorium.",
+                "actionMatch": "Post-moratorium discussion mentions opposition to annexations and the data center, without explaining the connection or impacts.",
+                "provenance": "Supplemental source"
+              },
+              {
+                "url": "https://nebula.wsimg.com/43b300b6f3573835959f7f963b638142?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+                "type": "Official May 26 meeting highlights",
+                "outcome": "reviewed",
+                "actionMatch": "Resident objects to a data center; a separate roads complaint is not explicitly linked to it.",
+                "provenance": "Supplemental source"
+              },
+              {
+                "url": "https://nebula.wsimg.com/395cc40b366474cf3f71dd1d922ebe86?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+                "type": "Official June 23 meeting highlights",
+                "outcome": "reviewed",
+                "actionMatch": "Records an appointment to Grove City’s separate data-center task force, not the rationale for Pleasant’s February pause.",
+                "provenance": "Supplemental source"
+              },
+              {
+                "url": "https://nebula.wsimg.com/a02731e8c8a13f90bc2ead9b90108778?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+                "type": "Official archive link labeled June 9 highlights",
+                "outcome": "source unavailable",
+                "actionMatch": "Checked twice as possible follow-up on Resolution 11; both requests returned HTTP 200 with an empty body.",
+                "provenance": "Supplemental source"
+              },
+              {
+                "url": "http://www.pleasanttownship.com/fiscal-officer.html",
+                "type": "Official fiscal-office page",
+                "outcome": "reviewed",
+                "actionMatch": "Identifies the township fiscal office as the practical route to the missing February 24 resolution and supporting record.",
                 "provenance": "Supplemental source"
               }
             ],
-            "scopeNote": "Retrieved and searched the complete March 24 automatic transcript (23:52); it contains no data-center or moratorium discussion. The current township archive still lists no February 24 recording, and its resolutions page exposes no Resolution 11 text. Read the May 4 Grove City testimony mentioning Pleasant’s pause: its agricultural-land, aquifer and annexation objections seek action from Grove City and do not establish Pleasant’s adoption rationale. These new checks leave the topic unresolved.",
-            "followUp": "Obtain the full February 24 Resolution 11, any accompanying staff material, or the substance of testimony recorded by the Pleasant Township fiscal office. The March 24 recording and neighboring-city testimony do not close this gap.",
+            "scopeNote": "Searched the 21 retrievable meeting-highlight documents in the current 2026 archive and read the relevant March 10, April 14, April 28, May 26 and June 23 passages. March 10 mentions unspecified harm; April 14 describes petition activity; April 28 mentions annexation and data-center opposition without explaining the relationship. These references do not establish a specific topic for Resolution 11. Separate complaints about neighbor music, electricity aggregation and roads are not attributed to the data center. Later Grove City task-force participation does not supply Pleasant’s adoption rationale. The June 9 file returned an empty response twice and was not reviewed. The full resolution and substantive adoption testimony remain missing; the topic stays unresolved.",
+            "followUp": "Obtain the full February 24 Resolution 11 and its supporting staff material, submitted testimony or meeting record through Pleasant Township’s fiscal office. The public highlights do not supply the substance needed; the inaccessible June 9 highlights are an additional, narrower follow-up lead.",
             "originalAssessments": [
               {
                 "topic": "general",
@@ -16180,29 +16180,44 @@
               }
             ],
             "previousReview": {
-              "checkedAt": "2026-12-17",
-              "reviewBatch": "2026-12-17-12",
+              "checkedAt": "2026-12-18",
+              "reviewBatch": "2026-12-18-13",
               "outcome": "unresolved",
               "coverage": "Limited to the sources and passages listed below",
               "supportedIds": [],
               "findings": [],
               "sources": [
                 {
-                  "url": "https://www.aol.com/articles/jackson-township-imposes-moratorium-data-170922000.html",
-                  "type": "Original Columbus Dispatch report syndicated by AOL",
+                  "url": "http://www.pleasanttownship.com/2026-meeting-minutes.html",
+                  "type": "Official 2026 meeting archive",
                   "outcome": "reviewed",
-                  "actionMatch": "May 13 reporting explicitly refers to Pleasant Township’s earlier pause while reporting the separate Jackson Township vote.",
+                  "actionMatch": "Archive identifies the February 24 adoption meeting and the next available recording, March 24.",
                   "provenance": "Supplemental source"
                 },
                 {
-                  "url": "https://register.calyxos.ai/e/oh-pleasant-township-franklin-res-11-2026-moratorium/",
-                  "type": "Secondary action register",
+                  "url": "https://www.youtube.com/watch?v=e5GvRHb_aJQ",
+                  "type": "Township-linked meeting recording — automatic transcript",
                   "outcome": "reviewed",
-                  "actionMatch": "Entry identifies Pleasant Township Resolution 11 and points back to the February 24 highlights."
+                  "actionMatch": "The township links this as its March 24 trustee meeting, checked for a fuller explanation following the February 24 moratorium.",
+                  "provenance": "Supplemental source"
+                },
+                {
+                  "url": "http://www.pleasanttownship.com/resolutions.html",
+                  "type": "Official resolutions page",
+                  "outcome": "reviewed",
+                  "actionMatch": "Checked for the full text of Pleasant Township Resolution 11.",
+                  "provenance": "Supplemental source"
+                },
+                {
+                  "url": "https://grovecityohio.new.swagit.com/videos/384779",
+                  "type": "Official Grove City meeting transcript",
+                  "outcome": "reviewed",
+                  "actionMatch": "May 4 testimony explicitly mentions Pleasant’s February 24 pause, but requests a separate Grove City moratorium.",
+                  "provenance": "Supplemental source"
                 }
               ],
-              "scopeNote": "Read the full May 13 syndicated report while pursuing the Dispatch attribution and standalone Resolution 11. It confirms a separate Jackson Township action and mentions Pleasant’s earlier pause, but supplies no specific Pleasant rationale. The register still points to the short township highlights already reviewed. Nearby Rensch Road project opposition is not automatically evidence for Pleasant’s February action; no new topic is supported.",
-              "followUp": "The remaining gap is the full February 24 Resolution 11 or action-matched township testimony. The posted highlights and no-video archive were checked in the preceding review; further repetition of those sources will not resolve this record.",
+              "scopeNote": "Retrieved and searched the complete March 24 automatic transcript (23:52); it contains no data-center or moratorium discussion. The current township archive still lists no February 24 recording, and its resolutions page exposes no Resolution 11 text. Read the May 4 Grove City testimony mentioning Pleasant’s pause: its agricultural-land, aquifer and annexation objections seek action from Grove City and do not establish Pleasant’s adoption rationale. These new checks leave the topic unresolved.",
+              "followUp": "Obtain the full February 24 Resolution 11, any accompanying staff material, or the substance of testimony recorded by the Pleasant Township fiscal office. The March 24 recording and neighboring-city testimony do not close this gap.",
               "originalAssessments": [
                 {
                   "topic": "general",
@@ -16211,43 +16226,28 @@
               ],
               "previousReview": {
                 "checkedAt": "2026-12-17",
-                "reviewBatch": "2026-12-17-11",
+                "reviewBatch": "2026-12-17-12",
                 "outcome": "unresolved",
                 "coverage": "Limited to the sources and passages listed below",
                 "supportedIds": [],
                 "findings": [],
                 "sources": [
                   {
-                    "url": "http://www.pleasanttownship.com/2026-meeting-minutes.html",
-                    "type": "Official township meeting archive",
+                    "url": "https://www.aol.com/articles/jackson-township-imposes-moratorium-data-170922000.html",
+                    "type": "Original Columbus Dispatch report syndicated by AOL",
                     "outcome": "reviewed",
-                    "actionMatch": "The archive lists the February 24 Resolution 11 meeting and the preceding January 13 and February 10 meetings.",
+                    "actionMatch": "May 13 reporting explicitly refers to Pleasant Township’s earlier pause while reporting the separate Jackson Township vote.",
                     "provenance": "Supplemental source"
                   },
                   {
-                    "url": "https://nebula.wsimg.com/1c12118f970b1854777e0bef1110f216?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-                    "type": "Original February 10 meeting highlights",
+                    "url": "https://register.calyxos.ai/e/oh-pleasant-township-franklin-res-11-2026-moratorium/",
+                    "type": "Secondary action register",
                     "outcome": "reviewed",
-                    "actionMatch": "The preceding trustee meeting discusses the nearby annexation proposal before the February 24 pause.",
-                    "provenance": "Supplemental source"
-                  },
-                  {
-                    "url": "https://nebula.wsimg.com/6b7d2e28401e21a0288a764d3901b5ee?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-                    "type": "Original January 13 meeting highlights",
-                    "outcome": "reviewed",
-                    "actionMatch": "Earlier trustee meeting checked for the origin of Resolution 11.",
-                    "provenance": "Supplemental source"
-                  },
-                  {
-                    "url": "http://www.pleasanttownship.com/resolutions.html",
-                    "type": "Official resolutions page",
-                    "outcome": "reviewed",
-                    "actionMatch": "Searched for the standalone Resolution 11.",
-                    "provenance": "Supplemental source"
+                    "actionMatch": "Entry identifies Pleasant Township Resolution 11 and points back to the February 24 highlights."
                   }
                 ],
-                "scopeNote": "Read the preceding January 13 and February 10 highlights and the current resolution index. February 10 notes visitors discussing a possible Grove City annexation on Rench Road, without recording particular impacts or tying them to Resolution 11. The index does not publish Resolution 11, and the meeting archive states no video is available for February 24. This adds original-source checks but does not establish a specific topic.",
-                "followUp": "Obtain the standalone February 24 Resolution 11 or fuller township testimony. The published highlights and archive have been exhausted for this action.",
+                "scopeNote": "Read the full May 13 syndicated report while pursuing the Dispatch attribution and standalone Resolution 11. It confirms a separate Jackson Township action and mentions Pleasant’s earlier pause, but supplies no specific Pleasant rationale. The register still points to the short township highlights already reviewed. Nearby Rensch Road project opposition is not automatically evidence for Pleasant’s February action; no new topic is supported.",
+                "followUp": "The remaining gap is the full February 24 Resolution 11 or action-matched township testimony. The posted highlights and no-video archive were checked in the preceding review; further repetition of those sources will not resolve this record.",
                 "originalAssessments": [
                   {
                     "topic": "general",
@@ -16256,30 +16256,43 @@
                 ],
                 "previousReview": {
                   "checkedAt": "2026-12-17",
-                  "reviewBatch": "2026-12-17-10",
+                  "reviewBatch": "2026-12-17-11",
                   "outcome": "unresolved",
                   "coverage": "Limited to the sources and passages listed below",
                   "supportedIds": [],
                   "findings": [],
                   "sources": [
                     {
-                      "url": "https://register.calyxos.ai/e/oh-pleasant-township-franklin-res-11-2026-moratorium/",
-                      "type": "Action register referencing township meeting highlights",
-                      "outcome": "reviewed"
+                      "url": "http://www.pleasanttownship.com/2026-meeting-minutes.html",
+                      "type": "Official township meeting archive",
+                      "outcome": "reviewed",
+                      "actionMatch": "The archive lists the February 24 Resolution 11 meeting and the preceding January 13 and February 10 meetings.",
+                      "provenance": "Supplemental source"
                     },
                     {
-                      "url": "https://www.wosu.org/politics-government/2026-10-29/grove-citys-issue-28-seeks-to-prevent-development-of-large-scale-data-centers",
-                      "type": "Original report on later Grove City ballot issue",
-                      "outcome": "different action"
+                      "url": "https://nebula.wsimg.com/1c12118f970b1854777e0bef1110f216?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+                      "type": "Original February 10 meeting highlights",
+                      "outcome": "reviewed",
+                      "actionMatch": "The preceding trustee meeting discusses the nearby annexation proposal before the February 24 pause.",
+                      "provenance": "Supplemental source"
                     },
                     {
-                      "url": "https://www.statenews.org/section/the-ohio-newsroom/2026-02-26/ohio-towns-are-pushing-back-against-data-centers-to-varying-degrees-of-success",
-                      "type": "Original statewide reporting",
-                      "outcome": "no relevant evidence"
+                      "url": "https://nebula.wsimg.com/6b7d2e28401e21a0288a764d3901b5ee?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+                      "type": "Original January 13 meeting highlights",
+                      "outcome": "reviewed",
+                      "actionMatch": "Earlier trustee meeting checked for the origin of Resolution 11.",
+                      "provenance": "Supplemental source"
+                    },
+                    {
+                      "url": "http://www.pleasanttownship.com/resolutions.html",
+                      "type": "Official resolutions page",
+                      "outcome": "reviewed",
+                      "actionMatch": "Searched for the standalone Resolution 11.",
+                      "provenance": "Supplemental source"
                     }
                   ],
-                  "scopeNote": "Rechecked all original links and pursued the township resolution and local campaign timeline. The available account still points to February 24 highlights that name Resolution 11 without a specific rationale. A May Grove City annexation discussion refers back to Pleasant’s pause but concerns a different city action, so its land, water and participation statements are not transferred.",
-                  "followUp": "Obtain the complete February 24 Resolution 11 or contemporaneous Pleasant Township testimony explaining the pause.",
+                  "scopeNote": "Read the preceding January 13 and February 10 highlights and the current resolution index. February 10 notes visitors discussing a possible Grove City annexation on Rench Road, without recording particular impacts or tying them to Resolution 11. The index does not publish Resolution 11, and the meeting archive states no video is available for February 24. This adds original-source checks but does not establish a specific topic.",
+                  "followUp": "Obtain the standalone February 24 Resolution 11 or fuller township testimony. The published highlights and archive have been exhausted for this action.",
                   "originalAssessments": [
                     {
                       "topic": "general",
@@ -16288,43 +16301,77 @@
                   ],
                   "previousReview": {
                     "checkedAt": "2026-12-17",
-                    "reviewBatch": "2026-12-17-08",
+                    "reviewBatch": "2026-12-17-10",
                     "outcome": "unresolved",
                     "coverage": "Limited to the sources and passages listed below",
                     "supportedIds": [],
                     "findings": [],
                     "sources": [
                       {
-                        "url": "https://nebula.wsimg.com/a59ed3b68aaf704bea4196faa7da3569?AccessKeyId=C1DC39A76FA90B8CAC94&alloworigin=1&disposition=0",
-                        "type": "Township meeting highlights (Word document linked from action register)",
-                        "outcome": "reviewed",
-                        "provenance": "Supplemental source",
-                        "actionMatch": "Document is headed February 24, 2026 and lists Resolution 11 to pause data-center building in Pleasant Township."
-                      },
-                      {
-                        "url": "https://www.wosu.org/politics-government/2026-10-29/grove-citys-issue-28-seeks-to-prevent-development-of-large-scale-data-centers",
-                        "type": "Original reporting about a later Grove City ballot issue",
-                        "outcome": "different action"
-                      },
-                      {
                         "url": "https://register.calyxos.ai/e/oh-pleasant-township-franklin-res-11-2026-moratorium/",
-                        "type": "Action register and link to meeting document",
+                        "type": "Action register referencing township meeting highlights",
                         "outcome": "reviewed"
                       },
                       {
+                        "url": "https://www.wosu.org/politics-government/2026-10-29/grove-citys-issue-28-seeks-to-prevent-development-of-large-scale-data-centers",
+                        "type": "Original report on later Grove City ballot issue",
+                        "outcome": "different action"
+                      },
+                      {
                         "url": "https://www.statenews.org/section/the-ohio-newsroom/2026-02-26/ohio-towns-are-pushing-back-against-data-centers-to-varying-degrees-of-success",
-                        "type": "Statewide public-media reporting",
+                        "type": "Original statewide reporting",
                         "outcome": "no relevant evidence"
                       }
                     ],
-                    "scopeNote": "The meeting highlights list Resolution 11 and a resident seeking support against annexation and data centers, but do not explain a specific substantive concern. Later Rensch/Grove City opposition and statewide resource concerns are not transferred to this February township action.",
-                    "followUp": "Obtain the full Resolution 11 text or contemporaneous township discussion explaining the pause; match any annexation concern specifically to this action.",
+                    "scopeNote": "Rechecked all original links and pursued the township resolution and local campaign timeline. The available account still points to February 24 highlights that name Resolution 11 without a specific rationale. A May Grove City annexation discussion refers back to Pleasant’s pause but concerns a different city action, so its land, water and participation statements are not transferred.",
+                    "followUp": "Obtain the complete February 24 Resolution 11 or contemporaneous Pleasant Township testimony explaining the pause.",
                     "originalAssessments": [
                       {
                         "topic": "general",
                         "outcome": "unresolved"
                       }
                     ],
+                    "previousReview": {
+                      "checkedAt": "2026-12-17",
+                      "reviewBatch": "2026-12-17-08",
+                      "outcome": "unresolved",
+                      "coverage": "Limited to the sources and passages listed below",
+                      "supportedIds": [],
+                      "findings": [],
+                      "sources": [
+                        {
+                          "url": "https://nebula.wsimg.com/a59ed3b68aaf704bea4196faa7da3569?AccessKeyId=C1DC39A76FA90B8CAC94&alloworigin=1&disposition=0",
+                          "type": "Township meeting highlights (Word document linked from action register)",
+                          "outcome": "reviewed",
+                          "provenance": "Supplemental source",
+                          "actionMatch": "Document is headed February 24, 2026 and lists Resolution 11 to pause data-center building in Pleasant Township."
+                        },
+                        {
+                          "url": "https://www.wosu.org/politics-government/2026-10-29/grove-citys-issue-28-seeks-to-prevent-development-of-large-scale-data-centers",
+                          "type": "Original reporting about a later Grove City ballot issue",
+                          "outcome": "different action"
+                        },
+                        {
+                          "url": "https://register.calyxos.ai/e/oh-pleasant-township-franklin-res-11-2026-moratorium/",
+                          "type": "Action register and link to meeting document",
+                          "outcome": "reviewed"
+                        },
+                        {
+                          "url": "https://www.statenews.org/section/the-ohio-newsroom/2026-02-26/ohio-towns-are-pushing-back-against-data-centers-to-varying-degrees-of-success",
+                          "type": "Statewide public-media reporting",
+                          "outcome": "no relevant evidence"
+                        }
+                      ],
+                      "scopeNote": "The meeting highlights list Resolution 11 and a resident seeking support against annexation and data centers, but do not explain a specific substantive concern. Later Rensch/Grove City opposition and statewide resource concerns are not transferred to this February township action.",
+                      "followUp": "Obtain the full Resolution 11 text or contemporaneous township discussion explaining the pause; match any annexation concern specifically to this action.",
+                      "originalAssessments": [
+                        {
+                          "topic": "general",
+                          "outcome": "unresolved"
+                        }
+                      ],
+                      "unresolvedReason": "insufficient_topic_evidence"
+                    },
                     "unresolvedReason": "insufficient_topic_evidence"
                   },
                   "unresolvedReason": "insufficient_topic_evidence"
