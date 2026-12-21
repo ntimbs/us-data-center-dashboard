@@ -152,7 +152,8 @@
   const els = Object.fromEntries([
     "searchInput", "stateFilter",
     "statusChecks", "activityChecks", "capacityChecks", "powerChecks", "statusSelection", "activitySelection", "capacitySelection", "powerSelection",
-    "resetFilters", "selectionCount", "exportButton", "metricFacilities", "metricShare", "metricMw", "metricOperating", "metricOpposition",
+    "resetFilters", "selectionCount", "exportButton", "metricFacilities", "metricShare", "metricMw", "metricPipelineMw", "metricOpposition",
+    "operatingCoverage", "pipelineCoverage", "capacityCoverage", "capacityBreakdown", "facilityRows", "tableCount", "tablePage", "tablePrevious", "tableNext", "tableExport", "shareView", "shareStatus", "shareLink",
     "stateLayer", "transmissionLayer", "plantLayer", "facilityLayer", "map", "mapShell", "tooltip", "legend", "viewTitle", "statusChart", "chartTotal", "insightTitle", "insightText", "insightSource",
     "coverageLine", "detailPanel", "zoomIn", "zoomOut", "zoomReset", "policyControls", "policyTopic", "policyStatusGroup", "generationControls", "generationSource", "transmissionToggle", "transmissionStatus", "hazardControls", "hazardMeasure",
     "profileEyebrow", "profileTitle", "timelineBasis", "timelineRange", "timelineYearLabel", "timelineMin", "timelineMax", "timelineCoverage", "timelinePlay",
@@ -188,6 +189,13 @@
   let timelineMode = "inventory";
   let timelineYear = 0;
   let timelineTimer = null;
+  let tableSort = "name";
+  let tableDirection = "asc";
+  let tablePage = 1;
+  const tablePageSize = 25;
+  let restoringView = true;
+  let restoreVersion = 0;
+  let urlUpdateQueued = false;
   const stateByAbbr = new Map(states.map(state => [state.abbr, state]));
   const precinctActive = () => currentView === "opposition" && oppositionMeasure === "votes";
   const districtActive = () => currentView === "opposition" && ["districts", "house2026"].includes(oppositionMeasure);
@@ -717,6 +725,120 @@
 
   initializeFilterGroups();
 
+  const explorer = window.FacilityExplorer;
+  const viewDefaults = {
+    q: "", state: "", view: "status", basis: "inventory", year: timelineBounds("inventory").max,
+    ...Object.fromEntries(Object.entries(filterGroups).map(([name, group]) => [name, group.categories.map(([label]) => label)])),
+    hazard: "risk", opposition: "evidence", topic: "", billStatus: ["Active", "Pass", "Fail", "Veto"],
+    generation: "", transmission: false, facility: "", sort: "name", direction: "asc", page: 1
+  };
+  const viewChoices = {
+    state: ["", ...unique("state")], view: Object.keys(config), basis: ["inventory", "online"],
+    hazard: Object.keys(hazardMeasures), opposition: ["evidence", "votes", "districts", "house2026"],
+    topic: ["", ...policyTypes], generation: ["", ...config.generation.categories.map(([label]) => label)],
+    facility: ["", ...facilities.map(f => f.id)], sort: explorer.sortKeys, direction: ["asc", "desc"]
+  };
+  function viewState() {
+    return {
+      q: els.searchInput.value.trim(), state: els.stateFilter.value, view: currentView, basis: timelineMode, year: timelineYear,
+      ...Object.fromEntries(Object.keys(filterGroups).map(name => [name, selectedValues(name)])),
+      hazard: currentView === "hazard" ? currentHazardMeasure : viewDefaults.hazard,
+      opposition: currentView === "opposition" ? oppositionMeasure : viewDefaults.opposition,
+      topic: currentView === "policy" ? policyTopic : "", billStatus: currentView === "policy" ? [...policyStatuses] : viewDefaults.billStatus,
+      generation: currentView === "generation" ? els.generationSource.value : "",
+      transmission: currentView === "generation" && els.transmissionToggle.checked, facility: selectedId || "",
+      sort: tableSort, direction: tableDirection, page: tablePage
+    };
+  }
+  function writeViewUrl() {
+    if (restoringView) return;
+    const query = explorer.writeState(viewState(), viewDefaults);
+    if (location.search !== `?${query}`) {
+      history.replaceState(null, "", `${location.pathname}?${query}${location.hash}`);
+      els.shareStatus.textContent = "";
+      els.shareLink.hidden = true;
+    }
+  }
+  function queueViewUrl() {
+    if (restoringView || urlUpdateQueued) return;
+    urlUpdateQueued = true;
+    queueMicrotask(() => { urlUpdateQueued = false; writeViewUrl(); });
+  }
+  async function restoreView() {
+    const version = ++restoreVersion;
+    restoringView = true;
+    stopTimeline();
+    const params = new URLSearchParams(location.search);
+    const saved = explorer.readState(location.search, viewDefaults, viewChoices);
+    // Preserve links published before complete view state was introduced.
+    if (!params.has("v") && saved.facility && !params.has("state")) saved.state = facilities.find(f => f.id === saved.facility).state;
+    els.searchInput.value = saved.q;
+    els.stateFilter.value = saved.state;
+    Object.keys(filterGroups).forEach(name => setGroupSelection(name, saved[name]));
+    timelineMode = saved.basis;
+    els.timelineBasis.value = timelineMode;
+    const bounds = timelineBounds();
+    timelineYear = params.has("year") ? Math.max(bounds.min, Math.min(bounds.max, saved.year)) : bounds.max;
+    configureTimeline();
+    currentHazardMeasure = els.hazardMeasure.value = saved.hazard;
+    oppositionMeasure = els.oppositionMeasure.value = saved.opposition;
+    policyTopic = els.policyTopic.value = saved.topic;
+    policyStatuses = new Set(saved.billStatus);
+    policyStatusChecks().forEach(input => { input.checked = policyStatuses.has(input.value); });
+    els.transmissionToggle.checked = saved.transmission;
+    tableSort = saved.sort;
+    tableDirection = saved.direction;
+    clearSelection();
+    applyFilters();
+    await setView(saved.view);
+    if (version !== restoreVersion) return;
+    if (saved.view === "generation" && saved.generation && !powerPlants.length) {
+      try { await loadPowerPlants(); } catch (_) { /* The layer already reports its loading failure. */ }
+      if (version !== restoreVersion) return;
+    }
+    els.generationSource.value = saved.view === "generation" ? saved.generation : "";
+    applyFilters();
+    tablePage = saved.page;
+    renderFacilityTable();
+    if (saved.facility && filtered.some(f => f.id === saved.facility)) selectFacility(saved.facility);
+    renderLegend();
+    restoringView = false;
+    writeViewUrl();
+  }
+
+  function syncTableSelection() {
+    els.facilityRows.querySelectorAll("[data-facility]").forEach(button => {
+      const selected = button.dataset.facility === selectedId;
+      button.closest("tr").classList.toggle("selected", selected);
+      if (selected) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+  }
+  function renderFacilityTable() {
+    const rows = explorer.sortFacilities(filtered, tableSort, tableDirection);
+    const pages = Math.max(1, Math.ceil(rows.length / tablePageSize));
+    tablePage = Math.max(1, Math.min(pages, tablePage));
+    const start = (tablePage - 1) * tablePageSize;
+    els.facilityRows.innerHTML = rows.slice(start, start + tablePageSize).map(f => `<tr>
+      <td><button class="facility-name" type="button" data-facility="${escapeHtml(f.id)}" aria-label="View ${escapeHtml(f.name)} details">${escapeHtml(f.name)}</button><small>${escapeHtml(f.city || f.id)}</small></td>
+      <td>${escapeHtml(f.operator || "Unknown")}</td><td>${escapeHtml(f.county || "Unknown")}</td><td>${escapeHtml(f.state || "Unknown")}</td>
+      <td>${escapeHtml(f.phase || "Unknown")}</td><td${Number.isFinite(f.mw) ? "" : ' class="unknown-capacity"'}>${Number.isFinite(f.mw) ? fmt.format(f.mw) : "Unknown"}</td>
+    </tr>`).join("") || '<tr><td colspan="6">No facilities match these filters. Change a filter or use Reset to start again.</td></tr>';
+    els.facilityRows.closest(".table-scroll").scrollTop = 0;
+    document.querySelectorAll("[data-sort]").forEach(button => {
+      const active = button.dataset.sort === tableSort;
+      button.closest("th").setAttribute("aria-sort", active ? (tableDirection === "asc" ? "ascending" : "descending") : "none");
+      button.querySelector("span").textContent = active ? (tableDirection === "asc" ? "↑" : "↓") : "↕";
+    });
+    els.tableCount.textContent = rows.length ? `${fmt.format(start + 1)}–${fmt.format(Math.min(start + tablePageSize, rows.length))} of ${fmt.format(rows.length)} facilities` : "0 facilities";
+    els.tablePage.textContent = `Page ${tablePage} of ${pages}`;
+    els.tablePrevious.disabled = tablePage === 1;
+    els.tableNext.disabled = tablePage === pages;
+    els.tableExport.disabled = !rows.length;
+    syncTableSelection();
+    queueViewUrl();
+  }
+
   function stateFill(s) {
     if (currentView === "policy") return policyColor(policyMeasure(s));
     if (currentView === "cost") return costColor(electricityPrice(s));
@@ -793,6 +915,8 @@
   }
 
   function renderFacilities() {
+    syncTableSelection();
+    queueViewUrl();
     const selected = selectedId;
     els.facilityLayer.innerHTML = filtered.map(f => `<circle class="facility${f.id === selected ? " selected" : ""}" data-id="${escapeHtml(f.id)}" cx="${f.x}" cy="${f.y}" r="${radiusFor(f)}" fill="${colorFor(f)}"><title>${escapeHtml(f.name)}</title></circle>`).join("");
     els.facilityLayer.querySelectorAll(".facility").forEach(circle => {
@@ -881,22 +1005,29 @@
     if (votesActive() && selectedStateAbbr && stateByAbbr.has(selectedStateAbbr)) showVoteStateDetails(stateByAbbr.get(selectedStateAbbr));
     if (districtActive() && selectedDistrict) showDistrictDetails(selectedDistrict);
     updateCheckboxCounts(q);
+    tablePage = 1;
+    renderFacilityTable();
   }
 
   function renderSummary() {
     const count = filtered.length;
-    const mwValues = filtered.map(f => f.mw).filter(Number.isFinite);
-    const mwTotal = mwValues.reduce((a, b) => a + b, 0);
-    const operating = filtered.filter(f => f.phase === "Operating").length;
+    const capacity = explorer.capacitySummary(filtered);
     const opposition = filtered.filter(f => f.directOpposition === 1).length;
     els.selectionCount.textContent = `${fmt.format(count)} ${count === 1 ? "facility" : "facilities"}`;
     els.metricFacilities.textContent = fmt.format(count);
     els.metricShare.textContent = `${pct(count / facilities.length * 100)} of inventory`;
-    els.metricMw.textContent = mwValues.length ? `${fmt.format(mwTotal)} MW` : "—";
-    els.metricOperating.textContent = count ? pct(operating / count * 100) : "—";
+    const capacityLabel = group => group.mw === null ? "—" : `${fmt.format(group.mw)} MW`;
+    const reportingLabel = group => group.count ? `${fmt.format(group.known)} of ${fmt.format(group.count)} facilities report MW` : "No facilities in selection";
+    els.metricMw.textContent = capacityLabel(capacity.operating);
+    els.metricPipelineMw.textContent = capacityLabel(capacity.pipeline);
+    els.operatingCoverage.textContent = reportingLabel(capacity.operating);
+    els.pipelineCoverage.textContent = reportingLabel(capacity.pipeline);
+    els.capacityCoverage.textContent = count ? `Capacity coverage: ${fmt.format(capacity.known)} of ${fmt.format(count)} facilities (${pct(capacity.known / count * 100)}) · ${fmt.format(capacity.unknown)} unknown` : "Capacity coverage: no facilities selected";
+    els.capacityBreakdown.innerHTML = capacity.phases.filter(group => group.count).map(group => `<tr><th scope="row">${escapeHtml(group.phase)}</th><td>${capacityLabel(group)}</td><td>${fmt.format(group.known)} of ${fmt.format(group.count)}</td></tr>`).join("") || '<tr><td colspan="3">No facilities selected.</td></tr>';
     els.metricOpposition.textContent = count ? pct(opposition / count * 100) : "—";
     renderProfileChart();
-    const knownMw = count ? pct(mwValues.length / count * 100) : "—";
+    const knownMw = count ? pct(capacity.known / count * 100) : "—";
+    queueViewUrl();
     const utilityMatches = filtered.filter(f => f.utilityMatch && f.utilityMatch.includes("Unique")).length;
     if (districtActive()) {
       const summary = districtFacilitySummary();
@@ -1159,7 +1290,8 @@
       <span class="phase-pill">${escapeHtml(f.phase || "Unknown status")}</span>
       ${f.address ? `<p class="detail-location">${escapeHtml(f.address)}</p>` : ""}
       ${window.FacilityReview?.render(f) || ""}
-      ${detailSection("Facility", [detailItem("Operator", f.operator), detailItem("Purpose", f.purpose), detailItem("Capacity", f.mw == null ? "Unknown" : `${fmt.format(f.mw)} MW`), detailItem("Capacity class", f.capacity), detailItem("Power source", f.power), detailItem("Reported acreage", f.acres == null ? f.acreageClass : `${fmt.format(f.acres)} acres`), detailItem("Added to inventory", f.dateCreated), detailItem("Last updated in inventory", f.dateUpdated), detailItem("Reported/expected online", f.onlineYear == null ? null : String(f.onlineYear))])}
+      ${detailSection("Facility", [detailItem("Operator", f.operator), detailItem("Purpose", f.purpose), detailItem("Reported capacity", f.mw == null ? "Unknown" : `${fmt.format(f.mw)} MW`), detailItem("Capacity class", f.capacity), detailItem("Power source", f.power), detailItem("Reported acreage", f.acres == null ? f.acreageClass : `${fmt.format(f.acres)} acres`), detailItem("Added to inventory", f.dateCreated), detailItem("Last updated in inventory", f.dateUpdated), detailItem("Reported/expected online", f.onlineYear == null ? null : String(f.onlineYear))])}
+      <p class="policy-note">Reported facility or campus MW; ranges use their midpoint. This is not measured electricity use. Expansion figures may include existing capacity.</p>
       ${detailSection("Power and grid", [detailItem("Candidate utility", f.utility), detailItem("Utility match", f.utilityMatch), detailItem("eGRID subregion", f.subregion), detailItem("State industrial price", statePrice ? `${priceFmt.format(statePrice.industrial)} ¢/kWh (${statePrice.year})` : "Unknown"), detailItem("200+ kV line", f.txKm == null ? "Unknown" : `${fmt.format(f.txKm)} km`), detailItem("Nearest substation", f.substationKm == null ? "Unknown" : `${fmt.format(f.substationKm)} km`), detailItem("Active queue MW", f.queueActiveMw == null ? "Unknown" : `${fmt.format(f.queueActiveMw)} MW`)])}
       ${detailSection("Water", [detailItem("Water scarcity", f.waterClass), detailItem("AWARE factor", f.waterFactor)])}
       ${detailSection("Hazards", [detailItem("Overall hazard", f.risk), detailItem("Drought", f.drought), detailItem("Riverine flood", f.flood), detailItem("Heat wave", f.heat), detailItem("Wildfire", f.wildfire)])}
@@ -1170,6 +1302,9 @@
     els.detailPanel.classList.add("open");
     els.detailPanel.querySelector(".close-detail")?.addEventListener("click", clearSelection);
     window.FacilityEvidence?.mount(f, document.getElementById("facilityOppositionEvidence"));
+    const index = explorer.sortFacilities(filtered, tableSort, tableDirection).findIndex(row => row.id === id);
+    const selectedPage = index < 0 ? tablePage : Math.floor(index / tablePageSize) + 1;
+    if (selectedPage !== tablePage) { tablePage = selectedPage; renderFacilityTable(); }
     renderFacilities();
     renderPlants();
   }
@@ -1215,7 +1350,7 @@
         ? `<div class="detail-empty"><span class="detail-marker"></span><h2>Select a state</h2><p>Choose a state to review its 2024 industrial electricity price and historical context.</p></div>`
       : currentView === "generation"
         ? `<div class="detail-empty"><span class="detail-marker"></span><h2>Select a power plant</h2><p>Choose a colored plant marker to review its generation source, capacity, operator, and grid context.</p></div>`
-        : `<div class="detail-empty"><span class="detail-marker"></span><h2>Select a facility</h2><p>Choose a point on the map to review evidence from every layer.</p></div>`;
+        : `<div class="detail-empty"><span class="detail-marker"></span><h2>Select a facility</h2><p>Choose a point on the map or a facility in the table to review evidence from every layer.</p></div>`;
     renderStates();
     renderTransmissionLines();
     renderFacilities();
@@ -1321,14 +1456,55 @@
     if (votesActive()) renderVoteLayer();
   });
   els.exportButton.addEventListener("click", exportCsv);
+  els.tableExport.addEventListener("click", exportCsv);
+  document.querySelector(".table-jump").addEventListener("click", event => {
+    event.preventDefault();
+    const section = document.getElementById("facilityTableSection");
+    const panel = document.querySelector(".main-panel");
+    if (window.matchMedia("(min-width: 901px)").matches) {
+      panel.scrollTo({ top: panel.scrollTop + section.getBoundingClientRect().top - panel.getBoundingClientRect().top - 16 });
+    } else section.scrollIntoView({ block: "start" });
+    section.focus({ preventScroll: true });
+  });
+  els.facilityRows.addEventListener("click", event => {
+    const button = event.target.closest("[data-facility]");
+    if (button) selectFacility(button.dataset.facility);
+  });
+  document.querySelectorAll("[data-sort]").forEach(button => button.addEventListener("click", () => {
+    const key = button.dataset.sort;
+    tableDirection = key === tableSort ? (tableDirection === "asc" ? "desc" : "asc") : key === "mw" ? "desc" : "asc";
+    tableSort = key;
+    tablePage = 1;
+    renderFacilityTable();
+  }));
+  els.tablePrevious.addEventListener("click", () => { tablePage -= 1; renderFacilityTable(); });
+  els.tableNext.addEventListener("click", () => { tablePage += 1; renderFacilityTable(); });
+  els.shareView.addEventListener("click", async () => {
+    writeViewUrl();
+    const link = location.href;
+    try {
+      await navigator.clipboard.writeText(link);
+      els.shareStatus.textContent = "View link copied";
+      els.shareLink.hidden = true;
+    } catch (_) {
+      els.shareLink.hidden = false;
+      els.shareLink.value = link;
+      els.shareLink.focus();
+      els.shareLink.select();
+      els.shareStatus.textContent = "Copy the link below";
+    }
+  });
+  window.addEventListener("popstate", restoreView);
   els.policyTopic.addEventListener("change", () => {
     policyTopic = els.policyTopic.value;
+    queueViewUrl();
     renderStates();
     renderLegend();
   });
   policyStatusChecks().forEach(checkbox => {
     checkbox.addEventListener("change", () => {
       policyStatuses = new Set(policyStatusChecks().filter(c => c.checked).map(c => c.value));
+      queueViewUrl();
       renderStates();
       renderLegend();
     });
@@ -1527,11 +1703,6 @@
     register({ name: "read_dashboard_summary", title: "Read dashboard summary", description: "Return counts for the current filtered selection.", inputSchema: { type: "object", properties: {}, additionalProperties: false }, annotations: { readOnlyHint: true, untrustedContentHint: false }, execute() { return { selectedFacilities: filtered.length, totalFacilities: facilities.length, displayedPowerPlants: currentView === "generation" ? visiblePowerPlants().length : undefined, generationSource: currentView === "generation" ? els.generationSource.value || "All sources" : undefined, transmissionLines: currentView === "generation" ? els.transmissionToggle.checked : undefined, mapView: currentView, filters: currentFilters(), snapshot: meta.snapshot }; } });
   }
 
-  renderStates(); renderLegend(); applyFilters(); registerWebMcp();
-  const linkedFacility = facilities.find(f => f.id === new URLSearchParams(location.search).get("facility"));
-  if (linkedFacility) {
-    els.stateFilter.value = linkedFacility.state;
-    applyFilters();
-    selectFacility(linkedFacility.id);
-  }
+  renderStates(); renderLegend(); registerWebMcp();
+  restoreView();
 })();

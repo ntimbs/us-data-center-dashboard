@@ -10,7 +10,7 @@ The UVA National Security Institute’s U.S. Data Center Ecosystem Tracker maps 
 
 ## Start here
 
-1. **[Explore facilities](https://ntimbs.github.io/us-data-center-dashboard/).** Filter by state, project status, or reported capacity. Select a map point for details, or export your selection as CSV.
+1. **[Explore facilities](https://ntimbs.github.io/us-data-center-dashboard/).** Filter by state, project status, or reported capacity. Use the sortable facility table or select a map point for details and sources. Export your selection as CSV, or choose **Copy view link** to share its filters, timeline, map theme, table sort, and selected facility.
 2. **Compare places.** Use the [U.S. hexagon explorer](https://ntimbs.github.io/us-data-center-dashboard/hex/) for national patterns or the [Virginia county explorer](https://ntimbs.github.io/us-data-center-dashboard/virginia/) for local comparisons.
 3. **[Explore local opposition](https://ntimbs.github.io/us-data-center-dashboard/opposition/).** Map reported moratoria by county, select a county for its supporting records, and follow original sources. Use six clear moratorium statuses, or open [Main topics](https://ntimbs.github.io/us-data-center-dashboard/opposition/?map=topics) to map energy, land use, costs, environment and government-process themes. County panels show source records and facility context.
 4. **[Check the sources](https://ntimbs.github.io/us-data-center-dashboard/sources/).** Review snapshot dates, definitions, and limitations before interpreting or sharing results.
@@ -32,6 +32,8 @@ The [GitHub source catalogue](SOURCES.md), website source directory, and CSV reg
 **Source audit:** [Coverage, link checks, and licensing findings](SOURCE_AUDIT.md). These sources are not all openly licensed; each catalogue entry now records reuse terms or an explicit uncertainty. [Download the dated URL check results](dist/sources/link-checks.csv). To repeat the network checks, run `python3 scripts/check_source_links.py` and review access blocks separately from broken links.
 
 The timeline offers an inventory-added basis and an online/active basis. The latter uses a reported or expected online year when available and also includes records currently classified Operating or Expanding no later than their inventory-added year. It is a cumulative screening timeline, not a verified history of facility openings or status transitions.
+
+The national view separates **Operating** reported capacity from **Pipeline** capacity (Development, Proposed, and Pre-proposal). Expanding, Suspended, and Cancelled records appear separately in the **How to read MW** breakdown. Coverage is shown for each headline and for the full filtered selection; unknown values remain unknown. Figures use reported facility or campus MW, including range midpoints. They are not measured electricity use, verified available capacity, or a deduplicated estimate of grid demand. Share links restore the published dashboard's current records and filters, rather than freezing a historical data snapshot.
 
 ### Facility inventory refresh
 
