@@ -13456,30 +13456,23 @@
     ]
   },
   "EVT_0614": {
-    "checkedAt": "2026-12-18",
-    "reviewBatch": "2026-12-18-14",
+    "checkedAt": "2026-12-21",
+    "reviewBatch": "2026-12-21-15",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
     "findings": [],
     "sources": [
       {
-        "url": "https://www.fox19.com/2026/02/19/manchester-residents-voice-concerns-over-potential-data-center-construction/",
-        "type": "Original FOX19 February 18 local meeting report",
+        "url": "https://lookup.boe.ohio.gov/vtrapp/adams/cnm.aspx?prsid=08++++2&task=voter",
+        "type": "Official Adams County elected-official directory",
         "outcome": "reviewed",
-        "actionMatch": "Earlier Manchester community meeting quotes a Monroe trustee, checked for direct evidence concerning the recorded early-March township action.",
-        "provenance": "Supplemental source"
-      },
-      {
-        "url": "https://signaldata.org/oh/data-centers/adams/",
-        "type": "Secondary county tracker — original citations checked",
-        "outcome": "reviewed",
-        "actionMatch": "Its Monroe March entry points back to the already-reviewed Food & Water Watch and WCPO reports, rather than a signed township resolution; later zoning entries concern separate actions.",
+        "actionMatch": "The directory, marked updated December 11, lists LeAnn Rene Brown as Monroe Township fiscal officer; used to identify the custodian, not to establish moratorium topics. Read through the web index after direct retrieval failed.",
         "provenance": "Supplemental source"
       }
     ],
-    "scopeNote": "Traced an earlier community-meeting lead to the original February 18 FOX19 report. Monroe Trustee Brenda Emery discusses rural compatibility and the durability of jobs at a Manchester regional meeting, but the report predates and does not connect her remarks to Monroe’s recorded March action. Water, light and traffic concerns are attributed to meeting participants collectively, not to Monroe’s moratorium. These are useful regional context, not verification of the original environmental tag or grounds for adding land or cost tags to this action. A separate county tracker’s March entry leads back to the already-reviewed March 9 reporting; it provides no new township instrument. Later zoning votes remain separate. The original environmental tag stays unresolved.",
-    "followUp": "Obtain Monroe Township, Adams County’s early-March trustee minutes, signed data-center/small-modular-reactor moratorium and supporting testimony from its fiscal office. Establish what action was adopted and which concerns were attached to it, keeping the zoning-commission resolution, regional February meeting and later zoning vote distinct.",
+    "scopeNote": "The early-March moratorium and its supporting local record remain unobtained. Verified the fiscal-office route in the official Adams County elected-official directory, which lists LeAnn Rene Brown; the directory is contact evidence only. Prepared a request for the signed instrument and the February/early-March meeting file, without assuming that the workbook’s March 9 date is the adoption date. The request separates the data-center/small-modular-reactor pause from formation of a zoning commission and the later zoning plan. It has not been sent. No new environmental or other topic is verified.",
+    "followUp": "Route the prepared request to Monroe Township, Adams County’s fiscal office using the official county directory. Request the signed data-center/SMR moratorium, any resolution establishing a zoning commission, and agendas, minutes, exhibits and retained testimony for February 1–March 9. Establish the actual adoption date and supporting concerns from those records. No request has been sent and no response has been received.",
     "originalAssessments": [
       {
         "topic": "environment",
@@ -13488,36 +13481,29 @@
     ],
     "previousReview": {
       "checkedAt": "2026-12-18",
-      "reviewBatch": "2026-12-18-13",
+      "reviewBatch": "2026-12-18-14",
       "outcome": "unresolved",
       "coverage": "Limited to the sources and passages listed below",
       "supportedIds": [],
       "findings": [],
       "sources": [
         {
-          "url": "https://www.noticeregistry.com/ohio/notice/public-hearing-monroe-336146",
-          "type": "Reproduced October 21 election notice",
+          "url": "https://www.fox19.com/2026/02/19/manchester-residents-voice-concerns-over-potential-data-center-construction/",
+          "type": "Original FOX19 February 18 local meeting report",
           "outcome": "reviewed",
-          "actionMatch": "Notice reproduces a June 22 township zoning resolution referred to the November ballot, checked as a possible documentary lead; it is distinct from the March pause.",
+          "actionMatch": "Earlier Manchester community meeting quotes a Monroe trustee, checked for direct evidence concerning the recorded early-March township action.",
           "provenance": "Supplemental source"
         },
         {
-          "url": "https://www.peoplesdefender.com/2026/11/12/rothwell-takes-judges-seat-ohio-gete-first-elected-female-governor/",
-          "type": "Original People’s Defender local election report",
+          "url": "https://signaldata.org/oh/data-centers/adams/",
+          "type": "Secondary county tracker — original citations checked",
           "outcome": "reviewed",
-          "actionMatch": "November 12 report identifies Monroe and Sprigg zoning votes, checked for links or explanation connecting back to Monroe’s March action.",
-          "provenance": "Supplemental source"
-        },
-        {
-          "url": "https://www.wcpo.com/news/local-news/i-team/adams-county-data-center-gets-federal-permit-as-voters-sign-petitions-to-block-it",
-          "type": "Original WCPO March 9 investigation",
-          "outcome": "reviewed",
-          "actionMatch": "Rechecked the distinction between Monroe’s zoning-commission resolution, Sprigg’s voluntary moratorium and the regional project dispute.",
+          "actionMatch": "Its Monroe March entry points back to the already-reviewed Food & Water Watch and WCPO reports, rather than a signed township resolution; later zoning entries concern separate actions.",
           "provenance": "Supplemental source"
         }
       ],
-      "scopeNote": "Pursued the later zoning documents as a new lead. The October notice identifies a June 22 zoning resolution and the local election report describes the November zoning vote; neither supplies Monroe’s March moratorium instrument or a specific environmental explanation for it. The WCPO report distinguishes Monroe’s zoning-commission action from Sprigg’s voluntary pause, while its detailed project objections concern the wider Adams County dispute. Later rural-land and infrastructure zoning objectives are not transferred to the March record. The original environmental tag remains unresolved.",
-      "followUp": "Obtain Monroe Township, Adams County’s early-March trustee minutes, the signed data-center/small-modular-reactor moratorium and supporting testimony from its fiscal office. Keep the March zoning-commission resolution, June 22 zoning plan and November vote separate; later zoning evidence does not substitute for the missing March instrument.",
+      "scopeNote": "Traced an earlier community-meeting lead to the original February 18 FOX19 report. Monroe Trustee Brenda Emery discusses rural compatibility and the durability of jobs at a Manchester regional meeting, but the report predates and does not connect her remarks to Monroe’s recorded March action. Water, light and traffic concerns are attributed to meeting participants collectively, not to Monroe’s moratorium. These are useful regional context, not verification of the original environmental tag or grounds for adding land or cost tags to this action. A separate county tracker’s March entry leads back to the already-reviewed March 9 reporting; it provides no new township instrument. Later zoning votes remain separate. The original environmental tag stays unresolved.",
+      "followUp": "Obtain Monroe Township, Adams County’s early-March trustee minutes, signed data-center/small-modular-reactor moratorium and supporting testimony from its fiscal office. Establish what action was adopted and which concerns were attached to it, keeping the zoning-commission resolution, regional February meeting and later zoning vote distinct.",
       "originalAssessments": [
         {
           "topic": "environment",
@@ -13525,23 +13511,37 @@
         }
       ],
       "previousReview": {
-        "checkedAt": "2026-12-17",
-        "reviewBatch": "2026-12-17-12",
+        "checkedAt": "2026-12-18",
+        "reviewBatch": "2026-12-18-13",
         "outcome": "unresolved",
         "coverage": "Limited to the sources and passages listed below",
         "supportedIds": [],
         "findings": [],
         "sources": [
           {
-            "url": "https://www.foodandwaterwatch.org/news/2026/05/28/inside-the-fight-to-stop-a-data-center-in-ohio/",
-            "type": "Original interview with a regional campaign organizer",
+            "url": "https://www.noticeregistry.com/ohio/notice/public-hearing-monroe-336146",
+            "type": "Reproduced October 21 election notice",
             "outcome": "reviewed",
-            "actionMatch": "May 28 interview explicitly discusses collecting signatures for both Monroe and Sprigg moratoria and the zoning processes following them.",
+            "actionMatch": "Notice reproduces a June 22 township zoning resolution referred to the November ballot, checked as a possible documentary lead; it is distinct from the March pause.",
+            "provenance": "Supplemental source"
+          },
+          {
+            "url": "https://www.peoplesdefender.com/2026/11/12/rothwell-takes-judges-seat-ohio-gete-first-elected-female-governor/",
+            "type": "Original People’s Defender local election report",
+            "outcome": "reviewed",
+            "actionMatch": "November 12 report identifies Monroe and Sprigg zoning votes, checked for links or explanation connecting back to Monroe’s March action.",
+            "provenance": "Supplemental source"
+          },
+          {
+            "url": "https://www.wcpo.com/news/local-news/i-team/adams-county-data-center-gets-federal-permit-as-voters-sign-petitions-to-block-it",
+            "type": "Original WCPO March 9 investigation",
+            "outcome": "reviewed",
+            "actionMatch": "Rechecked the distinction between Monroe’s zoning-commission resolution, Sprigg’s voluntary moratorium and the regional project dispute.",
             "provenance": "Supplemental source"
           }
         ],
-        "scopeNote": "Read the full organizer interview as a new lead beyond the March press release. It explicitly links the regional campaign to Monroe’s pause, but the detailed power, water, secrecy and tax claims concern the Manchester-area project and broader regional opposition. The Monroe-specific passage describes the subsequent zoning process and possible future industrial restrictions, not a specific environmental reason for the March action. Those distinctions do not justify transferring the workbook environmental tag.",
-        "followUp": "Obtain Monroe’s own March resolution or contemporaneous township testimony linking a specific concern to its pause. Keep Sprigg’s voluntary developer pause and later township zoning votes distinct.",
+        "scopeNote": "Pursued the later zoning documents as a new lead. The October notice identifies a June 22 zoning resolution and the local election report describes the November zoning vote; neither supplies Monroe’s March moratorium instrument or a specific environmental explanation for it. The WCPO report distinguishes Monroe’s zoning-commission action from Sprigg’s voluntary pause, while its detailed project objections concern the wider Adams County dispute. Later rural-land and infrastructure zoning objectives are not transferred to the March record. The original environmental tag remains unresolved.",
+        "followUp": "Obtain Monroe Township, Adams County’s early-March trustee minutes, the signed data-center/small-modular-reactor moratorium and supporting testimony from its fiscal office. Keep the March zoning-commission resolution, June 22 zoning plan and November vote separate; later zoning evidence does not substitute for the missing March instrument.",
         "originalAssessments": [
           {
             "topic": "environment",
@@ -13550,22 +13550,22 @@
         ],
         "previousReview": {
           "checkedAt": "2026-12-17",
-          "reviewBatch": "2026-12-17-11",
+          "reviewBatch": "2026-12-17-12",
           "outcome": "unresolved",
           "coverage": "Limited to the sources and passages listed below",
           "supportedIds": [],
           "findings": [],
           "sources": [
             {
-              "url": "https://www.wcpo.com/news/local-news/i-team/adams-county-data-center-gets-federal-permit-as-voters-sign-petitions-to-block-it",
-              "type": "Original contemporaneous regional reporting",
+              "url": "https://www.foodandwaterwatch.org/news/2026/05/28/inside-the-fight-to-stop-a-data-center-in-ohio/",
+              "type": "Original interview with a regional campaign organizer",
               "outcome": "reviewed",
-              "actionMatch": "March 9 report discusses Monroe’s March 2 zoning-commission action alongside the same regional data-center dispute; checked for a specific explanation of Monroe’s reported pause.",
+              "actionMatch": "May 28 interview explicitly discusses collecting signatures for both Monroe and Sprigg moratoria and the zoning processes following them.",
               "provenance": "Supplemental source"
             }
           ],
-          "scopeNote": "The new original report distinguishes Monroe’s zoning-commission resolution from Sprigg’s voluntary moratorium. Its detailed project and resource discussion concerns the Stuart/Buck Canyon site and regional organizing, and does not establish the rationale for Monroe’s separate reported moratorium. It therefore does not resolve the missing township instrument or justify transferring Sprigg’s concerns.",
-          "followUp": "Obtain Monroe’s own early-March minutes and moratorium resolution, distinguishing that instrument from its March 2 zoning-commission resolution and Sprigg’s separate pause.",
+          "scopeNote": "Read the full organizer interview as a new lead beyond the March press release. It explicitly links the regional campaign to Monroe’s pause, but the detailed power, water, secrecy and tax claims concern the Manchester-area project and broader regional opposition. The Monroe-specific passage describes the subsequent zoning process and possible future industrial restrictions, not a specific environmental reason for the March action. Those distinctions do not justify transferring the workbook environmental tag.",
+          "followUp": "Obtain Monroe’s own March resolution or contemporaneous township testimony linking a specific concern to its pause. Keep Sprigg’s voluntary developer pause and later township zoning votes distinct.",
           "originalAssessments": [
             {
               "topic": "environment",
@@ -13574,20 +13574,22 @@
           ],
           "previousReview": {
             "checkedAt": "2026-12-17",
-            "reviewBatch": "2026-12-17-10",
+            "reviewBatch": "2026-12-17-11",
             "outcome": "unresolved",
             "coverage": "Limited to the sources and passages listed below",
             "supportedIds": [],
             "findings": [],
             "sources": [
               {
-                "url": "https://www.foodandwaterwatch.org/2026/03/09/monroe-township-oh-unanimously-passes-data-center-moratorium/",
-                "type": "Original advocacy release",
-                "outcome": "reviewed"
+                "url": "https://www.wcpo.com/news/local-news/i-team/adams-county-data-center-gets-federal-permit-as-voters-sign-petitions-to-block-it",
+                "type": "Original contemporaneous regional reporting",
+                "outcome": "reviewed",
+                "actionMatch": "March 9 report discusses Monroe’s March 2 zoning-commission action alongside the same regional data-center dispute; checked for a specific explanation of Monroe’s reported pause.",
+                "provenance": "Supplemental source"
               }
             ],
-            "scopeNote": "Recovered and re-read the complete release at its updated /press/ address. It confirms the prior-week Monroe Township, Adams County vote. The quoted researcher’s concerns are framed across states and rural communities, followed by national consumption estimates; no Monroe-specific substantive explanation is identified. The separate Sprigg project and November township zoning initiatives remain excluded.",
-            "followUp": "Obtain the early-March Monroe trustee resolution or contemporaneous local testimony identifying the concerns behind this action.",
+            "scopeNote": "The new original report distinguishes Monroe’s zoning-commission resolution from Sprigg’s voluntary moratorium. Its detailed project and resource discussion concerns the Stuart/Buck Canyon site and regional organizing, and does not establish the rationale for Monroe’s separate reported moratorium. It therefore does not resolve the missing township instrument or justify transferring Sprigg’s concerns.",
+            "followUp": "Obtain Monroe’s own early-March minutes and moratorium resolution, distinguishing that instrument from its March 2 zoning-commission resolution and Sprigg’s separate pause.",
             "originalAssessments": [
               {
                 "topic": "environment",
@@ -13596,7 +13598,7 @@
             ],
             "previousReview": {
               "checkedAt": "2026-12-17",
-              "reviewBatch": "2026-12-17-08",
+              "reviewBatch": "2026-12-17-10",
               "outcome": "unresolved",
               "coverage": "Limited to the sources and passages listed below",
               "supportedIds": [],
@@ -13604,19 +13606,12 @@
               "sources": [
                 {
                   "url": "https://www.foodandwaterwatch.org/2026/03/09/monroe-township-oh-unanimously-passes-data-center-moratorium/",
-                  "type": "Original source",
+                  "type": "Original advocacy release",
                   "outcome": "reviewed"
-                },
-                {
-                  "url": "https://www.foodandwaterwatch.org/press/2026/03/09/monroe-township-oh-unanimously-passes-data-center-moratorium/",
-                  "type": "Contemporaneous advocacy release",
-                  "outcome": "reviewed",
-                  "provenance": "Supplemental source",
-                  "actionMatch": "March 9, 2026 release describes the early-March Monroe Township, Adams County vote."
                 }
               ],
-              "scopeNote": "The advocacy release confirms the Monroe Township, Adams County vote, but its water, energy and tax statements are regional or national advocacy context, not an identified local explanation of this action. The separate Sprigg Township project is excluded.",
-              "followUp": "Retrieve the early-March 2026 Monroe Township, Adams County resolution or contemporaneous trustee testimony. Do not conflate it with Monroe townships in New Jersey or later Ohio zoning ballot measures.",
+              "scopeNote": "Recovered and re-read the complete release at its updated /press/ address. It confirms the prior-week Monroe Township, Adams County vote. The quoted researcher’s concerns are framed across states and rural communities, followed by national consumption estimates; no Monroe-specific substantive explanation is identified. The separate Sprigg project and November township zoning initiatives remain excluded.",
+              "followUp": "Obtain the early-March Monroe trustee resolution or contemporaneous local testimony identifying the concerns behind this action.",
               "originalAssessments": [
                 {
                   "topic": "environment",
@@ -13624,9 +13619,40 @@
                 }
               ],
               "previousReview": {
-                "checkedAt": "2026-12-16",
-                "reviewBatch": "2026-12-16-07",
+                "checkedAt": "2026-12-17",
+                "reviewBatch": "2026-12-17-08",
                 "outcome": "unresolved",
+                "coverage": "Limited to the sources and passages listed below",
+                "supportedIds": [],
+                "findings": [],
+                "sources": [
+                  {
+                    "url": "https://www.foodandwaterwatch.org/2026/03/09/monroe-township-oh-unanimously-passes-data-center-moratorium/",
+                    "type": "Original source",
+                    "outcome": "reviewed"
+                  },
+                  {
+                    "url": "https://www.foodandwaterwatch.org/press/2026/03/09/monroe-township-oh-unanimously-passes-data-center-moratorium/",
+                    "type": "Contemporaneous advocacy release",
+                    "outcome": "reviewed",
+                    "provenance": "Supplemental source",
+                    "actionMatch": "March 9, 2026 release describes the early-March Monroe Township, Adams County vote."
+                  }
+                ],
+                "scopeNote": "The advocacy release confirms the Monroe Township, Adams County vote, but its water, energy and tax statements are regional or national advocacy context, not an identified local explanation of this action. The separate Sprigg Township project is excluded.",
+                "followUp": "Retrieve the early-March 2026 Monroe Township, Adams County resolution or contemporaneous trustee testimony. Do not conflate it with Monroe townships in New Jersey or later Ohio zoning ballot measures.",
+                "originalAssessments": [
+                  {
+                    "topic": "environment",
+                    "outcome": "unresolved"
+                  }
+                ],
+                "previousReview": {
+                  "checkedAt": "2026-12-16",
+                  "reviewBatch": "2026-12-16-07",
+                  "outcome": "unresolved",
+                  "unresolvedReason": "insufficient_topic_evidence"
+                },
                 "unresolvedReason": "insufficient_topic_evidence"
               },
               "unresolvedReason": "insufficient_topic_evidence"
@@ -15786,8 +15812,8 @@
     ]
   },
   "EVT_0624": {
-    "checkedAt": "2026-12-18",
-    "reviewBatch": "2026-12-18-14",
+    "checkedAt": "2026-12-21",
+    "reviewBatch": "2026-12-21-15",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -15795,63 +15821,42 @@
     "sources": [
       {
         "url": "http://www.pleasanttownship.com/2026-meeting-minutes.html",
-        "type": "Official 2026 meeting archive",
+        "type": "Official meeting archive",
         "outcome": "reviewed",
-        "actionMatch": "Searched the 21 retrievable meeting-highlight documents dated January 13 through November 24 for fuller context following Resolution 11; the separate June 9 link returned an empty response, and the December 8 listing provides a video link only.",
+        "actionMatch": "Rechecked the missing adoption/testimony records: no February 24, March 10 or April 14 video is linked; December 8 has a recording but no linked highlights.",
         "provenance": "Supplemental source"
       },
       {
-        "url": "https://nebula.wsimg.com/3079d88bfd19950795b063de654bf5ff?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-        "type": "Official March 10 meeting highlights",
+        "url": "http://www.pleasanttownship.com/resolutions.html",
+        "type": "Official resolutions index",
         "outcome": "reviewed",
-        "actionMatch": "First subsequent meeting highlights record a resident objecting to unspecified harm from a data center.",
-        "provenance": "Supplemental source"
-      },
-      {
-        "url": "https://nebula.wsimg.com/7ae421353f41544a998b222f3a665611?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-        "type": "Official April 14 meeting highlights",
-        "outcome": "reviewed",
-        "actionMatch": "Post-moratorium comments describe petition activity and a proposed size limit, without a specific impact rationale.",
-        "provenance": "Supplemental source"
-      },
-      {
-        "url": "https://nebula.wsimg.com/9edeca5199c28dab46afce84126a30ce?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-        "type": "Official April 28 meeting highlights",
-        "outcome": "reviewed",
-        "actionMatch": "Post-moratorium discussion mentions opposition to annexations and the data center, without explaining the connection or impacts.",
-        "provenance": "Supplemental source"
-      },
-      {
-        "url": "https://nebula.wsimg.com/43b300b6f3573835959f7f963b638142?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-        "type": "Official May 26 meeting highlights",
-        "outcome": "reviewed",
-        "actionMatch": "Resident objects to a data center; a separate roads complaint is not explicitly linked to it.",
-        "provenance": "Supplemental source"
-      },
-      {
-        "url": "https://nebula.wsimg.com/395cc40b366474cf3f71dd1d922ebe86?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-        "type": "Official June 23 meeting highlights",
-        "outcome": "reviewed",
-        "actionMatch": "Records an appointment to Grove City’s separate data-center task force, not the rationale for Pleasant’s February pause.",
+        "actionMatch": "The index still provides no full text for February 24 Resolution 11.",
         "provenance": "Supplemental source"
       },
       {
         "url": "https://nebula.wsimg.com/a02731e8c8a13f90bc2ead9b90108778?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-        "type": "Official archive link labeled June 9 highlights",
+        "type": "Official June 9 highlights link",
         "outcome": "source unavailable",
-        "actionMatch": "Checked twice as possible follow-up on Resolution 11; both requests returned HTTP 200 with an empty body.",
+        "actionMatch": "Retried the previously empty supporting-record lead on December 21; it again returned an empty body.",
+        "provenance": "Supplemental source"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=4rIkMwmz4EI",
+        "type": "Officially linked December 8 recording — automatic transcript",
+        "outcome": "reviewed",
+        "actionMatch": "Complete available transcript through 37:43 checked for later testimony explaining the February moratorium; no data-center discussion found.",
         "provenance": "Supplemental source"
       },
       {
         "url": "http://www.pleasanttownship.com/fiscal-officer.html",
-        "type": "Official fiscal-office page",
+        "type": "Official fiscal-office contact",
         "outcome": "reviewed",
-        "actionMatch": "Identifies the township fiscal office as the practical route to the missing February 24 resolution and supporting record.",
+        "actionMatch": "Identifies Paula Wilkins and the fiscal office’s published contact route for the missing Resolution 11 and supporting record.",
         "provenance": "Supplemental source"
       }
     ],
-    "scopeNote": "Searched the 21 retrievable meeting-highlight documents in the current 2026 archive and read the relevant March 10, April 14, April 28, May 26 and June 23 passages. March 10 mentions unspecified harm; April 14 describes petition activity; April 28 mentions annexation and data-center opposition without explaining the relationship. These references do not establish a specific topic for Resolution 11. Separate complaints about neighbor music, electricity aggregation and roads are not attributed to the data center. Later Grove City task-force participation does not supply Pleasant’s adoption rationale. The June 9 file returned an empty response twice and was not reviewed. The full resolution and substantive adoption testimony remain missing; the topic stays unresolved.",
-    "followUp": "Obtain the full February 24 Resolution 11 and its supporting staff material, submitted testimony or meeting record through Pleasant Township’s fiscal office. The public highlights do not supply the substance needed; the inaccessible June 9 highlights are an additional, narrower follow-up lead.",
+    "scopeNote": "Focused on the missing instrument and testimony. The resolutions index still exposes no Resolution 11 text, and the archive supplies no recording for the adoption meeting or the March 10 and April 14 comments identified previously. The June 9 document remains empty. Searched the complete available December 8 automatic transcript through 37:43; no data-center or moratorium discussion was found. Captions may omit speech, and no independent audio review is claimed. Verified the fiscal-office contact and prepared a targeted records request; it has not been sent. No new topic is supported.",
+    "followUp": "Send the prepared request to Pleasant Township, Franklin County’s fiscal office for the complete February 24 Resolution 11, exhibits and supporting material, plus retained testimony or recordings from February 10–March 10. Paula Wilkins is the listed fiscal officer. Request a working June 9 highlights copy separately. No request has been sent and no response has been received.",
     "originalAssessments": [
       {
         "topic": "general",
@@ -15860,7 +15865,7 @@
     ],
     "previousReview": {
       "checkedAt": "2026-12-18",
-      "reviewBatch": "2026-12-18-13",
+      "reviewBatch": "2026-12-18-14",
       "outcome": "unresolved",
       "coverage": "Limited to the sources and passages listed below",
       "supportedIds": [],
@@ -15870,33 +15875,61 @@
           "url": "http://www.pleasanttownship.com/2026-meeting-minutes.html",
           "type": "Official 2026 meeting archive",
           "outcome": "reviewed",
-          "actionMatch": "Archive identifies the February 24 adoption meeting and the next available recording, March 24.",
+          "actionMatch": "Searched the 21 retrievable meeting-highlight documents dated January 13 through November 24 for fuller context following Resolution 11; the separate June 9 link returned an empty response, and the December 8 listing provides a video link only.",
           "provenance": "Supplemental source"
         },
         {
-          "url": "https://www.youtube.com/watch?v=e5GvRHb_aJQ",
-          "type": "Township-linked meeting recording — automatic transcript",
+          "url": "https://nebula.wsimg.com/3079d88bfd19950795b063de654bf5ff?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+          "type": "Official March 10 meeting highlights",
           "outcome": "reviewed",
-          "actionMatch": "The township links this as its March 24 trustee meeting, checked for a fuller explanation following the February 24 moratorium.",
+          "actionMatch": "First subsequent meeting highlights record a resident objecting to unspecified harm from a data center.",
           "provenance": "Supplemental source"
         },
         {
-          "url": "http://www.pleasanttownship.com/resolutions.html",
-          "type": "Official resolutions page",
+          "url": "https://nebula.wsimg.com/7ae421353f41544a998b222f3a665611?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+          "type": "Official April 14 meeting highlights",
           "outcome": "reviewed",
-          "actionMatch": "Checked for the full text of Pleasant Township Resolution 11.",
+          "actionMatch": "Post-moratorium comments describe petition activity and a proposed size limit, without a specific impact rationale.",
           "provenance": "Supplemental source"
         },
         {
-          "url": "https://grovecityohio.new.swagit.com/videos/384779",
-          "type": "Official Grove City meeting transcript",
+          "url": "https://nebula.wsimg.com/9edeca5199c28dab46afce84126a30ce?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+          "type": "Official April 28 meeting highlights",
           "outcome": "reviewed",
-          "actionMatch": "May 4 testimony explicitly mentions Pleasant’s February 24 pause, but requests a separate Grove City moratorium.",
+          "actionMatch": "Post-moratorium discussion mentions opposition to annexations and the data center, without explaining the connection or impacts.",
+          "provenance": "Supplemental source"
+        },
+        {
+          "url": "https://nebula.wsimg.com/43b300b6f3573835959f7f963b638142?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+          "type": "Official May 26 meeting highlights",
+          "outcome": "reviewed",
+          "actionMatch": "Resident objects to a data center; a separate roads complaint is not explicitly linked to it.",
+          "provenance": "Supplemental source"
+        },
+        {
+          "url": "https://nebula.wsimg.com/395cc40b366474cf3f71dd1d922ebe86?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+          "type": "Official June 23 meeting highlights",
+          "outcome": "reviewed",
+          "actionMatch": "Records an appointment to Grove City’s separate data-center task force, not the rationale for Pleasant’s February pause.",
+          "provenance": "Supplemental source"
+        },
+        {
+          "url": "https://nebula.wsimg.com/a02731e8c8a13f90bc2ead9b90108778?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+          "type": "Official archive link labeled June 9 highlights",
+          "outcome": "source unavailable",
+          "actionMatch": "Checked twice as possible follow-up on Resolution 11; both requests returned HTTP 200 with an empty body.",
+          "provenance": "Supplemental source"
+        },
+        {
+          "url": "http://www.pleasanttownship.com/fiscal-officer.html",
+          "type": "Official fiscal-office page",
+          "outcome": "reviewed",
+          "actionMatch": "Identifies the township fiscal office as the practical route to the missing February 24 resolution and supporting record.",
           "provenance": "Supplemental source"
         }
       ],
-      "scopeNote": "Retrieved and searched the complete March 24 automatic transcript (23:52); it contains no data-center or moratorium discussion. The current township archive still lists no February 24 recording, and its resolutions page exposes no Resolution 11 text. Read the May 4 Grove City testimony mentioning Pleasant’s pause: its agricultural-land, aquifer and annexation objections seek action from Grove City and do not establish Pleasant’s adoption rationale. These new checks leave the topic unresolved.",
-      "followUp": "Obtain the full February 24 Resolution 11, any accompanying staff material, or the substance of testimony recorded by the Pleasant Township fiscal office. The March 24 recording and neighboring-city testimony do not close this gap.",
+      "scopeNote": "Searched the 21 retrievable meeting-highlight documents in the current 2026 archive and read the relevant March 10, April 14, April 28, May 26 and June 23 passages. March 10 mentions unspecified harm; April 14 describes petition activity; April 28 mentions annexation and data-center opposition without explaining the relationship. These references do not establish a specific topic for Resolution 11. Separate complaints about neighbor music, electricity aggregation and roads are not attributed to the data center. Later Grove City task-force participation does not supply Pleasant’s adoption rationale. The June 9 file returned an empty response twice and was not reviewed. The full resolution and substantive adoption testimony remain missing; the topic stays unresolved.",
+      "followUp": "Obtain the full February 24 Resolution 11 and its supporting staff material, submitted testimony or meeting record through Pleasant Township’s fiscal office. The public highlights do not supply the substance needed; the inaccessible June 9 highlights are an additional, narrower follow-up lead.",
       "originalAssessments": [
         {
           "topic": "general",
@@ -15904,29 +15937,44 @@
         }
       ],
       "previousReview": {
-        "checkedAt": "2026-12-17",
-        "reviewBatch": "2026-12-17-12",
+        "checkedAt": "2026-12-18",
+        "reviewBatch": "2026-12-18-13",
         "outcome": "unresolved",
         "coverage": "Limited to the sources and passages listed below",
         "supportedIds": [],
         "findings": [],
         "sources": [
           {
-            "url": "https://www.aol.com/articles/jackson-township-imposes-moratorium-data-170922000.html",
-            "type": "Original Columbus Dispatch report syndicated by AOL",
+            "url": "http://www.pleasanttownship.com/2026-meeting-minutes.html",
+            "type": "Official 2026 meeting archive",
             "outcome": "reviewed",
-            "actionMatch": "May 13 reporting explicitly refers to Pleasant Township’s earlier pause while reporting the separate Jackson Township vote.",
+            "actionMatch": "Archive identifies the February 24 adoption meeting and the next available recording, March 24.",
             "provenance": "Supplemental source"
           },
           {
-            "url": "https://register.calyxos.ai/e/oh-pleasant-township-franklin-res-11-2026-moratorium/",
-            "type": "Secondary action register",
+            "url": "https://www.youtube.com/watch?v=e5GvRHb_aJQ",
+            "type": "Township-linked meeting recording — automatic transcript",
             "outcome": "reviewed",
-            "actionMatch": "Entry identifies Pleasant Township Resolution 11 and points back to the February 24 highlights."
+            "actionMatch": "The township links this as its March 24 trustee meeting, checked for a fuller explanation following the February 24 moratorium.",
+            "provenance": "Supplemental source"
+          },
+          {
+            "url": "http://www.pleasanttownship.com/resolutions.html",
+            "type": "Official resolutions page",
+            "outcome": "reviewed",
+            "actionMatch": "Checked for the full text of Pleasant Township Resolution 11.",
+            "provenance": "Supplemental source"
+          },
+          {
+            "url": "https://grovecityohio.new.swagit.com/videos/384779",
+            "type": "Official Grove City meeting transcript",
+            "outcome": "reviewed",
+            "actionMatch": "May 4 testimony explicitly mentions Pleasant’s February 24 pause, but requests a separate Grove City moratorium.",
+            "provenance": "Supplemental source"
           }
         ],
-        "scopeNote": "Read the full May 13 syndicated report while pursuing the Dispatch attribution and standalone Resolution 11. It confirms a separate Jackson Township action and mentions Pleasant’s earlier pause, but supplies no specific Pleasant rationale. The register still points to the short township highlights already reviewed. Nearby Rensch Road project opposition is not automatically evidence for Pleasant’s February action; no new topic is supported.",
-        "followUp": "The remaining gap is the full February 24 Resolution 11 or action-matched township testimony. The posted highlights and no-video archive were checked in the preceding review; further repetition of those sources will not resolve this record.",
+        "scopeNote": "Retrieved and searched the complete March 24 automatic transcript (23:52); it contains no data-center or moratorium discussion. The current township archive still lists no February 24 recording, and its resolutions page exposes no Resolution 11 text. Read the May 4 Grove City testimony mentioning Pleasant’s pause: its agricultural-land, aquifer and annexation objections seek action from Grove City and do not establish Pleasant’s adoption rationale. These new checks leave the topic unresolved.",
+        "followUp": "Obtain the full February 24 Resolution 11, any accompanying staff material, or the substance of testimony recorded by the Pleasant Township fiscal office. The March 24 recording and neighboring-city testimony do not close this gap.",
         "originalAssessments": [
           {
             "topic": "general",
@@ -15935,43 +15983,28 @@
         ],
         "previousReview": {
           "checkedAt": "2026-12-17",
-          "reviewBatch": "2026-12-17-11",
+          "reviewBatch": "2026-12-17-12",
           "outcome": "unresolved",
           "coverage": "Limited to the sources and passages listed below",
           "supportedIds": [],
           "findings": [],
           "sources": [
             {
-              "url": "http://www.pleasanttownship.com/2026-meeting-minutes.html",
-              "type": "Official township meeting archive",
+              "url": "https://www.aol.com/articles/jackson-township-imposes-moratorium-data-170922000.html",
+              "type": "Original Columbus Dispatch report syndicated by AOL",
               "outcome": "reviewed",
-              "actionMatch": "The archive lists the February 24 Resolution 11 meeting and the preceding January 13 and February 10 meetings.",
+              "actionMatch": "May 13 reporting explicitly refers to Pleasant Township’s earlier pause while reporting the separate Jackson Township vote.",
               "provenance": "Supplemental source"
             },
             {
-              "url": "https://nebula.wsimg.com/1c12118f970b1854777e0bef1110f216?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-              "type": "Original February 10 meeting highlights",
+              "url": "https://register.calyxos.ai/e/oh-pleasant-township-franklin-res-11-2026-moratorium/",
+              "type": "Secondary action register",
               "outcome": "reviewed",
-              "actionMatch": "The preceding trustee meeting discusses the nearby annexation proposal before the February 24 pause.",
-              "provenance": "Supplemental source"
-            },
-            {
-              "url": "https://nebula.wsimg.com/6b7d2e28401e21a0288a764d3901b5ee?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
-              "type": "Original January 13 meeting highlights",
-              "outcome": "reviewed",
-              "actionMatch": "Earlier trustee meeting checked for the origin of Resolution 11.",
-              "provenance": "Supplemental source"
-            },
-            {
-              "url": "http://www.pleasanttownship.com/resolutions.html",
-              "type": "Official resolutions page",
-              "outcome": "reviewed",
-              "actionMatch": "Searched for the standalone Resolution 11.",
-              "provenance": "Supplemental source"
+              "actionMatch": "Entry identifies Pleasant Township Resolution 11 and points back to the February 24 highlights."
             }
           ],
-          "scopeNote": "Read the preceding January 13 and February 10 highlights and the current resolution index. February 10 notes visitors discussing a possible Grove City annexation on Rench Road, without recording particular impacts or tying them to Resolution 11. The index does not publish Resolution 11, and the meeting archive states no video is available for February 24. This adds original-source checks but does not establish a specific topic.",
-          "followUp": "Obtain the standalone February 24 Resolution 11 or fuller township testimony. The published highlights and archive have been exhausted for this action.",
+          "scopeNote": "Read the full May 13 syndicated report while pursuing the Dispatch attribution and standalone Resolution 11. It confirms a separate Jackson Township action and mentions Pleasant’s earlier pause, but supplies no specific Pleasant rationale. The register still points to the short township highlights already reviewed. Nearby Rensch Road project opposition is not automatically evidence for Pleasant’s February action; no new topic is supported.",
+          "followUp": "The remaining gap is the full February 24 Resolution 11 or action-matched township testimony. The posted highlights and no-video archive were checked in the preceding review; further repetition of those sources will not resolve this record.",
           "originalAssessments": [
             {
               "topic": "general",
@@ -15980,30 +16013,43 @@
           ],
           "previousReview": {
             "checkedAt": "2026-12-17",
-            "reviewBatch": "2026-12-17-10",
+            "reviewBatch": "2026-12-17-11",
             "outcome": "unresolved",
             "coverage": "Limited to the sources and passages listed below",
             "supportedIds": [],
             "findings": [],
             "sources": [
               {
-                "url": "https://register.calyxos.ai/e/oh-pleasant-township-franklin-res-11-2026-moratorium/",
-                "type": "Action register referencing township meeting highlights",
-                "outcome": "reviewed"
+                "url": "http://www.pleasanttownship.com/2026-meeting-minutes.html",
+                "type": "Official township meeting archive",
+                "outcome": "reviewed",
+                "actionMatch": "The archive lists the February 24 Resolution 11 meeting and the preceding January 13 and February 10 meetings.",
+                "provenance": "Supplemental source"
               },
               {
-                "url": "https://www.wosu.org/politics-government/2026-10-29/grove-citys-issue-28-seeks-to-prevent-development-of-large-scale-data-centers",
-                "type": "Original report on later Grove City ballot issue",
-                "outcome": "different action"
+                "url": "https://nebula.wsimg.com/1c12118f970b1854777e0bef1110f216?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+                "type": "Original February 10 meeting highlights",
+                "outcome": "reviewed",
+                "actionMatch": "The preceding trustee meeting discusses the nearby annexation proposal before the February 24 pause.",
+                "provenance": "Supplemental source"
               },
               {
-                "url": "https://www.statenews.org/section/the-ohio-newsroom/2026-02-26/ohio-towns-are-pushing-back-against-data-centers-to-varying-degrees-of-success",
-                "type": "Original statewide reporting",
-                "outcome": "no relevant evidence"
+                "url": "https://nebula.wsimg.com/6b7d2e28401e21a0288a764d3901b5ee?AccessKeyId=C1DC39A76FA90B8CAC94&disposition=0&alloworigin=1",
+                "type": "Original January 13 meeting highlights",
+                "outcome": "reviewed",
+                "actionMatch": "Earlier trustee meeting checked for the origin of Resolution 11.",
+                "provenance": "Supplemental source"
+              },
+              {
+                "url": "http://www.pleasanttownship.com/resolutions.html",
+                "type": "Official resolutions page",
+                "outcome": "reviewed",
+                "actionMatch": "Searched for the standalone Resolution 11.",
+                "provenance": "Supplemental source"
               }
             ],
-            "scopeNote": "Rechecked all original links and pursued the township resolution and local campaign timeline. The available account still points to February 24 highlights that name Resolution 11 without a specific rationale. A May Grove City annexation discussion refers back to Pleasant’s pause but concerns a different city action, so its land, water and participation statements are not transferred.",
-            "followUp": "Obtain the complete February 24 Resolution 11 or contemporaneous Pleasant Township testimony explaining the pause.",
+            "scopeNote": "Read the preceding January 13 and February 10 highlights and the current resolution index. February 10 notes visitors discussing a possible Grove City annexation on Rench Road, without recording particular impacts or tying them to Resolution 11. The index does not publish Resolution 11, and the meeting archive states no video is available for February 24. This adds original-source checks but does not establish a specific topic.",
+            "followUp": "Obtain the standalone February 24 Resolution 11 or fuller township testimony. The published highlights and archive have been exhausted for this action.",
             "originalAssessments": [
               {
                 "topic": "general",
@@ -16012,43 +16058,77 @@
             ],
             "previousReview": {
               "checkedAt": "2026-12-17",
-              "reviewBatch": "2026-12-17-08",
+              "reviewBatch": "2026-12-17-10",
               "outcome": "unresolved",
               "coverage": "Limited to the sources and passages listed below",
               "supportedIds": [],
               "findings": [],
               "sources": [
                 {
-                  "url": "https://nebula.wsimg.com/a59ed3b68aaf704bea4196faa7da3569?AccessKeyId=C1DC39A76FA90B8CAC94&alloworigin=1&disposition=0",
-                  "type": "Township meeting highlights (Word document linked from action register)",
-                  "outcome": "reviewed",
-                  "provenance": "Supplemental source",
-                  "actionMatch": "Document is headed February 24, 2026 and lists Resolution 11 to pause data-center building in Pleasant Township."
-                },
-                {
-                  "url": "https://www.wosu.org/politics-government/2026-10-29/grove-citys-issue-28-seeks-to-prevent-development-of-large-scale-data-centers",
-                  "type": "Original reporting about a later Grove City ballot issue",
-                  "outcome": "different action"
-                },
-                {
                   "url": "https://register.calyxos.ai/e/oh-pleasant-township-franklin-res-11-2026-moratorium/",
-                  "type": "Action register and link to meeting document",
+                  "type": "Action register referencing township meeting highlights",
                   "outcome": "reviewed"
                 },
                 {
+                  "url": "https://www.wosu.org/politics-government/2026-10-29/grove-citys-issue-28-seeks-to-prevent-development-of-large-scale-data-centers",
+                  "type": "Original report on later Grove City ballot issue",
+                  "outcome": "different action"
+                },
+                {
                   "url": "https://www.statenews.org/section/the-ohio-newsroom/2026-02-26/ohio-towns-are-pushing-back-against-data-centers-to-varying-degrees-of-success",
-                  "type": "Statewide public-media reporting",
+                  "type": "Original statewide reporting",
                   "outcome": "no relevant evidence"
                 }
               ],
-              "scopeNote": "The meeting highlights list Resolution 11 and a resident seeking support against annexation and data centers, but do not explain a specific substantive concern. Later Rensch/Grove City opposition and statewide resource concerns are not transferred to this February township action.",
-              "followUp": "Obtain the full Resolution 11 text or contemporaneous township discussion explaining the pause; match any annexation concern specifically to this action.",
+              "scopeNote": "Rechecked all original links and pursued the township resolution and local campaign timeline. The available account still points to February 24 highlights that name Resolution 11 without a specific rationale. A May Grove City annexation discussion refers back to Pleasant’s pause but concerns a different city action, so its land, water and participation statements are not transferred.",
+              "followUp": "Obtain the complete February 24 Resolution 11 or contemporaneous Pleasant Township testimony explaining the pause.",
               "originalAssessments": [
                 {
                   "topic": "general",
                   "outcome": "unresolved"
                 }
               ],
+              "previousReview": {
+                "checkedAt": "2026-12-17",
+                "reviewBatch": "2026-12-17-08",
+                "outcome": "unresolved",
+                "coverage": "Limited to the sources and passages listed below",
+                "supportedIds": [],
+                "findings": [],
+                "sources": [
+                  {
+                    "url": "https://nebula.wsimg.com/a59ed3b68aaf704bea4196faa7da3569?AccessKeyId=C1DC39A76FA90B8CAC94&alloworigin=1&disposition=0",
+                    "type": "Township meeting highlights (Word document linked from action register)",
+                    "outcome": "reviewed",
+                    "provenance": "Supplemental source",
+                    "actionMatch": "Document is headed February 24, 2026 and lists Resolution 11 to pause data-center building in Pleasant Township."
+                  },
+                  {
+                    "url": "https://www.wosu.org/politics-government/2026-10-29/grove-citys-issue-28-seeks-to-prevent-development-of-large-scale-data-centers",
+                    "type": "Original reporting about a later Grove City ballot issue",
+                    "outcome": "different action"
+                  },
+                  {
+                    "url": "https://register.calyxos.ai/e/oh-pleasant-township-franklin-res-11-2026-moratorium/",
+                    "type": "Action register and link to meeting document",
+                    "outcome": "reviewed"
+                  },
+                  {
+                    "url": "https://www.statenews.org/section/the-ohio-newsroom/2026-02-26/ohio-towns-are-pushing-back-against-data-centers-to-varying-degrees-of-success",
+                    "type": "Statewide public-media reporting",
+                    "outcome": "no relevant evidence"
+                  }
+                ],
+                "scopeNote": "The meeting highlights list Resolution 11 and a resident seeking support against annexation and data centers, but do not explain a specific substantive concern. Later Rensch/Grove City opposition and statewide resource concerns are not transferred to this February township action.",
+                "followUp": "Obtain the full Resolution 11 text or contemporaneous township discussion explaining the pause; match any annexation concern specifically to this action.",
+                "originalAssessments": [
+                  {
+                    "topic": "general",
+                    "outcome": "unresolved"
+                  }
+                ],
+                "unresolvedReason": "insufficient_topic_evidence"
+              },
               "unresolvedReason": "insufficient_topic_evidence"
             },
             "unresolvedReason": "insufficient_topic_evidence"
@@ -17514,8 +17594,8 @@
     }
   },
   "EVT_0642": {
-    "checkedAt": "2026-12-18",
-    "reviewBatch": "2026-12-18-14",
+    "checkedAt": "2026-12-21",
+    "reviewBatch": "2026-12-21-15",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
@@ -17525,53 +17605,25 @@
         "url": "https://www.wash-twp-stark-oh.us/minutes",
         "type": "Official township minutes",
         "outcome": "reviewed",
-        "actionMatch": "Rechecked the April 6 adoption entry and later posted entries for its promised data-center zoning work."
+        "actionMatch": "Current archive through December 7 still records only unspecified visitor questions and a planned zoning section for the April 6 pause."
       },
       {
-        "url": "https://rpc.starkcountyohio.gov/government/agendas_minutes/stark_county_regional_planning_commission_%28scrpc%29.php",
-        "type": "Official Stark County planning archive",
+        "url": "https://www.wash-twp-stark-oh.us/trustees",
+        "type": "Official trustees and fiscal-office page",
         "outcome": "reviewed",
-        "actionMatch": "New documentary route: searched all 24 posted 2026 agendas and minutes, including attached staff reviews, for the township’s proposed data-center code section.",
+        "actionMatch": "Lists Jimmy Jones as deputy fiscal officer, providing a current route to the April 6 adoption record.",
         "provenance": "Supplemental source"
       },
       {
-        "url": "https://rpc.starkcountyohio.gov/Regional%20Planning%20Commission/Resources/Agendas%20and%20Minutes/Stark%20County%20Regional%20Planning%20Commission%20%28SCRPC%29/2026/Minutes/4-2026%20RPC%20Minutes.pdf?t=202607241040550",
-        "type": "Official April 7 county planning minutes",
+        "url": "https://www.wash-twp-stark-oh.us/contact",
+        "type": "Official administration contact page",
         "outcome": "reviewed",
-        "actionMatch": "First county planning meeting after Washington’s April 6 moratorium; checked for related zoning work.",
-        "provenance": "Supplemental source"
-      },
-      {
-        "url": "https://rpc.starkcountyohio.gov/Regional%20Planning%20Commission/Resources/Agendas%20and%20Minutes/Stark%20County%20Regional%20Planning%20Commission%20%28SCRPC%29/2026/Minutes/5-2026%20RPC%20Minutes.pdf?t=202607241051520",
-        "type": "Official May 5 county planning minutes",
-        "outcome": "reviewed",
-        "actionMatch": "Checked for follow-up on the promised data-center zoning section.",
-        "provenance": "Supplemental source"
-      },
-      {
-        "url": "https://rpc.starkcountyohio.gov/Regional%20Planning%20Commission/Resources/Agendas%20and%20Minutes/Stark%20County%20Regional%20Planning%20Commission%20%28SCRPC%29/2026/Minutes/6-2026%20RPC%20Minutes.pdf?t=202607241059010",
-        "type": "Official June 9 county planning minutes",
-        "outcome": "reviewed",
-        "actionMatch": "Checked for follow-up on the promised data-center zoning section.",
-        "provenance": "Supplemental source"
-      },
-      {
-        "url": "https://rpc.starkcountyohio.gov/Regional%20Planning%20Commission/Resources/Agendas%20and%20Minutes/Stark%20County%20Regional%20Planning%20Commission%20%28SCRPC%29/2026/Minutes/10-2026%20RPC%20Minutes.pdf?t=202611041448480",
-        "type": "Official October 6 county planning minutes",
-        "outcome": "reviewed",
-        "actionMatch": "Latest minutes linked in the current archive; checked for Washington data-center policy discussion.",
-        "provenance": "Supplemental source"
-      },
-      {
-        "url": "https://rpc.starkcountyohio.gov/Regional%20Planning%20Commission/Resources/Agendas%20and%20Minutes/Stark%20County%20Regional%20Planning%20Commission%20%28SCRPC%29/2026/Agenda/12-2026%20RPC%20Agenda.pdf?t=202612080819320",
-        "type": "Official December 8 county planning agenda and staff reviews",
-        "outcome": "reviewed",
-        "actionMatch": "Latest posted agenda checked for Washington data-center zoning work.",
+        "actionMatch": "Provides the township office telephone, address and contact form for routing the records request.",
         "provenance": "Supplemental source"
       }
     ],
-    "scopeNote": "Pursued the Stark County planning archive as a new route beyond the township’s older posted zoning code. Searched all 24 linked 2026 agendas and minutes, including staff-review attachments: agendas through December 8 and minutes through October 6, with the July special meeting included. Extracted text was present on every page; searches for data centers, moratoria and Washington found no relevant material. The township minutes still offer only unspecified visitor questions and an intended code section. Absence from these posted county documents does not prove no amendment or other evidence exists. No specific topic is established, and the April 9 original newspaper report remains an access-limited lead preserved in the previous review.",
-    "followUp": "Obtain the full April 6 resolution, supporting rationale and the substance of the visitor discussion from Washington Township, Stark County’s records office. Request the proposed data-center section and any referral or staff review from the township zoning department or county planning office; the posted county archive does not supply it.",
+    "scopeNote": "Rechecked the local adoption record and focused on the custodian route. The public minutes through December 7 still do not reproduce the April 6 visitor questions or a detailed rationale, and no complete April 6 instrument or accompanying testimony was obtained. The official trustees page identifies Jimmy Jones as deputy fiscal officer; the administration contact page provides an office route. Prepared a request for the full resolution, retained visitor testimony and the proposed zoning-section file. It has not been sent. These contact checks are not topic evidence, so the record remains unresolved.",
+    "followUp": "Route the prepared request through Washington Township, Stark County’s administration office to its fiscal office and zoning department. Obtain the April 6 resolution and attachments, retained testimony/recording, and the proposed data-center code section plus related staff/referral material. No request has been sent and no response has been received.",
     "originalAssessments": [
       {
         "topic": "general",
@@ -17580,7 +17632,7 @@
     ],
     "previousReview": {
       "checkedAt": "2026-12-18",
-      "reviewBatch": "2026-12-18-13",
+      "reviewBatch": "2026-12-18-14",
       "outcome": "unresolved",
       "coverage": "Limited to the sources and passages listed below",
       "supportedIds": [],
@@ -17588,34 +17640,55 @@
       "sources": [
         {
           "url": "https://www.wash-twp-stark-oh.us/minutes",
-          "type": "Official trustee minutes",
+          "type": "Official township minutes",
           "outcome": "reviewed",
-          "actionMatch": "April 6 entry records the same twelve-month pause; later entries were checked for the promised data-center zoning work."
+          "actionMatch": "Rechecked the April 6 adoption entry and later posted entries for its promised data-center zoning work."
         },
         {
-          "url": "https://www.wash-twp-stark-oh.us/zoning-department",
-          "type": "Official zoning department page",
+          "url": "https://rpc.starkcountyohio.gov/government/agendas_minutes/stark_county_regional_planning_commission_%28scrpc%29.php",
+          "type": "Official Stark County planning archive",
           "outcome": "reviewed",
-          "actionMatch": "Checked for the new data-center section contemplated by the April 6 resolution.",
+          "actionMatch": "New documentary route: searched all 24 posted 2026 agendas and minutes, including attached staff reviews, for the township’s proposed data-center code section.",
           "provenance": "Supplemental source"
         },
         {
-          "url": "https://www.wash-twp-stark-oh.us/_files/ugd/b1d953_d7b1beb522f44578815c6a5c52b430ea.doc?dn=Zoning+Resolution+adopted+8-4-2020++article+1+through+Article+XV.doc",
-          "type": "Official linked zoning resolution",
+          "url": "https://rpc.starkcountyohio.gov/Regional%20Planning%20Commission/Resources/Agendas%20and%20Minutes/Stark%20County%20Regional%20Planning%20Commission%20%28SCRPC%29/2026/Minutes/4-2026%20RPC%20Minutes.pdf?t=202607241040550",
+          "type": "Official April 7 county planning minutes",
           "outcome": "reviewed",
-          "actionMatch": "The zoning page’s linked document is labeled adopted August 4, 2020, and was checked for later data-center additions.",
+          "actionMatch": "First county planning meeting after Washington’s April 6 moratorium; checked for related zoning work.",
           "provenance": "Supplemental source"
         },
         {
-          "url": "https://www.cantonrep.com/story/news/local/2026/04/09/washington-twp-trustees-place-moratorium-on-data-centers/89497033007/",
-          "type": "Original meeting report",
-          "outcome": "source unavailable",
-          "actionMatch": "April 9 report identifies the same Washington Township pause; full article access returned Payment Required.",
+          "url": "https://rpc.starkcountyohio.gov/Regional%20Planning%20Commission/Resources/Agendas%20and%20Minutes/Stark%20County%20Regional%20Planning%20Commission%20%28SCRPC%29/2026/Minutes/5-2026%20RPC%20Minutes.pdf?t=202607241051520",
+          "type": "Official May 5 county planning minutes",
+          "outcome": "reviewed",
+          "actionMatch": "Checked for follow-up on the promised data-center zoning section.",
+          "provenance": "Supplemental source"
+        },
+        {
+          "url": "https://rpc.starkcountyohio.gov/Regional%20Planning%20Commission/Resources/Agendas%20and%20Minutes/Stark%20County%20Regional%20Planning%20Commission%20%28SCRPC%29/2026/Minutes/6-2026%20RPC%20Minutes.pdf?t=202607241059010",
+          "type": "Official June 9 county planning minutes",
+          "outcome": "reviewed",
+          "actionMatch": "Checked for follow-up on the promised data-center zoning section.",
+          "provenance": "Supplemental source"
+        },
+        {
+          "url": "https://rpc.starkcountyohio.gov/Regional%20Planning%20Commission/Resources/Agendas%20and%20Minutes/Stark%20County%20Regional%20Planning%20Commission%20%28SCRPC%29/2026/Minutes/10-2026%20RPC%20Minutes.pdf?t=202611041448480",
+          "type": "Official October 6 county planning minutes",
+          "outcome": "reviewed",
+          "actionMatch": "Latest minutes linked in the current archive; checked for Washington data-center policy discussion.",
+          "provenance": "Supplemental source"
+        },
+        {
+          "url": "https://rpc.starkcountyohio.gov/Regional%20Planning%20Commission/Resources/Agendas%20and%20Minutes/Stark%20County%20Regional%20Planning%20Commission%20%28SCRPC%29/2026/Agenda/12-2026%20RPC%20Agenda.pdf?t=202612080819320",
+          "type": "Official December 8 county planning agenda and staff reviews",
+          "outcome": "reviewed",
+          "actionMatch": "Latest posted agenda checked for Washington data-center zoning work.",
           "provenance": "Supplemental source"
         }
       ],
-      "scopeNote": "Checked the zoning department’s linked code as a new route to the promised data-center section. Its filename identifies the August 4, 2020 adoption; a full-text search found no data-center or moratorium provision. The current minutes still supply only unspecified visitor questions and a planned code section; later entries add no specific rationale. The original April 9 article remains behind an access requirement. The older posted code is not evidence that no subsequent amendment exists, and findings from other Washington Townships are excluded.",
-      "followUp": "Obtain the full April 6 resolution, any attached rationale, and the substance of the visitor discussion from the Washington Township records office. Request any resulting data-center zoning material from the Stark County township’s zoning department; the currently linked older code does not resolve the topic.",
+      "scopeNote": "Pursued the Stark County planning archive as a new route beyond the township’s older posted zoning code. Searched all 24 linked 2026 agendas and minutes, including staff-review attachments: agendas through December 8 and minutes through October 6, with the July special meeting included. Extracted text was present on every page; searches for data centers, moratoria and Washington found no relevant material. The township minutes still offer only unspecified visitor questions and an intended code section. Absence from these posted county documents does not prove no amendment or other evidence exists. No specific topic is established, and the April 9 original newspaper report remains an access-limited lead preserved in the previous review.",
+      "followUp": "Obtain the full April 6 resolution, supporting rationale and the substance of the visitor discussion from Washington Township, Stark County’s records office. Request the proposed data-center section and any referral or staff review from the township zoning department or county planning office; the posted county archive does not supply it.",
       "originalAssessments": [
         {
           "topic": "general",
@@ -17623,8 +17696,8 @@
         }
       ],
       "previousReview": {
-        "checkedAt": "2026-12-17",
-        "reviewBatch": "2026-12-17-12",
+        "checkedAt": "2026-12-18",
+        "reviewBatch": "2026-12-18-13",
         "outcome": "unresolved",
         "coverage": "Limited to the sources and passages listed below",
         "supportedIds": [],
@@ -17634,25 +17707,32 @@
             "url": "https://www.wash-twp-stark-oh.us/minutes",
             "type": "Official trustee minutes",
             "outcome": "reviewed",
-            "actionMatch": "The April 6 entry records the same twelve-month data-center pause; adjacent meetings were checked for supporting discussion."
+            "actionMatch": "April 6 entry records the same twelve-month pause; later entries were checked for the promised data-center zoning work."
           },
           {
-            "url": "https://www.wash-twp-stark-oh.us/",
-            "type": "Official township website and notices",
+            "url": "https://www.wash-twp-stark-oh.us/zoning-department",
+            "type": "Official zoning department page",
             "outcome": "reviewed",
-            "actionMatch": "Checked the township’s public navigation and notices for a fuller resolution or recording.",
+            "actionMatch": "Checked for the new data-center section contemplated by the April 6 resolution.",
+            "provenance": "Supplemental source"
+          },
+          {
+            "url": "https://www.wash-twp-stark-oh.us/_files/ugd/b1d953_d7b1beb522f44578815c6a5c52b430ea.doc?dn=Zoning+Resolution+adopted+8-4-2020++article+1+through+Article+XV.doc",
+            "type": "Official linked zoning resolution",
+            "outcome": "reviewed",
+            "actionMatch": "The zoning page’s linked document is labeled adopted August 4, 2020, and was checked for later data-center additions.",
             "provenance": "Supplemental source"
           },
           {
             "url": "https://www.cantonrep.com/story/news/local/2026/04/09/washington-twp-trustees-place-moratorium-on-data-centers/89497033007/",
             "type": "Original meeting report",
             "outcome": "source unavailable",
-            "actionMatch": "April 9 report identifies the same Washington Township pause; article retrieval failed.",
+            "actionMatch": "April 9 report identifies the same Washington Township pause; full article access returned Payment Required.",
             "provenance": "Supplemental source"
           }
         ],
-        "scopeNote": "Searched the current minutes archive and read the March and April entries. April 6 still records only unspecified visitor questions, a twelve-month pause and a planned code section. The adjacent entries add no substantive data-center rationale, and the public website does not expose a fuller resolution or recording. The clean article URL also remained inaccessible. Unrelated fire, utility and road matters in these minutes are excluded.",
-        "followUp": "Obtain the full April 6 resolution or the substance of the visitor discussion from the township; the posted minutes do not identify a specific topic.",
+        "scopeNote": "Checked the zoning department’s linked code as a new route to the promised data-center section. Its filename identifies the August 4, 2020 adoption; a full-text search found no data-center or moratorium provision. The current minutes still supply only unspecified visitor questions and a planned code section; later entries add no specific rationale. The original April 9 article remains behind an access requirement. The older posted code is not evidence that no subsequent amendment exists, and findings from other Washington Townships are excluded.",
+        "followUp": "Obtain the full April 6 resolution, any attached rationale, and the substance of the visitor discussion from the Washington Township records office. Request any resulting data-center zoning material from the Stark County township’s zoning department; the currently linked older code does not resolve the topic.",
         "originalAssessments": [
           {
             "topic": "general",
@@ -17661,7 +17741,7 @@
         ],
         "previousReview": {
           "checkedAt": "2026-12-17",
-          "reviewBatch": "2026-12-17-11",
+          "reviewBatch": "2026-12-17-12",
           "outcome": "unresolved",
           "coverage": "Limited to the sources and passages listed below",
           "supportedIds": [],
@@ -17670,11 +17750,26 @@
             {
               "url": "https://www.wash-twp-stark-oh.us/minutes",
               "type": "Official trustee minutes",
-              "outcome": "reviewed"
+              "outcome": "reviewed",
+              "actionMatch": "The April 6 entry records the same twelve-month data-center pause; adjacent meetings were checked for supporting discussion."
+            },
+            {
+              "url": "https://www.wash-twp-stark-oh.us/",
+              "type": "Official township website and notices",
+              "outcome": "reviewed",
+              "actionMatch": "Checked the township’s public navigation and notices for a fuller resolution or recording.",
+              "provenance": "Supplemental source"
+            },
+            {
+              "url": "https://www.cantonrep.com/story/news/local/2026/04/09/washington-twp-trustees-place-moratorium-on-data-centers/89497033007/",
+              "type": "Original meeting report",
+              "outcome": "source unavailable",
+              "actionMatch": "April 9 report identifies the same Washington Township pause; article retrieval failed.",
+              "provenance": "Supplemental source"
             }
           ],
-          "scopeNote": "Rechecked the original April 6 entry and searched for a fuller resolution, recording and contemporaneous report. The minutes record residents asking questions and trustees adopting a twelve-month pause to develop zoning provisions, but still omit the substance of the questions. No additional original passage identifying a specific concern was recovered.",
-          "followUp": "Obtain the April 6 resolution attachment or full meeting discussion; the posted summary alone cannot establish a topic.",
+          "scopeNote": "Searched the current minutes archive and read the March and April entries. April 6 still records only unspecified visitor questions, a twelve-month pause and a planned code section. The adjacent entries add no substantive data-center rationale, and the public website does not expose a fuller resolution or recording. The clean article URL also remained inaccessible. Unrelated fire, utility and road matters in these minutes are excluded.",
+          "followUp": "Obtain the full April 6 resolution or the substance of the visitor discussion from the township; the posted minutes do not identify a specific topic.",
           "originalAssessments": [
             {
               "topic": "general",
@@ -17683,7 +17778,7 @@
           ],
           "previousReview": {
             "checkedAt": "2026-12-17",
-            "reviewBatch": "2026-12-17-10",
+            "reviewBatch": "2026-12-17-11",
             "outcome": "unresolved",
             "coverage": "Limited to the sources and passages listed below",
             "supportedIds": [],
@@ -17695,8 +17790,8 @@
                 "outcome": "reviewed"
               }
             ],
-            "scopeNote": "Re-read the complete April 6 entry on the current official minutes page. It records visitor questions, discussion and a twelve-month resolution, but does not reproduce the questions or identify specific impacts. Targeted follow-up did not recover a separate explanatory resolution or recording.",
-            "followUp": "Obtain the April 6 recording, resolution attachment or complete contemporaneous report explaining the particular concerns.",
+            "scopeNote": "Rechecked the original April 6 entry and searched for a fuller resolution, recording and contemporaneous report. The minutes record residents asking questions and trustees adopting a twelve-month pause to develop zoning provisions, but still omit the substance of the questions. No additional original passage identifying a specific concern was recovered.",
+            "followUp": "Obtain the April 6 resolution attachment or full meeting discussion; the posted summary alone cannot establish a topic.",
             "originalAssessments": [
               {
                 "topic": "general",
@@ -17705,7 +17800,7 @@
             ],
             "previousReview": {
               "checkedAt": "2026-12-17",
-              "reviewBatch": "2026-12-17-09",
+              "reviewBatch": "2026-12-17-10",
               "outcome": "unresolved",
               "coverage": "Limited to the sources and passages listed below",
               "supportedIds": [],
@@ -17713,24 +17808,48 @@
               "sources": [
                 {
                   "url": "https://www.wash-twp-stark-oh.us/minutes",
-                  "type": "Official meeting minutes",
-                  "outcome": "reviewed",
-                  "actionMatch": "The April 6, 2026 entry records the matching twelve-month moratorium."
-                },
-                {
-                  "url": "https://www.cantonrep.com/story/news/local/2026/04/09/washington-twp-trustees-place-moratorium-on-data-centers/89497033007/?gnt-cfr=1&gca-cat=p&gca-uir=true&gca-epti=z117541e006225v117541d--83--b--83--&gca-ft=190&gca-ds=sophi",
-                  "type": "Original reporting",
-                  "outcome": "unavailable"
+                  "type": "Official trustee minutes",
+                  "outcome": "reviewed"
                 }
               ],
-              "scopeNote": "The April 6 minutes record visitor questions and a moratorium to add a dedicated zoning-code section, but do not describe the questions or a specific concern. Generic study language is insufficient.",
-              "followUp": "Seek the April 6 meeting recording, resolution attachment or accessible original report.",
+              "scopeNote": "Re-read the complete April 6 entry on the current official minutes page. It records visitor questions, discussion and a twelve-month resolution, but does not reproduce the questions or identify specific impacts. Targeted follow-up did not recover a separate explanatory resolution or recording.",
+              "followUp": "Obtain the April 6 recording, resolution attachment or complete contemporaneous report explaining the particular concerns.",
               "originalAssessments": [
                 {
                   "topic": "general",
                   "outcome": "unresolved"
                 }
               ],
+              "previousReview": {
+                "checkedAt": "2026-12-17",
+                "reviewBatch": "2026-12-17-09",
+                "outcome": "unresolved",
+                "coverage": "Limited to the sources and passages listed below",
+                "supportedIds": [],
+                "findings": [],
+                "sources": [
+                  {
+                    "url": "https://www.wash-twp-stark-oh.us/minutes",
+                    "type": "Official meeting minutes",
+                    "outcome": "reviewed",
+                    "actionMatch": "The April 6, 2026 entry records the matching twelve-month moratorium."
+                  },
+                  {
+                    "url": "https://www.cantonrep.com/story/news/local/2026/04/09/washington-twp-trustees-place-moratorium-on-data-centers/89497033007/?gnt-cfr=1&gca-cat=p&gca-uir=true&gca-epti=z117541e006225v117541d--83--b--83--&gca-ft=190&gca-ds=sophi",
+                    "type": "Original reporting",
+                    "outcome": "unavailable"
+                  }
+                ],
+                "scopeNote": "The April 6 minutes record visitor questions and a moratorium to add a dedicated zoning-code section, but do not describe the questions or a specific concern. Generic study language is insufficient.",
+                "followUp": "Seek the April 6 meeting recording, resolution attachment or accessible original report.",
+                "originalAssessments": [
+                  {
+                    "topic": "general",
+                    "outcome": "unresolved"
+                  }
+                ],
+                "unresolvedReason": "insufficient_topic_evidence"
+              },
               "unresolvedReason": "insufficient_topic_evidence"
             },
             "unresolvedReason": "insufficient_topic_evidence"
@@ -18476,79 +18595,58 @@
     }
   },
   "EVT_0623": {
-    "checkedAt": "2026-12-18",
-    "reviewBatch": "2026-12-18-14",
+    "checkedAt": "2026-12-21",
+    "reviewBatch": "2026-12-21-15",
     "outcome": "unresolved",
     "coverage": "Limited to the sources and passages listed below",
     "supportedIds": [],
     "findings": [],
     "sources": [
       {
-        "url": "https://www.plaintownshipstarkoh.gov/government/board_of_zoning_commission.php",
-        "type": "Official zoning-commission archive",
+        "url": "https://www.plaintownshipstarkoh.gov/3-24-26%20Agenda.pdf?t=202603241151380",
+        "type": "Original March 24 trustee agenda",
         "outcome": "reviewed",
-        "actionMatch": "Links the subsequent May 13 and December 9 recordings checked for an explanation of the March moratorium.",
+        "actionMatch": "The two-page adoption agenda lists Data Centers under New Business but contains no supporting explanation or appended study.",
         "provenance": "Supplemental source"
       },
       {
-        "url": "https://www.youtube.com/watch?v=PqpDLJvpkvA",
-        "type": "Officially linked May 13 meeting — automatic transcript",
+        "url": "https://www.plaintownshipstarkoh.gov/3-10-26%20Agenda.pdf?t=202603100953400",
+        "type": "Original March 10 trustee agenda",
         "outcome": "reviewed",
-        "actionMatch": "Complete available captions checked through 1:52:33 for possible follow-up on the March 24 pause.",
+        "actionMatch": "Checked for a preceding study or referral; the listed electricity-aggregation update is not linked to data centers.",
         "provenance": "Supplemental source"
       },
       {
-        "url": "https://www.youtube.com/watch?v=W_-rT1Z4Q30",
-        "type": "Officially linked December 9 meeting, part 1 — automatic transcript",
+        "url": "https://www.plaintownshipstarkoh.gov/02.23.26%20Minutes%20for%20Megan.pdf?t=202604081259110",
+        "type": "Original February 23 trustee minutes",
         "outcome": "reviewed",
-        "actionMatch": "Complete available captions checked through 47:32 for later data-center policy work.",
+        "actionMatch": "OCR-searched all eight pages and visually checked public comments on pages 6–7. Annexation objections and references to packets are not explicitly tied to data centers or Resolution 26-168.",
         "provenance": "Supplemental source"
       },
       {
-        "url": "https://www.youtube.com/watch?v=cIn7vpxTWGs",
-        "type": "Officially linked December 9 meeting, part 2 — automatic transcript",
+        "url": "https://www.plaintownshipstarkoh.gov/government/fiscal_officer/public_records_policy.php",
+        "type": "Official public-records procedure",
         "outcome": "reviewed",
-        "actionMatch": "Complete available captions checked through 15:30; the moratorium references concern resubmitting rejected rezoning applications, a different subject.",
+        "actionMatch": "The township directs records requests to its Finance Director or its linked online form.",
         "provenance": "Supplemental source"
       },
       {
-        "url": "https://www.plaintownshipstarkoh.gov/departments/finance_department/legal_notices.php",
-        "type": "Official legal-notices index",
+        "url": "https://plaintownship.rja.revize.com/forms/9884",
+        "type": "Township-linked records-request form",
         "outcome": "reviewed",
-        "actionMatch": "Checked for a subsequent data-center amendment or supporting hearing notice.",
+        "actionMatch": "Verified the form destination linked by the official procedure; no form was submitted.",
         "provenance": "Supplemental source"
       },
       {
-        "url": "https://rpc.starkcountyohio.gov/government/agendas_minutes/stark_county_regional_planning_commission_%28scrpc%29.php",
-        "type": "Official Stark County planning archive",
+        "url": "https://www.plaintownshipstarkoh.gov/departments/planning_and_zoning/online_zoning_records.php",
+        "type": "Official zoning-records index",
         "outcome": "reviewed",
-        "actionMatch": "Text-searched all 24 posted 2026 agendas and minutes, including staff-review attachments, for subsequent data-center zoning work; document inventory is preserved in the batch report.",
-        "provenance": "Supplemental source"
-      },
-      {
-        "url": "https://rpc.starkcountyohio.gov/Regional%20Planning%20Commission/Resources/Agendas%20and%20Minutes/Stark%20County%20Regional%20Planning%20Commission%20%28SCRPC%29/2026/Agenda/12-2026%20RPC%20Agenda.pdf?t=202612080819320",
-        "type": "Official December 8 county planning agenda and staff review",
-        "outcome": "reviewed",
-        "actionMatch": "Plain amendment PL #4 concerns fencing and zoning-application procedures, consistent with the separate subject of the December 9 discussion.",
-        "provenance": "Supplemental source"
-      },
-      {
-        "url": "https://savrn.com/data-center-capital-atlas/ohio",
-        "type": "Secondary tracker — citation checked",
-        "outcome": "reviewed",
-        "actionMatch": "Traced the original report linked from the Plain row before considering the tracker’s attributed impacts.",
-        "provenance": "Supplemental source"
-      },
-      {
-        "url": "https://www.news5cleveland.com/news/local-news/we-follow-through/as-data-center-proposals-spread-across-stark-county-neighbors-fear-whats-next",
-        "type": "Original News 5 report cited by the tracker",
-        "outcome": "different jurisdiction",
-        "actionMatch": "The original story discusses Canton Township and nearby projects; it does not identify Plain Township or support its March 24 action.",
+        "actionMatch": "Describes an incomplete property-file portal; it does not establish that supporting policy records are absent.",
         "provenance": "Supplemental source"
       }
     ],
-    "scopeNote": "Searched complete available automatic transcripts of the May 13 and two December 9 zoning-commission recordings. No data-center discussion was found. The December 9 part 2 moratorium references at 7:49, 8:26 and 12:26 concern a waiting period for resubmitting rejected rezoning applications, not data centers. The legal-notices index and 24 posted county planning agendas/minutes add no data-center explanation. The December county staff review concerns fencing and application procedures. A secondary tracker attributes noise, electricity and water concerns to Plain, but its cited original News 5 report concerns Canton Township and nearby projects and does not mention Plain. Those topics are not transferred. Automatic captions and text searches may omit material; no new specific topic is verified.",
-    "followUp": "Obtain the staff assessment, supporting memorandum, correspondence or submitted testimony associated with March 24 Resolution 26-168 from Plain Township’s records office. The adoption resolution and recording, subsequent April minutes, newsletters, selected zoning recordings and posted county planning material have now been checked without resolving its rationale.",
+    "scopeNote": "Located the original March 24 adoption agenda: Data Centers is an item, with no explanation or supporting study attached. The March 10 agenda lists an electricity-aggregation update without a data-center connection. OCR of all eight February 23 minutes pages and visual review of pages 6–7 found resident annexation/transparency objections and mention of informational packets, but no explicit tie to data centers or the later moratorium. Those comments do not support a government-process tag for this action. The signed resolution and adoption transcript remain in earlier reviews. Verified the township’s records-request route and prepared a request for the missing supporting file; no request was sent. The topic remains unresolved.",
+    "followUp": "Use Plain Township’s official records-request form or Finance Director to request the supporting file for March 24 Resolution 26-168: staff assessments, attachments, submitted testimony and correspondence placed before the trustees. Include any February 23 informational packet only if it supported the data-center item. Ask for an existing records index if necessary. No request has been sent and no response has been received.",
     "originalAssessments": [
       {
         "topic": "general",
@@ -18557,57 +18655,78 @@
     ],
     "previousReview": {
       "checkedAt": "2026-12-18",
-      "reviewBatch": "2026-12-18-13",
+      "reviewBatch": "2026-12-18-14",
       "outcome": "unresolved",
       "coverage": "Limited to the sources and passages listed below",
       "supportedIds": [],
       "findings": [],
       "sources": [
         {
-          "url": "https://www.plaintownshipstarkoh.gov/04.14.26%20Meeting%20Minutes.pdf?t=202604290816210",
-          "type": "Official April 14 trustee minutes",
+          "url": "https://www.plaintownshipstarkoh.gov/government/board_of_zoning_commission.php",
+          "type": "Official zoning-commission archive",
           "outcome": "reviewed",
-          "actionMatch": "First subsequent regular meeting after the March 24 adoption of Resolution 26-168, checked for further explanation.",
+          "actionMatch": "Links the subsequent May 13 and December 9 recordings checked for an explanation of the March moratorium.",
           "provenance": "Supplemental source"
         },
         {
-          "url": "https://www.plaintownshipstarkoh.gov/Megan%204.28.26%20Mtg%20Minutes.pdf?t=202605131039530",
-          "type": "Official April 28 trustee minutes",
+          "url": "https://www.youtube.com/watch?v=PqpDLJvpkvA",
+          "type": "Officially linked May 13 meeting — automatic transcript",
           "outcome": "reviewed",
-          "actionMatch": "Second subsequent regular meeting, checked for follow-up on Resolution 26-168.",
+          "actionMatch": "Complete available captions checked through 1:52:33 for possible follow-up on the March 24 pause.",
           "provenance": "Supplemental source"
         },
         {
-          "url": "https://www.plaintownshipstarkoh.gov/Spring%202026.pdf?t=202602170958150",
-          "type": "Official spring 2026 newsletter",
+          "url": "https://www.youtube.com/watch?v=W_-rT1Z4Q30",
+          "type": "Officially linked December 9 meeting, part 1 — automatic transcript",
           "outcome": "reviewed",
-          "actionMatch": "Township newsletter checked for an explanation before the March moratorium.",
+          "actionMatch": "Complete available captions checked through 47:32 for later data-center policy work.",
           "provenance": "Supplemental source"
         },
         {
-          "url": "https://www.dropbox.com/scl/fi/rezjge5ioq6fssu4bzrko/PlainSum26_proof3.pdf?dl=1&rlkey=pjfznnk2bxbts8q7u7g2by82d&st=6p8m11v8",
-          "type": "Official summer 2026 newsletter",
+          "url": "https://www.youtube.com/watch?v=cIn7vpxTWGs",
+          "type": "Officially linked December 9 meeting, part 2 — automatic transcript",
           "outcome": "reviewed",
-          "actionMatch": "Linked from the township newsletter archive; checked for a post-adoption explanation of the March moratorium.",
+          "actionMatch": "Complete available captions checked through 15:30; the moratorium references concern resubmitting rejected rezoning applications, a different subject.",
           "provenance": "Supplemental source"
         },
         {
-          "url": "https://www.dropbox.com/scl/fi/ksgi1l6adsdq345lkixlh/PlainFall26_proof3.pdf?dl=1&rlkey=42ygspr0bm79jlyuqol29i6xo&st=971v1bbv",
-          "type": "Official fall/winter 2026 newsletter",
+          "url": "https://www.plaintownshipstarkoh.gov/departments/finance_department/legal_notices.php",
+          "type": "Official legal-notices index",
           "outcome": "reviewed",
-          "actionMatch": "Linked from the township newsletter archive; checked for later explanation of the March moratorium.",
+          "actionMatch": "Checked for a subsequent data-center amendment or supporting hearing notice.",
           "provenance": "Supplemental source"
         },
         {
-          "url": "https://www.aol.com/articles/massillon-city-council-agrees-moratorium-233759044.html",
-          "type": "Original Massillon Independent report syndicated by AOL",
+          "url": "https://rpc.starkcountyohio.gov/government/agendas_minutes/stark_county_regional_planning_commission_%28scrpc%29.php",
+          "type": "Official Stark County planning archive",
           "outcome": "reviewed",
-          "actionMatch": "April 6 report explicitly refers to Plain’s March pause, while covering the separate Massillon action.",
+          "actionMatch": "Text-searched all 24 posted 2026 agendas and minutes, including staff-review attachments, for subsequent data-center zoning work; document inventory is preserved in the batch report.",
+          "provenance": "Supplemental source"
+        },
+        {
+          "url": "https://rpc.starkcountyohio.gov/Regional%20Planning%20Commission/Resources/Agendas%20and%20Minutes/Stark%20County%20Regional%20Planning%20Commission%20%28SCRPC%29/2026/Agenda/12-2026%20RPC%20Agenda.pdf?t=202612080819320",
+          "type": "Official December 8 county planning agenda and staff review",
+          "outcome": "reviewed",
+          "actionMatch": "Plain amendment PL #4 concerns fencing and zoning-application procedures, consistent with the separate subject of the December 9 discussion.",
+          "provenance": "Supplemental source"
+        },
+        {
+          "url": "https://savrn.com/data-center-capital-atlas/ohio",
+          "type": "Secondary tracker — citation checked",
+          "outcome": "reviewed",
+          "actionMatch": "Traced the original report linked from the Plain row before considering the tracker’s attributed impacts.",
+          "provenance": "Supplemental source"
+        },
+        {
+          "url": "https://www.news5cleveland.com/news/local-news/we-follow-through/as-data-center-proposals-spread-across-stark-county-neighbors-fear-whats-next",
+          "type": "Original News 5 report cited by the tracker",
+          "outcome": "different jurisdiction",
+          "actionMatch": "The original story discusses Canton Township and nearby projects; it does not identify Plain Township or support its March 24 action.",
           "provenance": "Supplemental source"
         }
       ],
-      "scopeNote": "Searched all pages of the April 14 and April 28 minutes using OCR and the complete text of the three 2026 township newsletters; no data-center discussion or substantive explanation of the pause was found. The April 6 report repeats only the need to assess health, safety, utilities and infrastructure. Its specific noise, air-pollution, rate and water objections are attributed to neighboring Perry residents, not Plain. The signed resolution and adoption transcript remain preserved in earlier reviews; no specific topic is established.",
-      "followUp": "Request the staff assessment, supporting memorandum or submitted testimony for Resolution 26-168 from Plain Township’s records office. The resolution, adoption discussion, subsequent April minutes and 2026 newsletters have now been checked.",
+      "scopeNote": "Searched complete available automatic transcripts of the May 13 and two December 9 zoning-commission recordings. No data-center discussion was found. The December 9 part 2 moratorium references at 7:49, 8:26 and 12:26 concern a waiting period for resubmitting rejected rezoning applications, not data centers. The legal-notices index and 24 posted county planning agendas/minutes add no data-center explanation. The December county staff review concerns fencing and application procedures. A secondary tracker attributes noise, electricity and water concerns to Plain, but its cited original News 5 report concerns Canton Township and nearby projects and does not mention Plain. Those topics are not transferred. Automatic captions and text searches may omit material; no new specific topic is verified.",
+      "followUp": "Obtain the staff assessment, supporting memorandum, correspondence or submitted testimony associated with March 24 Resolution 26-168 from Plain Township’s records office. The adoption resolution and recording, subsequent April minutes, newsletters, selected zoning recordings and posted county planning material have now been checked without resolving its rationale.",
       "originalAssessments": [
         {
           "topic": "general",
@@ -18615,30 +18734,58 @@
         }
       ],
       "previousReview": {
-        "checkedAt": "2026-12-17",
-        "reviewBatch": "2026-12-17-12",
+        "checkedAt": "2026-12-18",
+        "reviewBatch": "2026-12-18-13",
         "outcome": "unresolved",
         "coverage": "Limited to the sources and passages listed below",
         "supportedIds": [],
         "findings": [],
         "sources": [
           {
-            "url": "https://www.youtube.com/watch?v=dzicX-kE3DQ",
-            "type": "Official meeting recording — automatic transcript",
+            "url": "https://www.plaintownshipstarkoh.gov/04.14.26%20Meeting%20Minutes.pdf?t=202604290816210",
+            "type": "Official April 14 trustee minutes",
             "outcome": "reviewed",
-            "actionMatch": "Official March 24 trustee meeting considers and votes on the same moratorium recorded as Resolution 26-168.",
+            "actionMatch": "First subsequent regular meeting after the March 24 adoption of Resolution 26-168, checked for further explanation.",
             "provenance": "Supplemental source"
           },
           {
-            "url": "https://www.youtube.com/watch?v=LKA_qlWG2f8",
-            "type": "Official meeting recording — automatic transcript",
+            "url": "https://www.plaintownshipstarkoh.gov/Megan%204.28.26%20Mtg%20Minutes.pdf?t=202605131039530",
+            "type": "Official April 28 trustee minutes",
             "outcome": "reviewed",
-            "actionMatch": "The township archive identifies this as the preceding March 10 regular meeting, checked for a fuller explanation.",
+            "actionMatch": "Second subsequent regular meeting, checked for follow-up on Resolution 26-168.",
+            "provenance": "Supplemental source"
+          },
+          {
+            "url": "https://www.plaintownshipstarkoh.gov/Spring%202026.pdf?t=202602170958150",
+            "type": "Official spring 2026 newsletter",
+            "outcome": "reviewed",
+            "actionMatch": "Township newsletter checked for an explanation before the March moratorium.",
+            "provenance": "Supplemental source"
+          },
+          {
+            "url": "https://www.dropbox.com/scl/fi/rezjge5ioq6fssu4bzrko/PlainSum26_proof3.pdf?dl=1&rlkey=pjfznnk2bxbts8q7u7g2by82d&st=6p8m11v8",
+            "type": "Official summer 2026 newsletter",
+            "outcome": "reviewed",
+            "actionMatch": "Linked from the township newsletter archive; checked for a post-adoption explanation of the March moratorium.",
+            "provenance": "Supplemental source"
+          },
+          {
+            "url": "https://www.dropbox.com/scl/fi/ksgi1l6adsdq345lkixlh/PlainFall26_proof3.pdf?dl=1&rlkey=42ygspr0bm79jlyuqol29i6xo&st=971v1bbv",
+            "type": "Official fall/winter 2026 newsletter",
+            "outcome": "reviewed",
+            "actionMatch": "Linked from the township newsletter archive; checked for later explanation of the March moratorium.",
+            "provenance": "Supplemental source"
+          },
+          {
+            "url": "https://www.aol.com/articles/massillon-city-council-agrees-moratorium-233759044.html",
+            "type": "Original Massillon Independent report syndicated by AOL",
+            "outcome": "reviewed",
+            "actionMatch": "April 6 report explicitly refers to Plain’s March pause, while covering the separate Massillon action.",
             "provenance": "Supplemental source"
           }
         ],
-        "scopeNote": "Retrieved both complete automatic transcripts, searched them and read the full March 24 moratorium discussion at 0:38–2:02. Trustees describe uncertainty, long-term planning and time to investigate zoning and unspecified impacts; they name no specific noise, water, grid, fiscal or transparency problem. The preceding March 10 transcript has no data-center discussion. This removes the earlier transcript-access gap but does not establish a substantive topic.",
-        "followUp": "Find a specific staff assessment or trustee statement tied to Resolution 26-168. Both the signed resolution and adoption discussion have now been checked; generic study language is insufficient.",
+        "scopeNote": "Searched all pages of the April 14 and April 28 minutes using OCR and the complete text of the three 2026 township newsletters; no data-center discussion or substantive explanation of the pause was found. The April 6 report repeats only the need to assess health, safety, utilities and infrastructure. Its specific noise, air-pollution, rate and water objections are attributed to neighboring Perry residents, not Plain. The signed resolution and adoption transcript remain preserved in earlier reviews; no specific topic is established.",
+        "followUp": "Request the staff assessment, supporting memorandum or submitted testimony for Resolution 26-168 from Plain Township’s records office. The resolution, adoption discussion, subsequent April minutes and 2026 newsletters have now been checked.",
         "originalAssessments": [
           {
             "topic": "general",
@@ -18647,29 +18794,29 @@
         ],
         "previousReview": {
           "checkedAt": "2026-12-17",
-          "reviewBatch": "2026-12-17-11",
+          "reviewBatch": "2026-12-17-12",
           "outcome": "unresolved",
           "coverage": "Limited to the sources and passages listed below",
           "supportedIds": [],
           "findings": [],
           "sources": [
             {
-              "url": "https://www.plaintownshipstarkoh.gov/3.24.26%20Meeting%20Minutes.pdf?t=202604151011340",
-              "type": "Original trustee minutes and Resolution 26-168",
+              "url": "https://www.youtube.com/watch?v=dzicX-kE3DQ",
+              "type": "Official meeting recording — automatic transcript",
               "outcome": "reviewed",
-              "actionMatch": "March 24 minutes reproduce the adopted twelve-month data-center moratorium, matching the workbook action.",
+              "actionMatch": "Official March 24 trustee meeting considers and votes on the same moratorium recorded as Resolution 26-168.",
               "provenance": "Supplemental source"
             },
             {
-              "url": "https://www.youtube.com/watch?v=dzicX-kE3DQ",
-              "type": "Official trustee recording",
-              "outcome": "transcript unavailable",
-              "actionMatch": "The official meeting index links this March 24 recording.",
+              "url": "https://www.youtube.com/watch?v=LKA_qlWG2f8",
+              "type": "Official meeting recording — automatic transcript",
+              "outcome": "reviewed",
+              "actionMatch": "The township archive identifies this as the preceding March 10 regular meeting, checked for a fuller explanation.",
               "provenance": "Supplemental source"
             }
           ],
-          "scopeNote": "Recovered all seven pages and visually checked Resolution 26-168 on page 1. It identifies health, safety, utilities and infrastructure as subjects for assessment, without specifying an electrical, water, noise, fiscal or other particular impact. No public speakers or trustee concerns are recorded elsewhere in the minutes. Caption access for the linked recording failed; no speech is claimed as reviewed.",
-          "followUp": "Obtain a substantive explanation accompanying Resolution 26-168 or review the recording audio. The complete written resolution is now available, but its broad study language does not support a specific topic.",
+          "scopeNote": "Retrieved both complete automatic transcripts, searched them and read the full March 24 moratorium discussion at 0:38–2:02. Trustees describe uncertainty, long-term planning and time to investigate zoning and unspecified impacts; they name no specific noise, water, grid, fiscal or transparency problem. The preceding March 10 transcript has no data-center discussion. This removes the earlier transcript-access gap but does not establish a substantive topic.",
+          "followUp": "Find a specific staff assessment or trustee statement tied to Resolution 26-168. Both the signed resolution and adoption discussion have now been checked; generic study language is insufficient.",
           "originalAssessments": [
             {
               "topic": "general",
@@ -18678,29 +18825,29 @@
           ],
           "previousReview": {
             "checkedAt": "2026-12-17",
-            "reviewBatch": "2026-12-17-10",
+            "reviewBatch": "2026-12-17-11",
             "outcome": "unresolved",
             "coverage": "Limited to the sources and passages listed below",
             "supportedIds": [],
             "findings": [],
             "sources": [
               {
-                "url": "https://www.plaintownshipstarkoh.gov/3-24-26%20Agenda.pdf?t=202603241151380",
-                "type": "Trustee agenda",
+                "url": "https://www.plaintownshipstarkoh.gov/3.24.26%20Meeting%20Minutes.pdf?t=202604151011340",
+                "type": "Original trustee minutes and Resolution 26-168",
                 "outcome": "reviewed",
-                "actionMatch": "Official March 24, 2026 agenda lists Data Centers under New Business, matching the recorded moratorium meeting.",
+                "actionMatch": "March 24 minutes reproduce the adopted twelve-month data-center moratorium, matching the workbook action.",
                 "provenance": "Supplemental source"
               },
               {
-                "url": "https://www.plaintownshipstarkoh.gov/government/board_of_trustees/minutes.php",
-                "type": "Official minutes and agendas index",
-                "outcome": "reviewed",
-                "actionMatch": "The Stark County township index links the matching March 24 agenda.",
+                "url": "https://www.youtube.com/watch?v=dzicX-kE3DQ",
+                "type": "Official trustee recording",
+                "outcome": "transcript unavailable",
+                "actionMatch": "The official meeting index links this March 24 recording.",
                 "provenance": "Supplemental source"
               }
             ],
-            "scopeNote": "The new official-site search recovered the matching agenda, but it contains no resolution text or substantive concerns. The previously reviewed report establishes the pause only. Neither the agenda heading nor statements about neighboring Perry Township substantiate a topic.",
-            "followUp": "Obtain March 24 trustee minutes, the adopted resolution or a recording with specific Plain Township concerns.",
+            "scopeNote": "Recovered all seven pages and visually checked Resolution 26-168 on page 1. It identifies health, safety, utilities and infrastructure as subjects for assessment, without specifying an electrical, water, noise, fiscal or other particular impact. No public speakers or trustee concerns are recorded elsewhere in the minutes. Caption access for the linked recording failed; no speech is claimed as reviewed.",
+            "followUp": "Obtain a substantive explanation accompanying Resolution 26-168 or review the recording audio. The complete written resolution is now available, but its broad study language does not support a specific topic.",
             "originalAssessments": [
               {
                 "topic": "general",
@@ -18709,33 +18856,66 @@
             ],
             "previousReview": {
               "checkedAt": "2026-12-17",
-              "reviewBatch": "2026-12-17-09",
+              "reviewBatch": "2026-12-17-10",
               "outcome": "unresolved",
               "coverage": "Limited to the sources and passages listed below",
               "supportedIds": [],
               "findings": [],
               "sources": [
                 {
-                  "url": "https://www.cantonrep.com/story/news/local/plain/2026/03/27/plain-township-approves-moratorium-on-data-centers/89321027007/",
-                  "type": "Original reporting",
-                  "outcome": "unavailable"
+                  "url": "https://www.plaintownshipstarkoh.gov/3-24-26%20Agenda.pdf?t=202603241151380",
+                  "type": "Trustee agenda",
+                  "outcome": "reviewed",
+                  "actionMatch": "Official March 24, 2026 agenda lists Data Centers under New Business, matching the recorded moratorium meeting.",
+                  "provenance": "Supplemental source"
                 },
                 {
-                  "url": "https://www.aol.com/news/massillon-city-council-agrees-moratorium-233759044.html",
-                  "type": "Contemporaneous regional reporting",
+                  "url": "https://www.plaintownshipstarkoh.gov/government/board_of_trustees/minutes.php",
+                  "type": "Official minutes and agendas index",
                   "outcome": "reviewed",
-                  "actionMatch": "April 6 Massillon report separately describes Plain Township’s March twelve-month moratorium.",
+                  "actionMatch": "The Stark County township index links the matching March 24 agenda.",
                   "provenance": "Supplemental source"
                 }
               ],
-              "scopeNote": "The accessible report attributes only general health, safety, utilities and infrastructure study language to Plain Township. Specific noise, air, power-cost and water concerns elsewhere in the article belong to Perry Township.",
-              "followUp": "Obtain the March 24 Plain Township resolution/minutes or accessible original Canton Repository report before assigning specific topics.",
+              "scopeNote": "The new official-site search recovered the matching agenda, but it contains no resolution text or substantive concerns. The previously reviewed report establishes the pause only. Neither the agenda heading nor statements about neighboring Perry Township substantiate a topic.",
+              "followUp": "Obtain March 24 trustee minutes, the adopted resolution or a recording with specific Plain Township concerns.",
               "originalAssessments": [
                 {
                   "topic": "general",
                   "outcome": "unresolved"
                 }
               ],
+              "previousReview": {
+                "checkedAt": "2026-12-17",
+                "reviewBatch": "2026-12-17-09",
+                "outcome": "unresolved",
+                "coverage": "Limited to the sources and passages listed below",
+                "supportedIds": [],
+                "findings": [],
+                "sources": [
+                  {
+                    "url": "https://www.cantonrep.com/story/news/local/plain/2026/03/27/plain-township-approves-moratorium-on-data-centers/89321027007/",
+                    "type": "Original reporting",
+                    "outcome": "unavailable"
+                  },
+                  {
+                    "url": "https://www.aol.com/news/massillon-city-council-agrees-moratorium-233759044.html",
+                    "type": "Contemporaneous regional reporting",
+                    "outcome": "reviewed",
+                    "actionMatch": "April 6 Massillon report separately describes Plain Township’s March twelve-month moratorium.",
+                    "provenance": "Supplemental source"
+                  }
+                ],
+                "scopeNote": "The accessible report attributes only general health, safety, utilities and infrastructure study language to Plain Township. Specific noise, air, power-cost and water concerns elsewhere in the article belong to Perry Township.",
+                "followUp": "Obtain the March 24 Plain Township resolution/minutes or accessible original Canton Repository report before assigning specific topics.",
+                "originalAssessments": [
+                  {
+                    "topic": "general",
+                    "outcome": "unresolved"
+                  }
+                ],
+                "unresolvedReason": "insufficient_topic_evidence"
+              },
               "unresolvedReason": "insufficient_topic_evidence"
             },
             "unresolvedReason": "insufficient_topic_evidence"

@@ -96,9 +96,13 @@ class PublishedResearch(unittest.TestCase):
         cls.events = cls.data["events"]
         cls.by_id = {e["id"]: e for e in cls.events}
         # Historical checks inspect the preserved state at the end of each batch.
+        cls.batch14_events = [dict(e, topicReview=e["topicReview"]["previousReview"])
+                              if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-21-15"
+                              else e for e in cls.events]
+        cls.batch14_by_id = {e["id"]: e for e in cls.batch14_events}
         cls.batch13_events = [dict(e, topicReview=e["topicReview"]["previousReview"])
                               if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-18-14"
-                              else e for e in cls.events]
+                              else e for e in cls.batch14_events]
         cls.batch13_by_id = {e["id"]: e for e in cls.batch13_events}
         cls.batch12_events = [dict(e, topicReview=e["topicReview"]["previousReview"])
                               if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-18-13"
@@ -468,7 +472,7 @@ class PublishedResearch(unittest.TestCase):
         self.assertIn("not reproduced in the shorter official council minutes", richfield["scopeNote"])
 
     def test_batch14_keeps_unresolved_evidence_separate_and_preserves_prior_reviews(self):
-        batch = [e for e in self.events if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-18-14"]
+        batch = [e for e in self.batch14_events if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-18-14"]
         expected = {e["id"] for e in self.batch13_events if (e["topicReview"] or {}).get("outcome") == "unresolved"}
         self.assertEqual({e["id"] for e in batch}, expected)
         self.assertEqual(expected, {"EVT_0624", "EVT_0623", "EVT_0642", "EVT_0614"})
@@ -480,11 +484,25 @@ class PublishedResearch(unittest.TestCase):
             self.assertEqual(review["findings"], [])
             self.assertTrue(all(a["outcome"] == "unresolved" for a in review["originalAssessments"]))
             opposition.validate_topic_review(review, e["sources"], e["workbookTopics"]["ids"])
-        plain = self.by_id["EVT_0623"]["topicReview"]
+        plain = self.batch14_by_id["EVT_0623"]["topicReview"]
         other_township = [source for source in plain["sources"] if urlsplit(source["url"]).hostname == "www.news5cleveland.com"]
         self.assertEqual(len(other_township), 1)
         self.assertEqual(other_township[0]["outcome"], "different jurisdiction")
-        self.assertTrue(any(source["outcome"] == "source unavailable" for source in self.by_id["EVT_0624"]["topicReview"]["sources"]))
+        self.assertTrue(any(source["outcome"] == "source unavailable" for source in self.batch14_by_id["EVT_0624"]["topicReview"]["sources"]))
+
+    def test_batch15_custodian_checks_do_not_become_supported_topics(self):
+        expected = {"EVT_0624", "EVT_0623", "EVT_0642", "EVT_0614"}
+        batch = [e for e in self.events if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-21-15"]
+        self.assertEqual({e["id"] for e in batch}, expected)
+        self.assertEqual(self.data["meta"]["topicsReviewedAt"], "2026-12-21")
+        for e in batch:
+            r = e["topicReview"]
+            self.assertEqual(r["previousReview"], self.batch14_by_id[e["id"]]["topicReview"])
+            self.assertEqual(r["outcome"], "unresolved")
+            self.assertEqual(r["supportedIds"], [])
+            self.assertEqual(r["findings"], [])
+            self.assertIn("No request has been sent", r["followUp"])
+            opposition.validate_topic_review(r, e["sources"], e["workbookTopics"]["ids"])
 
     def test_pipeline_counts_and_priority_queue(self):
         import csv
