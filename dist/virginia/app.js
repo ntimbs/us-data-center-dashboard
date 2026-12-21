@@ -32,6 +32,8 @@
   let timelineYear = 0;
   let timelineTimer = null;
   let sharing = null;
+  const areaTable = window.AreaFacilities;
+  const facilityTable = areaTable.createTable(() => sharing?.sync());
 
   function inventoryAddedYear(f) {
     const match=String(f.dateCreated||"").match(/^(\d{4})/);
@@ -100,18 +102,22 @@
   configureTimeline(true);
 
   const viewDefaults = {
+    ...areaTable.defaults,
     outcome:"facilityCount", comparison:"hvLineKm", display:"outcome", county:"", points:false,
     basis:"inventory", year:timelineBounds("inventory").max
   };
   const viewChoices = {
+    sort:areaTable.sortKeys, direction:["asc", "desc"],
     outcome:[...outcomeKeys], comparison:variables.filter(v => !outcomeKeys.has(v.key)).map(v => v.key),
     display:["outcome", "comparison", "bivariate"], county:["", ...byId.keys()], basis:["inventory", "online"]
   };
   function viewState() {
-    return { outcome, comparison, display, county:selectedId || "", points:els.pointToggle.checked, basis:timelineMode, year:timelineYear };
+    return { outcome, comparison, display, county:selectedId || "", points:els.pointToggle.checked, basis:timelineMode, year:timelineYear,
+      ...(selectedId ? facilityTable.getState() : areaTable.defaults) };
   }
   function applyViewState(saved, params) {
     stopTimeline();
+    facilityTable.reset();
     outcome=els.outcomeSelect.value=saved.outcome;
     comparison=els.compareSelect.value=saved.comparison;
     display=saved.display;
@@ -125,7 +131,10 @@
     els.countySelect.value="";
     els.detailPanel.classList.remove("open");
     resetView(); update();
-    if(saved.county)selectCounty(saved.county);
+    if(saved.county) {
+      selectCounty(saved.county);
+      facilityTable.setState(saved);
+    }
   }
 
   function groupId(group) { return `guide-${group.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`; }
@@ -280,6 +289,7 @@
   function section(title,items){return `<section class="detail-section"><h3>${escapeHtml(title)}</h3><div class="detail-grid">${items.join("")}</div></section>`;}
   function clearSelection() {
     selectedId=null;
+    facilityTable.reset();
     els.detailPanel.classList.remove("open");
     els.countySelect.value=""; renderMap(); renderScatter();
   }
@@ -290,7 +300,11 @@
     const ov=varByKey.get(outcome),cv=varByKey.get(comparison);
     const neighborNames=c.neighbors.map(n=>byId.get(n)?.shortName).filter(Boolean).join(", ") || "None";
     els.detailPanel.innerHTML=`<div class="detail-content"><div class="detail-top"><div><span class="eyebrow">Virginia county equivalent</span><h2>${escapeHtml(c.countyName)}</h2><p class="detail-location">FIPS ${escapeHtml(c.id)}</p></div><button class="close-detail" type="button" aria-label="Close county details">×</button></div><span class="detail-badge">${number(c.landAreaSqKm,"km²")}</span>${section("Selected analysis",[item(ov.label,number(c[outcome],ov.unit)),item(cv.label,number(c[comparison],cv.unit)),item("Adjacent geographies",fmt.format(c.neighbors.length))])}${spatial.capacityMarkup(c.capacitySummary, "Capacity in this county or city", true)}${section("Data centers",[item("Facilities",number(c.facilityCount)),item("Operating",number(c.operatingCount)),item("Active pipeline",number(c.pipelineCount)),item("Direct opposition",number(c.directOppositionCount))])}${section("Power",[item("Operating generation",number(c.plantOperatingMw,"MW")),item("Power plants",number(c.plantCount)),item("≥200 kV lines",number(c.hvLineKm,"km")),item("Active queue",number(c.queueActiveMw,"MW"))])}${section("Resources and opposition",[item("Water scarcity",number(c.waterFactor)),item("Water withdrawal",number(c.waterWithdrawalMgd,"Mgal/day")),item("Drought risk",number(c.droughtScore)),item("Heat-wave risk",number(c.heatScore)),item("Data-processing establishments",number(c.cbpEstablishments)),item("Local actions",number(c.localActionCount))])}<section class="detail-section"><h3>Adjacent geographies</h3><p class="neighbor-list">${escapeHtml(neighborNames)}</p></section></div>`;
-    els.detailPanel.querySelector(".detail-badge").insertAdjacentHTML("afterend", spatial.detailShareMarkup());
+    els.detailPanel.querySelector(".detail-badge").insertAdjacentHTML("afterend", `${spatial.detailShareMarkup()}<div id="areaFacilityTable"></div>`);
+    facilityTable.mount(document.getElementById("areaFacilityTable"), visibleFacilities, {
+      areaKey:"countyId", areaId:id, areaName:c.countyName,
+      title:"Facilities in this county or city", basis:timelineMode, year:timelineYear
+    });
     els.detailPanel.querySelector(".close-detail").addEventListener("click", clearSelection);
     els.detailPanel.classList.add("open"); renderMap(); renderScatter();
   }
@@ -314,7 +328,7 @@
   els.timelineRange.addEventListener("input",()=>{stopTimeline();timelineYear=Number(els.timelineRange.value);renderTimelineCoverage();update();});
   els.timelinePlay.addEventListener("click",playTimeline);
   document.querySelectorAll(".display-button").forEach(b=>b.addEventListener("click",()=>{display=b.dataset.display;document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x===b));update();}));
-  els.resetButton.addEventListener("click",()=>{stopTimeline();outcome="facilityCount";comparison="hvLineKm";display="outcome";els.outcomeSelect.value=outcome;els.compareSelect.value=comparison;els.countySelect.value="";els.pointToggle.checked=false;timelineMode="inventory";els.timelineBasis.value=timelineMode;configureTimeline(true);document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x.dataset.display==="outcome"));selectedId=null;els.detailPanel.classList.remove("open");els.detailPanel.innerHTML='<div class="detail-empty"><span class="detail-hex county-detail-mark"></span><h2>Select a county</h2><p>Choose a county or independent city to inspect its data centers, power context, resources, and neighboring geographies.</p></div>';resetView();update();});
+  els.resetButton.addEventListener("click",()=>{stopTimeline();facilityTable.reset();outcome="facilityCount";comparison="hvLineKm";display="outcome";els.outcomeSelect.value=outcome;els.compareSelect.value=comparison;els.countySelect.value="";els.pointToggle.checked=false;timelineMode="inventory";els.timelineBasis.value=timelineMode;configureTimeline(true);document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x.dataset.display==="outcome"));selectedId=null;els.detailPanel.classList.remove("open");els.detailPanel.innerHTML='<div class="detail-empty"><span class="detail-hex county-detail-mark"></span><h2>Select a county</h2><p>Choose a county or independent city to inspect its data centers, power context, resources, and neighboring geographies.</p></div>';resetView();update();});
   els.exportButton.addEventListener("click",exportCsv); els.zoomIn.addEventListener("click",()=>zoom(1.35));els.zoomOut.addEventListener("click",()=>zoom(1/1.35));els.zoomReset.addEventListener("click",resetView);
   els.guideButton.addEventListener("click",openGuide); els.guideClose.addEventListener("click",closeGuide);
   els.guideModal.addEventListener("click",event=>{if(event.target===els.guideModal)closeGuide();});

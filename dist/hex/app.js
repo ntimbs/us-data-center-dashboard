@@ -44,6 +44,8 @@
   let timelineYear = 0;
   let timelineTimer = null;
   let sharing = null;
+  const areaTable = window.AreaFacilities;
+  const facilityTable = areaTable.createTable(() => sharing?.sync());
 
   function inventoryAddedYear(f) {
     const match=String(f.dateCreated||"").match(/^(\d{4})/);
@@ -157,22 +159,26 @@
   configureTimeline(true);
 
   const viewDefaults = {
+    ...areaTable.defaults,
     outcome:"facilityCount", comparison:"hvLineKm", display:"outcome", state:"", land:"0", points:false,
     basis:"inventory", year:timelineBounds("inventory").max, hex:"",
     ...Object.fromEntries(Object.entries(filterGroups).map(([name, group]) => [name, group.categories.map(([label]) => label)]))
   };
   const viewChoices = {
+    sort:areaTable.sortKeys, direction:["asc", "desc"],
     outcome:[...outcomeKeys], comparison:variables.filter(v => !outcomeKeys.has(v.key)).map(v => v.key),
     display:["outcome", "comparison", "bivariate"], state:["", ...new Set(cells.map(c => c.state).filter(Boolean))],
     land:["0", "0.25", "0.5"], basis:["inventory", "online"], hex:["", ...byId.keys()]
   };
   function viewState() {
     return { outcome, comparison, display, state:els.stateFilter.value, land:els.landFilter.value, points:els.pointToggle.checked,
+      ...(selectedId ? facilityTable.getState() : areaTable.defaults),
       basis:timelineMode, year:timelineYear, hex:selectedId || "",
       ...Object.fromEntries(Object.keys(filterGroups).map(name => [name, selectedValues(name)])) };
   }
   function applyViewState(saved, params) {
     stopTimeline();
+    facilityTable.reset();
     outcome=els.outcomeSelect.value=saved.outcome;
     comparison=els.compareSelect.value=saved.comparison;
     display=saved.display;
@@ -189,7 +195,10 @@
     els.detailPanel.classList.remove("open");
     resetView();
     update({reaggregate:true});
-    if(saved.hex && filtered.some(cell => cell.id===saved.hex)) selectCell(saved.hex);
+    if(saved.hex && filtered.some(cell => cell.id===saved.hex)) {
+      selectCell(saved.hex);
+      facilityTable.setState(saved);
+    }
   }
 
   function groupId(group) { return `guide-${group.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`; }
@@ -372,6 +381,7 @@
   function section(title,items){return `<section class="detail-section"><h3>${escapeHtml(title)}</h3><div class="detail-grid">${items.join("")}</div></section>`;}
   function clearSelection() {
     selectedId=null;
+    facilityTable.reset();
     els.detailPanel.classList.remove("open");
     renderMap();
   }
@@ -380,7 +390,11 @@
     selectedId=id;
     const ov=varByKey.get(outcome),cv=varByKey.get(comparison);
     els.detailPanel.innerHTML=`<div class="detail-content"><div class="detail-top"><div><span class="eyebrow">Analysis cell</span><h2>${escapeHtml(c.id)}</h2><p class="detail-location">${escapeHtml(c.countyName||"County unavailable")}, ${escapeHtml(c.stateName||c.state||"")}</p></div><button class="close-detail" type="button" aria-label="Close hexagon details">×</button></div><span class="detail-badge">${number(c.landFraction*100,"% land")}</span>${section("Selected analysis",[item(ov.label,number(c[outcome],ov.unit)),item(cv.label,number(c[comparison],cv.unit)),item("Neighbor cells",fmt.format(c.neighbors.length)),item("Centroid",`${c.lat.toFixed(3)}, ${c.lon.toFixed(3)}`)])}${spatial.capacityMarkup(c.capacitySummary, "Capacity in this hexagon", true)}${section("Data centers",[item("Facilities",number(c.facilityCount)),item("Operating",number(c.operatingCount)),item("Active pipeline",number(c.pipelineCount)),item("Direct opposition",number(c.directOppositionCount))])}${section("Power",[item("Operating generation",number(c.plantOperatingMw,"MW")),item("Power plants",number(c.plantCount)),item("≥200 kV lines",number(c.hvLineKm,"km")),item("Active queue",number(c.queueActiveMw,"MW")),item("Industrial price",number(c.industrialPrice2024,"¢/kWh"))])}${section("Resources & policy",[item("Water scarcity",number(c.waterFactor)),item("Drought risk",number(c.droughtScore)),item("State bills",number(c.policyBills)),item("Dedicated incentive",c.incentive===1?"Yes":c.incentive===0?"No":"Unknown"),item("Moratorium records",number(c.moratoriums)),item("Local actions",number(c.localActionCount))])}</div>`;
-    els.detailPanel.querySelector(".detail-badge").insertAdjacentHTML("afterend", spatial.detailShareMarkup());
+    els.detailPanel.querySelector(".detail-badge").insertAdjacentHTML("afterend", `${spatial.detailShareMarkup()}<div id="areaFacilityTable"></div>`);
+    facilityTable.mount(document.getElementById("areaFacilityTable"), selectedFacilities, {
+      areaKey:"hexId", areaId:id, areaName:[c.id, c.countyName, c.state].filter(Boolean).join(" · "),
+      title:"Facilities in this hexagon", basis:timelineMode, year:timelineYear
+    });
     els.detailPanel.querySelector(".close-detail").addEventListener("click", clearSelection);
     els.detailPanel.classList.add("open"); renderMap();
   }
@@ -414,7 +428,7 @@
     update({reaggregate:true});
   }));
   document.querySelectorAll(".display-button").forEach(b=>b.addEventListener("click",()=>{display=b.dataset.display;document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x===b));update();}));
-  els.resetButton.addEventListener("click",()=>{stopTimeline();outcome="facilityCount";comparison="hvLineKm";display="outcome";els.outcomeSelect.value=outcome;els.compareSelect.value=comparison;els.stateFilter.value="";els.landFilter.value="0";els.pointToggle.checked=false;timelineMode="inventory";els.timelineBasis.value=timelineMode;configureTimeline(true);Object.entries(filterGroups).forEach(([name,group])=>setGroupSelection(name,group.categories.map(([label])=>label)));document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x.dataset.display==="outcome"));selectedId=null;els.detailPanel.classList.remove("open");els.detailPanel.innerHTML='<div class="detail-empty"><span class="detail-hex"></span><h2>Select a hexagon</h2><p>Choose a cell to inspect its outcome, context measures, source geography, and neighbors.</p></div>';resetView();update({reaggregate:true});});
+  els.resetButton.addEventListener("click",()=>{stopTimeline();facilityTable.reset();outcome="facilityCount";comparison="hvLineKm";display="outcome";els.outcomeSelect.value=outcome;els.compareSelect.value=comparison;els.stateFilter.value="";els.landFilter.value="0";els.pointToggle.checked=false;timelineMode="inventory";els.timelineBasis.value=timelineMode;configureTimeline(true);Object.entries(filterGroups).forEach(([name,group])=>setGroupSelection(name,group.categories.map(([label])=>label)));document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x.dataset.display==="outcome"));selectedId=null;els.detailPanel.classList.remove("open");els.detailPanel.innerHTML='<div class="detail-empty"><span class="detail-hex"></span><h2>Select a hexagon</h2><p>Choose a cell to inspect its outcome, context measures, source geography, and neighbors.</p></div>';resetView();update({reaggregate:true});});
   els.exportButton.addEventListener("click",exportCsv); els.zoomIn.addEventListener("click",()=>zoom(1.35));els.zoomOut.addEventListener("click",()=>zoom(1/1.35));els.zoomReset.addEventListener("click",resetView);
   els.guideButton.addEventListener("click",openGuide); els.guideClose.addEventListener("click",closeGuide);
   els.guideModal.addEventListener("click",event=>{if(event.target===els.guideModal)closeGuide();});
