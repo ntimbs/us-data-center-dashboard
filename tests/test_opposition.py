@@ -96,9 +96,12 @@ class PublishedResearch(unittest.TestCase):
         cls.events = cls.data["events"]
         cls.by_id = {e["id"]: e for e in cls.events}
         # Historical checks inspect the preserved state at the end of each batch.
+        cls.batch16_events = [dict(e, topicReview=e["topicReview"]["previousReview"])
+                              if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-21-17"
+                              else e for e in cls.events]
         cls.batch15_events = [dict(e, topicReview=e["topicReview"]["previousReview"])
                               if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-21-16"
-                              else e for e in cls.events]
+                              else e for e in cls.batch16_events]
         cls.batch15_by_id = {e["id"]: e for e in cls.batch15_events}
         cls.batch14_events = [dict(e, topicReview=e["topicReview"]["previousReview"])
                               if (e["topicReview"] or {}).get("reviewBatch") == "2026-12-21-15"
