@@ -74,10 +74,90 @@ test('table markup escapes source text and provides usable links and empty-state
   assert.match(empty, /data-area-page="previous" disabled/);
 });
 
-test('shared table state preserves sort and page without changing geography', () => {
+test('shared table state preserves search, sort and page without changing geography', () => {
   const defaults = { ...table.defaults, county: '', year: 2026 };
-  const state = { sort: 'mw', direction: 'desc', page: 4, county: '51107', year: 2025 };
+  const state = { query: 'AWS & Equinix "A"', sort: 'mw', direction: 'desc', page: 4, county: '51107', year: 2025 };
   assert.deepEqual(core.readState(core.writeState(state, defaults), defaults, { sort: table.sortKeys, direction: ['asc', 'desc'], county: ['', '51107'] }), state);
+  assert.equal(core.readState('?county=51107', defaults).query, '');
+});
+
+test('search matches partial names without case or spacing differences inside the filtered area', () => {
+  const records = [
+    { id: 'a', countyId: '51059', name: 'Amazon AWS Campus', phase: 'Proposed' },
+    { id: 'b', countyId: '51059', name: 'AMAZON   AWS Campus 2', phase: 'Operating' },
+    { id: 'c', countyId: '51600', name: 'Amazon AWS Campus 3', phase: 'Proposed' },
+    { id: 'd', countyId: '51059', name: 'Equinix', phase: 'Proposed' },
+    { id: 'e', countyId: '51059', name: null, phase: 'Proposed' }
+  ];
+  const area = table.areaRows(records, 'countyId', '51059');
+  assert.deepEqual(table.searchRows(area, ' aMaZoN   aWs ').map(f => f.id), ['a', 'b']);
+  assert.deepEqual(table.searchRows(area.filter(f => f.phase === 'Proposed'), 'amazon').map(f => f.id), ['a']);
+  assert.deepEqual(table.searchRows(area, 'quin').map(f => f.id), ['d']);
+  assert.equal(table.searchRows(area, '   ').length, area.length);
+  assert.equal(table.searchRows(area, '[.*]').length, 0);
+  assert.equal(table.searchRows(area, 'Proposed').length, 0);
+  assert.equal(records.length, 5);
+});
+
+test('searched pages count only matches, clamp stale pages, and escape no-results text', () => {
+  const records = Array.from({ length: 70 }, (_, i) => ({ id: `dc_${i}`, name: `${i < 40 ? 'Alpha' : 'Beta'} ${i}`, mw: i === 0 ? null : i }));
+  const result = table.tablePage(records, { query: 'ALPHA', sort: 'mw', direction: 'desc', page: 9 });
+  assert.equal(result.total, 40);
+  assert.equal(result.page, 2);
+  assert.equal(result.rows.length, 15);
+  assert.equal(result.rows[0].mw, 14);
+  assert.equal(result.rows[14].mw, null);
+  const html = table.tableMarkup(records, { query: '"><img onerror=bad>' }, context);
+  assert.doesNotMatch(html, /<img|<script>/);
+  assert.match(html, /value="&quot;&gt;&lt;img onerror=bad&gt;"/);
+  assert.match(html, /No facilities match/);
+  assert.match(html, /0 matches · 70 facilities in area/);
+  assert.match(html, /data-area-export disabled/);
+  assert.match(html, /data-area-clear >Clear search/);
+});
+
+test('typing preserves the input, resets pages, and exports all search matches; clearing or changing areas removes search', async () => {
+  let blob, focused;
+  const handlers = new Map();
+  const controls = new Map(['[data-area-results]', '[data-area-export]', '[data-area-clear]', '[data-area-search]'].map(key => [key, { disabled: false, value: '', innerHTML: '', focus() { focused = key; } }]));
+  const target = { innerHTML: '', addEventListener(type, callback) { handlers.set(type, callback); }, removeEventListener(type) { handlers.delete(type); }, querySelector(key) { return controls.get(key); } };
+  const env = { location: { href: 'https://example.test/hex/' }, Blob,
+    URL: { createObjectURL(value) { blob = value; return 'blob:test'; }, revokeObjectURL() {} },
+    document: { createElement() { return { click() {} }; } }, setTimeout(callback) { callback(); } };
+  const controller = table.createTable(() => {}, env);
+  const records = Array.from({ length: 70 }, (_, i) => ({ id: `dc_${i}`, countyId: '51059', name: `${i < 40 ? 'Alpha' : 'Beta'} ${i}`, phase: 'Operating', mw: i }));
+  const input = value => handlers.get('input')({ target: { value, matches: selector => selector === '[data-area-search]' } });
+  const click = attribute => handlers.get('click')({ target: { closest: () => ({ disabled: false, hasAttribute: key => key === attribute }) } });
+  controller.mount(target, records, context);
+  controller.setState({ sort: 'mw', direction: 'desc', page: 3 });
+  const initialMarkup = target.innerHTML;
+  input('alpha');
+  assert.equal(controller.getState().query, 'alpha');
+  assert.equal(controller.getState().page, 1);
+  assert.equal(target.innerHTML, initialMarkup, 'Typing must leave the search input mounted');
+  assert.match(controls.get('[data-area-results]').innerHTML, /1–25 of 40 matches/);
+  controller.setState({ ...controller.getState(), page: 2 });
+  click('data-area-export');
+  const csv = await blob.text();
+  assert.equal(csv.split('\n').length, 41, 'Export includes both pages of matches');
+  assert.doesNotMatch(csv, /Beta/);
+  assert.match(csv, /"search_query"/);
+  assert.match(csv, /"2025","alpha"/);
+  input('missing');
+  assert.equal(controls.get('[data-area-export]').disabled, true);
+  click('data-area-clear');
+  assert.equal(controller.getState().query, '');
+  assert.equal(controls.get('[data-area-export]').disabled, false);
+  assert.equal(controls.get('[data-area-clear]').disabled, true);
+  assert.equal(focused, '[data-area-search]');
+  input('alpha');
+  controller.mount(target, records.slice(0, 10), context);
+  assert.equal(controller.getState().query, 'alpha', 'Changing filters keeps search within the same area');
+  controller.mount(target, [], { ...context, areaId: '51600' });
+  assert.equal(controller.getState().query, '');
+  controller.reset();
+  assert.equal(handlers.size, 0);
+  assert.deepEqual(controller.getState(), table.defaults);
 });
 
 test('table controller resets pagination on a new area or filtered roster and exports all matching rows', async () => {
