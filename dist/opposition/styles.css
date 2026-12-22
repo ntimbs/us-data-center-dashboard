@@ -143,3 +143,47 @@ dialog::backdrop { background:rgba(0,6,15,.8); backdrop-filter:blur(3px); }
 @media(max-width:1050px) { .intro { align-items:start; } .intro .institutional-logos { display:none; } .overview { grid-template-columns:1fr; } .filters-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .filter-actions { grid-column:span 3; } }
 @media(max-width:760px) { main { padding:24px 16px 40px; } .topbar { padding:16px; } .metrics { grid-template-columns:1fr 1fr; } .overview { grid-template-columns:1fr; } .reading-panel { padding:20px; } .map-panel,.records-panel { padding:18px; } .filters-grid { grid-template-columns:1fr 1fr; } .filter-actions { grid-column:span 2; } .results-heading { align-items:start; flex-direction:column; } .context-banner { flex-direction:column; align-items:start; } }
 @media(max-width:440px) { .metrics { gap:9px; } .metrics article { padding:13px; } .metrics strong { font-size:1.75rem; } .filters-grid { grid-template-columns:1fr; } .filters-grid .search-field,.filter-actions { grid-column:1; } .filter-actions { align-items:start; flex-direction:column; } .dialog-header { padding:18px; } .dialog-body { padding:6px 18px 24px; } .record-facts { grid-template-columns:1fr; gap:3px; } .record-facts dd { margin-bottom:10px; } }
+
+/* Keep the map ahead of counts and explanatory material. */
+.opposition-page main { width:100%; padding-top:24px; }
+.intro { margin-bottom:18px; }
+.intro h1 { font-size:clamp(1.6rem,2.6vw,2.1rem); }
+.intro .lede { margin-bottom:0; }
+.overview { grid-template-columns:minmax(0,1fr); margin-bottom:20px; }
+.map-panel { min-width:0; padding:20px; }
+.map-scope { margin:6px 0 0; }
+.map-controls { margin-top:14px; }
+.map-options { margin-left:auto; min-width:0; }
+.map-options > summary { padding:7px 13px; border:1px solid #35546b; border-radius:7px; color:#bfe9e4; font-size:.875rem; cursor:pointer; }
+.map-options[open] { flex:1 1 100%; }
+.map-options .map-filters { margin-top:12px; }
+.filters-disclosure { margin-bottom:12px; }
+.filters-disclosure .filters-grid { margin:0; padding-bottom:0; border-bottom:0; }
+.evidence-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; }
+.evidence-layout .reading-panel { padding:18px; }
+.research-context { min-width:0; }
+.research-context .collection-note { margin-top:0; }
+.research-context > p:last-child { margin-bottom:0; }
+.active-filter-bar,.view-analysis { min-width:0; }
+.filter-clear-all:hover { background:transparent; color:#c7fff5; }
+.filter-status { margin:-1px; }
+#mapScope { font-size:.8125rem; }
+@media(max-width:760px) {
+  .opposition-page main { padding-top:18px; }
+  .evidence-layout { grid-template-columns:minmax(0,1fr); }
+  .map-panel { padding:14px; }
+  .map-filters { gap:8px; }
+  .map-controls label { flex-basis:130px; }
+  .map-controls select { padding-right:26px; }
+  .map-switch { gap:5px; }
+  .map-switch button { padding:7px 9px; font-size:.8125rem; }
+}
+@media(max-width:600px) {
+  .intro .lede { display:none; }
+  .intro h1 { margin-bottom:0; }
+  .filters-disclosure > summary span { display:none; }
+  .map-controls { gap:8px; }
+  .map-switch { width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .map-switch button { padding:7px 5px; line-height:1.4; }
+  .map-options { margin-left:0; }
+}

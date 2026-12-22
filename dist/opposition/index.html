@@ -7,10 +7,13 @@
   <title>Local opposition & restrictions | U.S. Data Center Ecosystem Tracker</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M14 18h36v10H14zm0 18h36v10H14z' fill='%2314b8a6'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css?v=3.3">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="../view-filters.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="model.js?v=7" defer></script>
   <script src="county-map.js?v=4" defer></script>
-  <script src="app.js?v=25" defer></script>
+  <script src="../view-filters.js?v=3" defer></script>
+  <script src="filter-state.js?v=1" defer></script>
+  <script src="app.js?v=26" defer></script>
 </head>
 <body class="opposition-page">
   <a class="skip-link" href="#main">Skip to research</a>
@@ -23,50 +26,63 @@
       <div><p class="eyebrow">NSI opposition research</p><h1>Local opposition & restrictions</h1><p class="lede">Explore the decisions, concerns, and source material behind local data-center debates.</p></div>
       <div class="institutional-logos"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
     </div>
-    <p class="collection-note">These are reported local actions and research leads. Coverage varies; record counts do not measure public sentiment. A local rule does not establish opposition to every facility in its county.</p>
     <div id="loadStatus" class="load-status" role="status">Loading research records…</div>
     <div id="explorer" hidden>
-      <section class="metrics" aria-label="Filtered research summary">
-        <article><span>Research records</span><strong id="recordCount">—</strong><small id="recordShare"></small></article>
-        <article><span>States represented</span><strong id="stateCount">—</strong><small>In the current selection</small></article>
-      </section>
+      <details id="filterDetails" class="view-analysis filters-disclosure">
+        <summary>Filter records<span>Place, evidence, topics &amp; dates</span></summary>
+        <div class="view-analysis-content">
+          <form id="filters" class="filters-grid" role="search" aria-label="Filter local action records">
+            <label class="search-field"><span>Search places or notes</span><input id="search" name="q" type="search" placeholder="e.g. Ypsilanti, water, zoning" autocomplete="off"></label>
+            <label><span>State</span><select id="state" name="state"><option value="">All states</option></select></label>
+            <label><span>County</span><select id="county" name="county"><option value="">All counties</option></select></label>
+            <label><span>Action type</span><select id="action" name="action"><option value="">All actions</option></select></label>
+            <label><span>Status</span><select id="status" name="status"><option value="">All statuses</option></select></label>
+            <label><span>Evidence review</span><select id="review" name="review"><option value="">All records</option><option value="status">Status reviewed</option><option value="checked">Status / other source checks</option><option value="unreviewed">Research records</option></select></label>
+            <label><span>Facility context</span><select id="pipeline" name="pipeline"><option value="">All counties</option><option value="proposed">Proposed facilities only</option><option value="yes">Proposed / development facilities</option></select></label>
+            <label><span>Topic evidence</span><select id="topicBasis" name="topicBasis"><option value="workbook">Original workbook tags</option><option value="reviewed">Source-supported topics</option></select></label><label><span>Topic</span><select id="topic" name="topic"><option value="">All topics</option></select></label>
+            <label><span>Source-checked concern</span><select id="concern" name="concern"><option value="">All concerns / unreviewed</option></select></label>
+            <label><span>Reported date from</span><input id="from" name="from" type="date"></label>
+            <label><span>Reported date through</span><input id="through" name="through" type="date"></label>
+            <div class="filter-actions"><label class="checkbox"><input id="undated" name="undated" type="checkbox" checked> Include undated records</label><button id="resetFilters" type="button">Reset filters</button></div>
+          </form>
+        </div>
+      </details>
+      <p id="dateError" class="error" role="alert" hidden>Choose an end date on or after the start date.</p>
+      <section id="activeFilterBar" class="active-filter-bar" aria-label="Active map and record filters" tabindex="-1"></section>
       <section class="overview" aria-label="Research coverage">
         <article class="map-panel">
-          <div class="section-heading"><div><p class="eyebrow">Geography of local restrictions</p><h2 id="mapTitle">County moratoria</h2></div><button id="clearState" type="button">All states</button></div>
-          <div class="map-controls"><div class="map-switch" role="group" aria-label="Geographic view"><button id="countyView" type="button" aria-pressed="true">County moratoria</button><button id="topicView" type="button" aria-pressed="false">Main topics</button><button id="stateView" type="button" aria-pressed="false">State coverage</button></div><div class="map-filters"><label>Zoom to state <select id="mapState" aria-label="Map state"></select></label><label id="mapStatusControl">Status <select id="mapStatus" aria-label="Moratorium status"></select></label><label id="mapTopicBasisControl" hidden>Topic evidence <select id="mapTopicBasis"><option value="reviewed">Source-supported topics</option><option value="workbook">Original workbook tags</option></select></label><label id="mapTopicControl" hidden>Topic <select id="mapTopic" aria-label="Opposition topic"></select></label><label id="mapColorControl">Color counties by <select id="mapColor"><option value="status">Status</option><option value="scope">Jurisdiction type</option></select></label></div></div>
+          <div class="section-heading"><div><p class="eyebrow">Geography of local restrictions</p><h2 id="mapTitle">County moratoria</h2><p id="mapScope" class="map-scope" aria-live="polite"></p></div></div>
+          <div class="map-controls"><div class="map-switch" role="group" aria-label="Geographic view"><button id="countyView" type="button" aria-pressed="true">County moratoria</button><button id="topicView" type="button" aria-pressed="false">Main topics</button><button id="stateView" type="button" aria-pressed="false">State coverage</button></div><details class="map-options"><summary>Map options</summary><div class="map-filters"><label>Zoom to state <select id="mapState" aria-label="Map state"></select></label><label id="mapStatusControl">Status <select id="mapStatus" aria-label="Moratorium status"></select></label><label id="mapTopicBasisControl" hidden>Topic evidence <select id="mapTopicBasis"><option value="reviewed">Source-supported topics</option><option value="workbook">Original workbook tags</option></select></label><label id="mapTopicControl" hidden>Topic <select id="mapTopic" aria-label="Opposition topic"></select></label><label id="mapColorControl">Color counties by <select id="mapColor"><option value="status">Status</option><option value="scope">Jurisdiction type</option></select></label></div></details></div>
           <div class="map-canvas"><svg id="coverageMap" viewBox="0 0 1000 600" role="group" aria-label="Select a county to explore its moratorium records"></svg><div class="map-zoom" role="group" aria-label="Map zoom"><button id="mapZoomOut" type="button" aria-label="Zoom out">−</button><button id="mapZoomReset" type="button">Fit view</button><button id="mapZoomIn" type="button" aria-label="Zoom in">+</button></div><div id="mapHover" class="map-hover" hidden></div></div>
           <div id="mapLegend" class="map-key"></div>
           <p id="mapSummary" class="secondary" aria-live="polite"></p>
           <p id="mapNote" class="secondary">Reported enactments include historical records; current effect is not confirmed. Local or utility actions may cover only part of a county.</p>
-          <p id="statusCoverage" class="secondary"></p><p id="topicCoverage" class="secondary" hidden></p>
           <p class="map-help">Choose a state to zoom in · select a county for evidence · use +/− to zoom and drag to pan.</p>
         </article>
-        <article id="mapEvidence" class="reading-panel">
-          <p class="eyebrow">Read the evidence</p><h2>From a local action to its source</h2>
-          <p>Open a record to see its reported status, date basis, original sources, and any documented connection to a facility.</p>
-          <dl><dt>Research record</dt><dd>Collected for NSI’s research project. Its factual claims await an independent source check.</dd><dt>Source checked</dt><dd>Specified claims have been checked against the linked sources. This does not establish every claim or current legal status.</dd><dt>County context</dt><dd>A geographic connection, with no presumption that the action applies to a specific site.</dd></dl>
-          <a href="#methodology">Collection notes & attribution</a>
-        </article>
       </section>
+      <section class="metrics" aria-label="Filtered research summary">
+        <article><span>Research records</span><strong id="recordCount">—</strong><small id="recordShare"></small></article>
+        <article><span>States represented</span><strong id="stateCount">—</strong><small>In the current selection</small></article>
+      </section>
+      <details id="analysisDetails" class="view-analysis">
+        <summary>Analysis &amp; interpretation<span>County evidence and research coverage</span></summary>
+        <div class="view-analysis-content evidence-layout">
+          <article id="mapEvidence" class="reading-panel">
+            <p class="eyebrow">Read the evidence</p><h2>From a local action to its source</h2>
+            <p>Open a record to see its reported status, date basis, original sources, and any documented connection to a facility.</p>
+            <dl><dt>Research record</dt><dd>Collected for NSI’s research project. Its factual claims await an independent source check.</dd><dt>Source checked</dt><dd>Specified claims have been checked against the linked sources. This does not establish every claim or current legal status.</dd><dt>County context</dt><dd>A geographic connection, with no presumption that the action applies to a specific site.</dd></dl>
+            <a href="#methodology">Collection notes & attribution</a>
+          </article>
+          <div class="research-context">
+            <p class="collection-note">These are reported local actions and research leads. Coverage varies; record counts do not measure public sentiment. A local rule does not establish opposition to every facility in its county.</p>
+            <p id="statusCoverage" class="secondary"></p><p id="topicCoverage" class="secondary" hidden></p>
+            <p class="secondary">Facility context uses the selected inventory phase in the same county. A county match does not establish that a restriction applies. The broader topic-review queue ranks unfinished checks by Operating, Expanding, Proposed, Pre-proposal, Development and Cancelled facilities; Suspended and Unknown are excluded. Development does not necessarily mean construction has started. <a href="topic-review-facility-priorities.csv" download>Download the broader topic-review queue</a> · <a href="topic-review-priorities.csv" download>Proposed-only topic reviews</a> · <a href="review-priorities.csv" download>Status-review queue</a>.</p>
+          </div>
+        </div>
+      </details>
       <section class="records-panel" aria-labelledby="recordsTitle">
         <div class="section-heading"><div><p class="eyebrow">Browse the collection</p><h2 id="recordsTitle">Local action records</h2></div><button id="export" type="button">Export selection CSV</button></div>
         <div id="facilityContext" class="context-banner" hidden></div>
-        <form id="filters" class="filters-grid" role="search" aria-label="Filter local action records">
-          <label class="search-field"><span>Search places or notes</span><input id="search" name="q" type="search" placeholder="e.g. Ypsilanti, water, zoning" autocomplete="off"></label>
-          <label><span>State</span><select id="state" name="state"><option value="">All states</option></select></label>
-          <label><span>County</span><select id="county" name="county"><option value="">All counties</option></select></label>
-          <label><span>Action type</span><select id="action" name="action"><option value="">All actions</option></select></label>
-          <label><span>Status</span><select id="status" name="status"><option value="">All statuses</option></select></label>
-          <label><span>Evidence review</span><select id="review" name="review"><option value="">All records</option><option value="status">Status reviewed</option><option value="checked">Status / other source checks</option><option value="unreviewed">Research records</option></select></label>
-          <label><span>Facility context</span><select id="pipeline" name="pipeline"><option value="">All counties</option><option value="proposed">Proposed facilities only</option><option value="yes">Proposed / development facilities</option></select></label>
-          <label><span>Topic evidence</span><select id="topicBasis" name="topicBasis"><option value="workbook">Original workbook tags</option><option value="reviewed">Source-supported topics</option></select></label><label><span>Topic</span><select id="topic" name="topic"><option value="">All topics</option></select></label>
-          <label><span>Source-checked concern</span><select id="concern" name="concern"><option value="">All concerns / unreviewed</option></select></label>
-          <label><span>Reported date from</span><input id="from" name="from" type="date"></label>
-          <label><span>Reported date through</span><input id="through" name="through" type="date"></label>
-          <div class="filter-actions"><label class="checkbox"><input id="undated" name="undated" type="checkbox" checked> Include undated records</label><button id="resetFilters" type="button">Reset filters</button></div>
-        </form>
-        <p id="dateError" class="error" role="alert" hidden>Choose an end date on or after the start date.</p>
-        <p class="secondary">Facility context uses the selected inventory phase in the same county. A county match does not establish that a restriction applies. The broader topic-review queue ranks unfinished checks by Operating, Expanding, Proposed, Pre-proposal, Development and Cancelled facilities; Suspended and Unknown are excluded. Development does not necessarily mean construction has started. <a href="topic-review-facility-priorities.csv" download>Download the broader topic-review queue</a> · <a href="topic-review-priorities.csv" download>Proposed-only topic reviews</a> · <a href="review-priorities.csv" download>Status-review queue</a>.</p>
         <div class="results-heading"><p id="resultsSummary" role="status" aria-live="polite"></p><label>Sort <select id="sort"><option value="newest">Latest reported date</option><option value="oldest">Earliest reported date</option><option value="place">Place name</option><option value="proposed">Most proposed facility records</option><option value="pipeline">Most pipeline facility records</option></select></label></div>
         <div class="table-scroll"><table><caption class="sr-only">Filtered local opposition and restriction records</caption><thead><tr><th scope="col">Place</th><th scope="col">Action</th><th scope="col">Reported date</th><th scope="col">Status</th><th id="topicColumn" scope="col">Topics</th><th scope="col">Status / project evidence</th></tr></thead><tbody id="records"></tbody></table></div>
         <p id="empty" class="empty" hidden>No records match these filters. Try another place or reset the filters. Missing coverage does not indicate support for development.</p>

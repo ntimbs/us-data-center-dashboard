@@ -52,6 +52,22 @@
   function readFilters() {
     return Object.fromEntries([...keys.map(key => [key, form.elements.namedItem(key).value]), ["undated", $("undated").checked]]);
   }
+  const filterState = window.OppositionFilters;
+  const activeFilters = window.ViewFilters.createChips($("activeFilterBar"), {
+    read: () => ({ ...readFilters(), facility: facility?.id || "" }),
+    describe: state => filterState.describeFilters(state, mapMode, (key, value) => key === "facility" ? facilities[value]?.name || value : [...(form.elements.namedItem(key)?.options || [])].find(option => option.value === value)?.textContent || value),
+    onClear: clearViewFilter
+  });
+  let evidenceSelection = "";
+  function clearViewFilter(key) {
+    const next = filterState.resetFilters({ ...readFilters(), facility: facility?.id || "" }, mapMode, key);
+    for (const name of keys.filter(name => name !== "county")) form.elements.namedItem(name).value = next[name];
+    updateCounties();
+    $("county").value = next.county;
+    $("undated").checked = next.undated;
+    facility = facilities[next.facility] || null;
+    render();
+  }
   function writeUrl() {
     const params = new URLSearchParams();
     for (const [key, value] of Object.entries(readFilters())) {
@@ -108,12 +124,18 @@
     $("recordCount").textContent = filtered.length.toLocaleString();
     $("recordShare").textContent = `of ${meta.records.toLocaleString()} collected records`;
     $("stateCount").textContent = new Set(filtered.map(e => e.state)).size;
+    $("mapScope").textContent = `${filtered.length.toLocaleString()} matching ${mapMode === "counties" ? "moratorium " : ""}${filtered.length === 1 ? "record" : "records"} · ${$("stateCount").textContent} ${$("stateCount").textContent === "1" ? "state" : "states"}`
+      + (mapMode === "topics" ? ` · ${filters.topicBasis === "reviewed" ? "Source-supported topics" : "Original workbook tags"}` : "");
+    activeFilters.render();
     $("recordsTitle").textContent = mapMode === "counties" ? "Moratorium records" : mapMode === "topics" ? "Opposition topics & records" : "Local action records";
     $("facilityContext").hidden = !facility;
     if (facility) $("facilityContext").innerHTML = `<div><strong>${esc(facility.name)}</strong><p>Documented project links and same-county context. County records do not establish applicability to this facility.</p></div><button id="clearFacility" type="button">Clear facility context</button>`;
     $("clearFacility")?.addEventListener("click", () => { facility = null; render(); });
     $("mapColor").disabled = mapMode !== "counties";
     map.update({ mapMode, filtered, selectedState: filters.state, selectedCounty: filters.county, eventById, colorBy: $("mapColor").value, selectedTopic: filters.topic, topicBasis: filters.topicBasis });
+    const selection = mapMode !== "states" && filters.county ? `${mapMode}:${filters.county}` : "";
+    if (selection && selection !== evidenceSelection) $("analysisDetails").open = true;
+    evidenceSelection = selection;
     const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
     page = Math.min(page, pages - 1);
     const start = page * pageSize, shown = filtered.slice(start, start + pageSize);
@@ -175,7 +197,7 @@
   form.addEventListener("submit", e => e.preventDefault());
   form.addEventListener("input", e => { if (e.target.id === "state") { $("county").value = ""; updateCounties(); } render(); });
   $("sort").addEventListener("change", () => render());
-  $("resetFilters").addEventListener("click", () => { form.reset(); facility = null; $("sort").value = "newest"; updateCounties(); changeMapMode(mapMode); });
+  $("resetFilters").addEventListener("click", () => clearViewFilter("all"));
   $("countyView").addEventListener("click", () => changeMapMode("counties"));
   $("topicView").addEventListener("click", () => changeMapMode("topics"));
   $("mapTopicBasis").addEventListener("change", () => { $("topicBasis").value = $("mapTopicBasis").value; render(); });
@@ -184,7 +206,6 @@
   $("mapStatus").addEventListener("change", () => { $("status").value = $("mapStatus").value; render(); });
   $("mapColor").addEventListener("change", () => render(false));
   $("mapState").addEventListener("change", () => { facility = null; $("state").value = $("mapState").value; $("county").value = ""; updateCounties(); render(); });
-  $("clearState").addEventListener("click", () => { $("state").value = ""; $("county").value = ""; facility = null; updateCounties(); render(); });
   $("previous").addEventListener("click", () => { page--; render(false); });
   $("next").addEventListener("click", () => { page++; render(false); });
   $("export").addEventListener("click", () => {

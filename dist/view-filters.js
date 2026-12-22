@@ -45,12 +45,12 @@
     return chips.length ? chips.map(chip => `<button type="button" class="filter-chip" data-filter-chip data-filter-key="${escape(chip.key)}" aria-label="${escape(chip.clearLabel)}" title="${escape(chip.title)}"><span>${escape(chip.label)}</span><span aria-hidden="true">×</span></button>`).join("") : '<span class="filter-chip-empty">No active filters</span>';
   }
 
-  function createChips(element, { read, defaults, onClear }) {
+  function createChips(element, { read, defaults, onClear, describe = describeFilters }) {
     element.innerHTML = '<span class="filter-chip-heading">Active filters</span><div class="filter-chip-list"></div><button type="button" class="filter-clear-all" data-filter-key="all" hidden>Clear filters</button><span class="filter-status" role="status" aria-atomic="true"></span>';
     const list = element.querySelector(".filter-chip-list"), clearAll = element.querySelector(".filter-clear-all"), status = element.querySelector("[role=status]");
     let signature = "";
     function render() {
-      const chips = describeFilters(read(), defaults), nextSignature = JSON.stringify(chips);
+      const chips = describe(read(), defaults), nextSignature = JSON.stringify(chips);
       if (signature === nextSignature) return;
       signature = nextSignature;
       list.innerHTML = chipsMarkup(chips);
