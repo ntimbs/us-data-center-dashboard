@@ -56,9 +56,9 @@
   }
 
   function facilityCsv(records, context, pageUrl) {
-    const headers = ["facility_id", "facility_name", "operator", "project_status", "reported_capacity_mw", "reported_expected_online_year", "added_to_inventory", "area_id", "area_name", "timeline_basis", "through_year", "search_query", "details_url"];
+    const headers = ["facility_id", "facility_name", "operator", "project_status", "reported_capacity_mw", "reported_expected_online_year", "added_to_inventory", "area_id", "area_name", "timeline_basis", "through_year", "search_query", "operator_filter", "details_url"];
     const rows = records.map(f => [f.id, f.name, f.operator, f.phase, Number.isFinite(f.mw) ? f.mw : null, f.onlineYear, f.dateCreated,
-      context.areaId, context.areaName, context.basis, context.year, context.query, new URL(facilityHref(f.id), pageUrl).href]);
+      context.areaId, context.areaName, context.basis, context.year, context.query, context.operatorFilter, new URL(facilityHref(f.id), pageUrl).href]);
     const csvCell = value => {
       let text = String(value ?? "");
       if (typeof value === "string" && (/^[\s]*[=+@-]/.test(text) || /^[\t\r\n]/.test(text))) text = `'${text}`;

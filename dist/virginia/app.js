@@ -16,7 +16,7 @@
     "facilityLayer","tooltip","legend","zoomOut","zoomReset","zoomIn","scatterplot","scatterTitle","pearsonStat",
     "interpretTitle","interpretText","cellArea","pairCount","detailPanel","resetButton","outcomeHelp","compareHelp",
     "guideButton","guideModal","guideClose","guideNav","guideContent","policySummary","timelineBasis","timelineRange",
-    "timelineYearLabel","timelineMin","timelineMax","timelineCoverage","timelinePlay","capacitySummary"
+    "timelineYearLabel","timelineMin","timelineMax","timelineCoverage","timelinePlay","capacitySummary","operatorFilterControl","operatorContext"
   ].map(id => [id, document.getElementById(id)]));
 
   let outcome = "facilityCount";
@@ -34,6 +34,10 @@
   let sharing = null;
   const areaTable = window.AreaFacilities;
   const facilityTable = areaTable.createTable(() => sharing?.sync());
+  const operatorModel = window.OperatorFilter;
+  const operatorFilter = operatorModel.createFilter(els.operatorFilterControl, els.operatorContext, facilities, () => {
+    stopTimeline(); renderTimelineCoverage(); update();
+  });
 
   function inventoryAddedYear(f) {
     const match=String(f.dateCreated||"").match(/^(\d{4})/);
@@ -60,7 +64,9 @@
   }
   function stopTimeline(){if(timelineTimer)clearInterval(timelineTimer);timelineTimer=null;els.timelinePlay.textContent="Play";}
   function renderTimelineCoverage(){
-    const bounds=timelineBounds(),shown=facilities.filter(matchesTimeline).length;
+    const operatorRecords=facilities.filter(f=>operatorModel.matchesOperator(f,operatorFilter.getValue()));
+    const dated=operatorRecords.filter(f=>Number.isInteger(facilityTimelineYear(f))).length;
+    const bounds={dated,undated:operatorRecords.length-dated},shown=operatorRecords.filter(matchesTimeline).length;
     els.timelineYearLabel.textContent=timelineYear;
     els.timelineRange.setAttribute("aria-valuetext",`Cumulative through ${timelineYear}`);
     els.timelineCoverage.textContent=timelineMode==="inventory"
@@ -74,7 +80,7 @@
     els.timelineMin.textContent=bounds.min;els.timelineMax.textContent=bounds.max;renderTimelineCoverage();
   }
   function reaggregateFacilities(){
-    visibleFacilities=facilities.filter(matchesTimeline);
+    visibleFacilities=facilities.filter(f=>matchesTimeline(f)&&operatorModel.matchesOperator(f,operatorFilter.getValue()));
     spatial.aggregateFacilities(cells, visibleFacilities, "countyId");
   }
   function playTimeline(){
@@ -103,21 +109,22 @@
 
   const viewDefaults = {
     ...areaTable.defaults,
-    outcome:"facilityCount", comparison:"hvLineKm", display:"outcome", county:"", points:false,
+    outcome:"facilityCount", comparison:"hvLineKm", display:"outcome", county:"", points:false, operator:"",
     basis:"inventory", year:timelineBounds("inventory").max
   };
   const viewChoices = {
-    sort:areaTable.sortKeys, direction:["asc", "desc"],
+    sort:areaTable.sortKeys, direction:["asc", "desc"], operator:operatorFilter.values,
     outcome:[...outcomeKeys], comparison:variables.filter(v => !outcomeKeys.has(v.key)).map(v => v.key),
     display:["outcome", "comparison", "bivariate"], county:["", ...byId.keys()], basis:["inventory", "online"]
   };
   function viewState() {
-    return { outcome, comparison, display, county:selectedId || "", points:els.pointToggle.checked, basis:timelineMode, year:timelineYear,
+    return { outcome, comparison, display, county:selectedId || "", points:els.pointToggle.checked, basis:timelineMode, year:timelineYear, operator:operatorFilter.getValue(),
       ...(selectedId ? facilityTable.getState() : areaTable.defaults) };
   }
   function applyViewState(saved, params) {
     stopTimeline();
     facilityTable.reset();
+    operatorFilter.setValue(saved.operator);
     outcome=els.outcomeSelect.value=saved.outcome;
     comparison=els.compareSelect.value=saved.comparison;
     display=saved.display;
@@ -255,7 +262,8 @@
   function positionTooltip(event) { const r=els.mapShell.getBoundingClientRect(); els.tooltip.style.left=`${Math.min(event.clientX-r.left+13,r.width-290)}px`; els.tooltip.style.top=`${Math.max(8,event.clientY-r.top-72)}px`; }
 
   function renderSummary() {
-    spatial.renderCapacity(els.capacitySummary, visibleFacilities, "Virginia capacity · current timeline");
+    spatial.renderCapacity(els.capacitySummary, visibleFacilities, "Virginia capacity · current selection");
+    operatorFilter.renderContext(visibleFacilities.length);
     stats=computeStats();
     const occupied=cells.filter(c=>c.facilityCount>0).length;
     els.sampleCount.textContent=`${fmt.format(cells.length)} county equivalents`;
@@ -303,7 +311,7 @@
     els.detailPanel.querySelector(".detail-badge").insertAdjacentHTML("afterend", `${spatial.detailShareMarkup()}<div id="areaFacilityTable"></div>`);
     facilityTable.mount(document.getElementById("areaFacilityTable"), visibleFacilities, {
       areaKey:"countyId", areaId:id, areaName:c.countyName,
-      title:"Facilities in this county or city", basis:timelineMode, year:timelineYear
+      title:"Facilities in this county or city", basis:timelineMode, year:timelineYear, operatorFilter:operatorFilter.getValue()
     });
     els.detailPanel.querySelector(".close-detail").addEventListener("click", clearSelection);
     els.detailPanel.classList.add("open"); renderMap(); renderScatter();
@@ -315,8 +323,8 @@
   function exportCsv(){
     const keys=["id","countyName","shortName","lon","lat","landAreaSqKm","facilityCount","reportedMw","knownMwCount","operatingCount","pipelineCount","directOppositionCount","plantCount","plantOperatingMw","plantNameplateMw","hvLineKm","queueActiveMw","waterFactor","waterClass","waterWithdrawalMgd","riskScore","droughtScore","wildfireScore","floodScore","heatScore","cbpEstablishments","localActionCount","neighbors"];
     keys.push(...spatial.capacityExportKeys);
-    const rows=[keys,...cells.map(c=>keys.map(k=>Array.isArray(c[k])?c[k].join(";"):c[k]))];
-    const csv=rows.map(row=>row.map(v=>`"${String(v??"").replaceAll('"','""')}"`).join(",")).join("\n");
+    const rows=[[...keys,"operator_filter"],...cells.map(c=>[...keys.map(k=>Array.isArray(c[k])?c[k].join(";"):c[k]),operatorFilter.getValue()])];
+    const csv=rows.map(row=>row.map(operatorModel.csvCell).join(",")).join("\n");
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="virginia_county_dashboard_export.csv";a.click();URL.revokeObjectURL(a.href);
   }
 
@@ -328,7 +336,7 @@
   els.timelineRange.addEventListener("input",()=>{stopTimeline();timelineYear=Number(els.timelineRange.value);renderTimelineCoverage();update();});
   els.timelinePlay.addEventListener("click",playTimeline);
   document.querySelectorAll(".display-button").forEach(b=>b.addEventListener("click",()=>{display=b.dataset.display;document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x===b));update();}));
-  els.resetButton.addEventListener("click",()=>{stopTimeline();facilityTable.reset();outcome="facilityCount";comparison="hvLineKm";display="outcome";els.outcomeSelect.value=outcome;els.compareSelect.value=comparison;els.countySelect.value="";els.pointToggle.checked=false;timelineMode="inventory";els.timelineBasis.value=timelineMode;configureTimeline(true);document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x.dataset.display==="outcome"));selectedId=null;els.detailPanel.classList.remove("open");els.detailPanel.innerHTML='<div class="detail-empty"><span class="detail-hex county-detail-mark"></span><h2>Select a county</h2><p>Choose a county or independent city to inspect its data centers, power context, resources, and neighboring geographies.</p></div>';resetView();update();});
+  els.resetButton.addEventListener("click",()=>{stopTimeline();facilityTable.reset();operatorFilter.setValue("");outcome="facilityCount";comparison="hvLineKm";display="outcome";els.outcomeSelect.value=outcome;els.compareSelect.value=comparison;els.countySelect.value="";els.pointToggle.checked=false;timelineMode="inventory";els.timelineBasis.value=timelineMode;configureTimeline(true);document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x.dataset.display==="outcome"));selectedId=null;els.detailPanel.classList.remove("open");els.detailPanel.innerHTML='<div class="detail-empty"><span class="detail-hex county-detail-mark"></span><h2>Select a county</h2><p>Choose a county or independent city to inspect its data centers, power context, resources, and neighboring geographies.</p></div>';resetView();update();});
   els.exportButton.addEventListener("click",exportCsv); els.zoomIn.addEventListener("click",()=>zoom(1.35));els.zoomOut.addEventListener("click",()=>zoom(1/1.35));els.zoomReset.addEventListener("click",resetView);
   els.guideButton.addEventListener("click",openGuide); els.guideClose.addEventListener("click",closeGuide);
   els.guideModal.addEventListener("click",event=>{if(event.target===els.guideModal)closeGuide();});
@@ -341,9 +349,9 @@
   function registerWebMcp(){
     const context=document.modelContext;if(!context?.registerTool)return;
     const register=t=>{try{Promise.resolve(context.registerTool(t)).catch(()=>{});}catch(_){}};
-    register({name:"set_virginia_county_analysis",title:"Set Virginia county analysis",description:"Choose the Virginia county outcome, comparison variable, and map display.",inputSchema:{type:"object",properties:{outcome:{type:"string",enum:[...outcomeKeys]},comparison:{type:"string",enum:variables.filter(v=>!outcomeKeys.has(v.key)).map(v=>v.key)},display:{type:"string",enum:["outcome","comparison","bivariate"]}},additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:false},execute(input){if(input.outcome){outcome=input.outcome;els.outcomeSelect.value=outcome}if(input.comparison){comparison=input.comparison;els.compareSelect.value=comparison}if(input.display){display=input.display;document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x.dataset.display===display))}update();return{counties:cells.length,outcome,comparison,display,pearson:stats.pearson,moransI:stats.moran,spatialLagR:stats.spatial};}});
+    register({name:"set_virginia_county_analysis",title:"Set Virginia county analysis",description:"Choose the Virginia county outcome, comparison variable, and map display.",inputSchema:{type:"object",properties:{operator:{type:"string",description:"Exact listed operator name; an empty string selects all operators."},outcome:{type:"string",enum:[...outcomeKeys]},comparison:{type:"string",enum:variables.filter(v=>!outcomeKeys.has(v.key)).map(v=>v.key)},display:{type:"string",enum:["outcome","comparison","bivariate"]}},additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:false},execute(input){if(input.operator!==undefined){if(!operatorFilter.values.includes(input.operator))throw new Error("Unknown listed operator.");operatorFilter.setValue(input.operator);stopTimeline();renderTimelineCoverage();}if(input.outcome){outcome=input.outcome;els.outcomeSelect.value=outcome}if(input.comparison){comparison=input.comparison;els.compareSelect.value=comparison}if(input.display){display=input.display;document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x.dataset.display===display))}update();return{counties:cells.length,outcome,comparison,display,pearson:stats.pearson,moransI:stats.moran,spatialLagR:stats.spatial};}});
     register({name:"select_virginia_county",title:"Select Virginia county",description:"Open details for one Virginia county-equivalent FIPS code.",inputSchema:{type:"object",properties:{countyFips:{type:"string"}},required:["countyFips"],additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:false},execute(input){if(!input||!byId.has(input.countyFips))throw new Error("Unknown Virginia county FIPS code.");selectCounty(input.countyFips);return{selected:input.countyFips,county:byId.get(input.countyFips).countyName};}});
-    register({name:"read_virginia_county_summary",title:"Read Virginia county summary",description:"Return the current Virginia county selection and descriptive spatial statistics.",inputSchema:{type:"object",properties:{},additionalProperties:false},annotations:{readOnlyHint:true,untrustedContentHint:false},execute(){return{counties:cells.length,occupied:cells.filter(c=>c.facilityCount>0).length,outcome,comparison,pearson:stats.pearson,moransI:stats.moran,spatialLagR:stats.spatial,snapshot:meta.snapshot};}});
+    register({name:"read_virginia_county_summary",title:"Read Virginia county summary",description:"Return the current Virginia county selection and descriptive spatial statistics.",inputSchema:{type:"object",properties:{},additionalProperties:false},annotations:{readOnlyHint:true,untrustedContentHint:false},execute(){return{counties:cells.length,occupied:cells.filter(c=>c.facilityCount>0).length,selectedFacilities:visibleFacilities.length,operator:operatorFilter.getValue(),outcome,comparison,pearson:stats.pearson,moransI:stats.moran,spatialLagR:stats.spatial,snapshot:meta.snapshot};}});
   }
   sharing=spatial.createSharing({defaults:viewDefaults, choices:viewChoices, read:viewState, apply:applyViewState});
   sharing.restore(); registerWebMcp();

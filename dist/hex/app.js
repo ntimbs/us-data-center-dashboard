@@ -28,7 +28,7 @@
     "interpretTitle","interpretText","cellArea","pairCount","detailPanel","resetButton","outcomeHelp","compareHelp",
     "guideButton","guideModal","guideClose","guideNav","guideContent","statusChecks","activityChecks","capacityChecks","powerChecks",
     "statusSelection","activitySelection","capacitySelection","powerSelection","timelineBasis","timelineRange",
-    "timelineYearLabel","timelineMin","timelineMax","timelineCoverage","timelinePlay","capacitySummary"
+    "timelineYearLabel","timelineMin","timelineMax","timelineCoverage","timelinePlay","capacitySummary","operatorFilterControl","operatorContext"
   ].map(id => [id, document.getElementById(id)]));
   let outcome = "facilityCount";
   let comparison = "hvLineKm";
@@ -46,6 +46,10 @@
   let sharing = null;
   const areaTable = window.AreaFacilities;
   const facilityTable = areaTable.createTable(() => sharing?.sync());
+  const operatorModel = window.OperatorFilter;
+  const operatorFilter = operatorModel.createFilter(els.operatorFilterControl, els.operatorContext, allFacilities, () => {
+    stopTimeline(); renderTimelineCoverage(); update({reaggregate:true});
+  });
 
   function inventoryAddedYear(f) {
     const match=String(f.dateCreated||"").match(/^(\d{4})/);
@@ -72,7 +76,9 @@
   }
   function stopTimeline(){if(timelineTimer)clearInterval(timelineTimer);timelineTimer=null;els.timelinePlay.textContent="Play";}
   function renderTimelineCoverage(){
-    const bounds=timelineBounds(),shown=allFacilities.filter(matchesTimeline).length;
+    const operatorRecords=allFacilities.filter(f=>operatorModel.matchesOperator(f,operatorFilter.getValue()));
+    const dated=operatorRecords.filter(f=>Number.isInteger(facilityTimelineYear(f))).length;
+    const bounds={dated,undated:operatorRecords.length-dated},shown=operatorRecords.filter(matchesTimeline).length;
     els.timelineYearLabel.textContent=timelineYear;
     els.timelineRange.setAttribute("aria-valuetext",`Cumulative through ${timelineYear}`);
     els.timelineCoverage.textContent=timelineMode==="inventory"
@@ -129,10 +135,11 @@
     filterGroups[name].container.querySelectorAll("input").forEach(input=>{input.checked=wanted.has(input.value);});
   }
   function currentFacilityFilters() {
-    return { statuses:selectedValues("status"), activities:selectedValues("activity"), capacities:selectedValues("capacity"), powerSources:selectedValues("power"), timelineBasis:timelineMode, throughYear:timelineYear };
+    return { operator:operatorFilter.getValue(), statuses:selectedValues("status"), activities:selectedValues("activity"), capacities:selectedValues("capacity"), powerSources:selectedValues("power"), timelineBasis:timelineMode, throughYear:timelineYear };
   }
   function matchesFacilityFilters(f,q,omitGroup=null) {
     if(!matchesTimeline(f)) return false;
+    if(!operatorModel.matchesOperator(f,q.operator)) return false;
     if (omitGroup!=="status"&&!q.statuses.includes(filterGroupDefs.status.key(f))) return false;
     if (omitGroup!=="activity"&&!q.activities.includes(filterGroupDefs.activity.key(f))) return false;
     if (omitGroup!=="capacity"&&!q.capacities.includes(filterGroupDefs.capacity.key(f))) return false;
@@ -160,18 +167,18 @@
 
   const viewDefaults = {
     ...areaTable.defaults,
-    outcome:"facilityCount", comparison:"hvLineKm", display:"outcome", state:"", land:"0", points:false,
+    outcome:"facilityCount", comparison:"hvLineKm", display:"outcome", state:"", land:"0", points:false, operator:"",
     basis:"inventory", year:timelineBounds("inventory").max, hex:"",
     ...Object.fromEntries(Object.entries(filterGroups).map(([name, group]) => [name, group.categories.map(([label]) => label)]))
   };
   const viewChoices = {
-    sort:areaTable.sortKeys, direction:["asc", "desc"],
+    sort:areaTable.sortKeys, direction:["asc", "desc"], operator:operatorFilter.values,
     outcome:[...outcomeKeys], comparison:variables.filter(v => !outcomeKeys.has(v.key)).map(v => v.key),
     display:["outcome", "comparison", "bivariate"], state:["", ...new Set(cells.map(c => c.state).filter(Boolean))],
     land:["0", "0.25", "0.5"], basis:["inventory", "online"], hex:["", ...byId.keys()]
   };
   function viewState() {
-    return { outcome, comparison, display, state:els.stateFilter.value, land:els.landFilter.value, points:els.pointToggle.checked,
+    return { outcome, comparison, display, state:els.stateFilter.value, land:els.landFilter.value, points:els.pointToggle.checked, operator:operatorFilter.getValue(),
       ...(selectedId ? facilityTable.getState() : areaTable.defaults),
       basis:timelineMode, year:timelineYear, hex:selectedId || "",
       ...Object.fromEntries(Object.keys(filterGroups).map(name => [name, selectedValues(name)])) };
@@ -179,6 +186,7 @@
   function applyViewState(saved, params) {
     stopTimeline();
     facilityTable.reset();
+    operatorFilter.setValue(saved.operator);
     outcome=els.outcomeSelect.value=saved.outcome;
     comparison=els.compareSelect.value=saved.comparison;
     display=saved.display;
@@ -348,6 +356,7 @@
     const sampleFacilities=selectedFacilities.filter(f=>visibleIds.has(f.hexId));
     const visibleFacilities=sampleFacilities.length;
     spatial.renderCapacity(els.capacitySummary, sampleFacilities, "Capacity across visible hexagons");
+    operatorFilter.renderContext(sampleFacilities.length);
     els.sampleCount.textContent=`${fmt.format(filtered.length)} hexagons`;
     els.coverageText.textContent=`${fmt.format(visibleFacilities)} selected facilities · ${fmt.format(occupied)} occupied · ${fmt.format(stats.pairs)} areas with both measures`;
     els.metricHexes.textContent=fmt.format(filtered.length);
@@ -393,7 +402,7 @@
     els.detailPanel.querySelector(".detail-badge").insertAdjacentHTML("afterend", `${spatial.detailShareMarkup()}<div id="areaFacilityTable"></div>`);
     facilityTable.mount(document.getElementById("areaFacilityTable"), selectedFacilities, {
       areaKey:"hexId", areaId:id, areaName:[c.id, c.countyName, c.state].filter(Boolean).join(" · "),
-      title:"Facilities in this hexagon", basis:timelineMode, year:timelineYear
+      title:"Facilities in this hexagon", basis:timelineMode, year:timelineYear, operatorFilter:operatorFilter.getValue()
     });
     els.detailPanel.querySelector(".close-detail").addEventListener("click", clearSelection);
     els.detailPanel.classList.add("open"); renderMap();
@@ -412,8 +421,8 @@
   function exportCsv(){
     const keys=["id","region","state","countyFips","countyName","xAea","yAea","lon","lat","landFraction","facilityCount","reportedMw","knownMwCount","operatingCount","pipelineCount","directOppositionCount","plantCount","plantOperatingMw","plantNameplateMw","hvLineKm","queueActiveMw","industrialPrice2024","industrialPriceReal2020","industrialPriceVariance","waterFactor","waterClass","waterWithdrawalMgd","riskScore","droughtScore","wildfireScore","floodScore","heatScore","cbpEstablishments","incentive","electricityTax","moratoriums","policyBills","policyPassed","localActionCount","neighbors"];
     keys.push(...spatial.capacityExportKeys);
-    const rows=[keys,...filtered.map(c=>keys.map(k=>Array.isArray(c[k])?c[k].join(";"):c[k]))];
-    const csv=rows.map(row=>row.map(v=>`"${String(v??"").replaceAll('"','""')}"`).join(",")).join("\n");
+    const rows=[[...keys,"operator_filter"],...filtered.map(c=>[...keys.map(k=>Array.isArray(c[k])?c[k].join(";"):c[k]),operatorFilter.getValue()])];
+    const csv=rows.map(row=>row.map(operatorModel.csvCell).join(",")).join("\n");
     const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`us_hex_grid_${meta.cellWidthKm}km_filtered.csv`;a.click();URL.revokeObjectURL(a.href);
   }
   els.outcomeSelect.addEventListener("change",()=>{outcome=els.outcomeSelect.value;update();});
@@ -428,7 +437,7 @@
     update({reaggregate:true});
   }));
   document.querySelectorAll(".display-button").forEach(b=>b.addEventListener("click",()=>{display=b.dataset.display;document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x===b));update();}));
-  els.resetButton.addEventListener("click",()=>{stopTimeline();facilityTable.reset();outcome="facilityCount";comparison="hvLineKm";display="outcome";els.outcomeSelect.value=outcome;els.compareSelect.value=comparison;els.stateFilter.value="";els.landFilter.value="0";els.pointToggle.checked=false;timelineMode="inventory";els.timelineBasis.value=timelineMode;configureTimeline(true);Object.entries(filterGroups).forEach(([name,group])=>setGroupSelection(name,group.categories.map(([label])=>label)));document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x.dataset.display==="outcome"));selectedId=null;els.detailPanel.classList.remove("open");els.detailPanel.innerHTML='<div class="detail-empty"><span class="detail-hex"></span><h2>Select a hexagon</h2><p>Choose a cell to inspect its outcome, context measures, source geography, and neighbors.</p></div>';resetView();update({reaggregate:true});});
+  els.resetButton.addEventListener("click",()=>{stopTimeline();facilityTable.reset();operatorFilter.setValue("");outcome="facilityCount";comparison="hvLineKm";display="outcome";els.outcomeSelect.value=outcome;els.compareSelect.value=comparison;els.stateFilter.value="";els.landFilter.value="0";els.pointToggle.checked=false;timelineMode="inventory";els.timelineBasis.value=timelineMode;configureTimeline(true);Object.entries(filterGroups).forEach(([name,group])=>setGroupSelection(name,group.categories.map(([label])=>label)));document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x.dataset.display==="outcome"));selectedId=null;els.detailPanel.classList.remove("open");els.detailPanel.innerHTML='<div class="detail-empty"><span class="detail-hex"></span><h2>Select a hexagon</h2><p>Choose a cell to inspect its outcome, context measures, source geography, and neighbors.</p></div>';resetView();update({reaggregate:true});});
   els.exportButton.addEventListener("click",exportCsv); els.zoomIn.addEventListener("click",()=>zoom(1.35));els.zoomOut.addEventListener("click",()=>zoom(1/1.35));els.zoomReset.addEventListener("click",resetView);
   els.guideButton.addEventListener("click",openGuide); els.guideClose.addEventListener("click",closeGuide);
   els.guideModal.addEventListener("click",event=>{if(event.target===els.guideModal)closeGuide();});
@@ -441,7 +450,7 @@
   function registerWebMcp(){
     const context=document.modelContext;if(!context?.registerTool)return;
     const register=t=>{try{Promise.resolve(context.registerTool(t)).catch(()=>{});}catch(_){}};
-    register({name:"set_hex_analysis",title:"Set hex-grid analysis",description:"Choose variables, geography, display, and facility categories; the selected facilities are re-aggregated into the grid.",inputSchema:{type:"object",properties:{outcome:{type:"string",enum:[...outcomeKeys]},comparison:{type:"string",enum:variables.filter(v=>!outcomeKeys.has(v.key)).map(v=>v.key)},state:{type:"string"},display:{type:"string",enum:["outcome","comparison","bivariate"]},statuses:{type:"array",items:{type:"string",enum:filterGroups.status.categories.map(x=>x[0])}},activities:{type:"array",items:{type:"string",enum:filterGroups.activity.categories.map(x=>x[0])}},capacities:{type:"array",items:{type:"string",enum:filterGroups.capacity.categories.map(x=>x[0])}},powerSources:{type:"array",items:{type:"string",enum:filterGroups.power.categories.map(x=>x[0])}}},additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:false},execute(input){const allowed=new Set(["outcome","comparison","state","display","statuses","activities","capacities","powerSources"]);if(!input||typeof input!=="object"||Array.isArray(input)||Object.keys(input).some(k=>!allowed.has(k)))throw new Error("Invalid analysis inputs.");if(input.outcome){outcome=input.outcome;els.outcomeSelect.value=outcome}if(input.comparison){comparison=input.comparison;els.compareSelect.value=comparison}if(input.state!==undefined){els.stateFilter.value=input.state}if(input.display){display=input.display;document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x.dataset.display===display))}if(input.statuses)setGroupSelection("status",input.statuses);if(input.activities)setGroupSelection("activity",input.activities);if(input.capacities)setGroupSelection("capacity",input.capacities);if(input.powerSources)setGroupSelection("power",input.powerSources);const changed=["statuses","activities","capacities","powerSources"].some(k=>Object.prototype.hasOwnProperty.call(input,k));update({reaggregate:changed});return{hexagons:filtered.length,selectedFacilities:selectedFacilities.filter(f=>new Set(filtered.map(c=>c.id)).has(f.hexId)).length,outcome,comparison,display,pearson:stats.pearson,moransI:stats.moran,spatialLagR:stats.spatial};}});
+    register({name:"set_hex_analysis",title:"Set hex-grid analysis",description:"Choose variables, geography, display, and facility categories; the selected facilities are re-aggregated into the grid.",inputSchema:{type:"object",properties:{operator:{type:"string",description:"Exact listed operator name; an empty string selects all operators."},outcome:{type:"string",enum:[...outcomeKeys]},comparison:{type:"string",enum:variables.filter(v=>!outcomeKeys.has(v.key)).map(v=>v.key)},state:{type:"string"},display:{type:"string",enum:["outcome","comparison","bivariate"]},statuses:{type:"array",items:{type:"string",enum:filterGroups.status.categories.map(x=>x[0])}},activities:{type:"array",items:{type:"string",enum:filterGroups.activity.categories.map(x=>x[0])}},capacities:{type:"array",items:{type:"string",enum:filterGroups.capacity.categories.map(x=>x[0])}},powerSources:{type:"array",items:{type:"string",enum:filterGroups.power.categories.map(x=>x[0])}}},additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:false},execute(input){const allowed=new Set(["operator","outcome","comparison","state","display","statuses","activities","capacities","powerSources"]);if(!input||typeof input!=="object"||Array.isArray(input)||Object.keys(input).some(k=>!allowed.has(k)))throw new Error("Invalid analysis inputs.");if(input.operator!==undefined){if(!operatorFilter.values.includes(input.operator))throw new Error("Unknown listed operator.");operatorFilter.setValue(input.operator);stopTimeline();renderTimelineCoverage();}if(input.outcome){outcome=input.outcome;els.outcomeSelect.value=outcome}if(input.comparison){comparison=input.comparison;els.compareSelect.value=comparison}if(input.state!==undefined){els.stateFilter.value=input.state}if(input.display){display=input.display;document.querySelectorAll(".display-button").forEach(x=>x.classList.toggle("active",x.dataset.display===display))}if(input.statuses)setGroupSelection("status",input.statuses);if(input.activities)setGroupSelection("activity",input.activities);if(input.capacities)setGroupSelection("capacity",input.capacities);if(input.powerSources)setGroupSelection("power",input.powerSources);const changed=["operator","statuses","activities","capacities","powerSources"].some(k=>Object.prototype.hasOwnProperty.call(input,k));update({reaggregate:changed});return{hexagons:filtered.length,selectedFacilities:selectedFacilities.filter(f=>new Set(filtered.map(c=>c.id)).has(f.hexId)).length,outcome,comparison,display,pearson:stats.pearson,moransI:stats.moran,spatialLagR:stats.spatial};}});
     register({name:"select_hexagon",title:"Select hexagon",description:"Open details for one exact analysis-cell ID.",inputSchema:{type:"object",properties:{hexId:{type:"string"}},required:["hexId"],additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:false},execute(input){if(!input||Object.keys(input).length!==1||typeof input.hexId!=="string"||!byId.has(input.hexId))throw new Error("Unknown hexagon ID.");selectCell(input.hexId);return{selected:input.hexId};}});
     register({name:"read_spatial_summary",title:"Read spatial summary",description:"Return the current grid selection, facility filters, and descriptive spatial statistics.",inputSchema:{type:"object",properties:{},additionalProperties:false},annotations:{readOnlyHint:true,untrustedContentHint:false},execute(input){if(input&&Object.keys(input).length)throw new Error("This tool takes no inputs.");const visibleIds=new Set(filtered.map(c=>c.id));return{hexagons:filtered.length,occupied:filtered.filter(c=>c.facilityCount>0).length,selectedFacilities:selectedFacilities.filter(f=>visibleIds.has(f.hexId)).length,facilityFilters:currentFacilityFilters(),outcome,comparison,pearson:stats.pearson,moransI:stats.moran,spatialLagR:stats.spatial,snapshot:meta.snapshot};}});
   }

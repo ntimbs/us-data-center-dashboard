@@ -17,7 +17,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M32 9l19 11v22L32 53 13 42V20z' fill='none' stroke='%232dd4bf' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=3.3">
   <link rel="stylesheet" href="../layout.css?v=1">
-  <link rel="stylesheet" href="../spatial-explorer.css?v=4">
+  <link rel="stylesheet" href="../spatial-explorer.css?v=5">
 </head>
 <body>
   <header class="topbar">
@@ -44,6 +44,7 @@
       <label class="field"><span>Outcome</span><select id="outcomeSelect" aria-describedby="outcomeHelp"></select><small id="outcomeHelp" class="variable-help"></small></label>
       <label class="field"><span>Comparison variable</span><select id="compareSelect" aria-describedby="compareHelp"></select><small id="compareHelp" class="variable-help"></small></label>
       <label class="field"><span>State</span><select id="stateFilter"><option value="">All states</option></select></label>
+      <div id="operatorFilterControl" class="operator-filter"></div>
       <label class="field"><span>Minimum land share</span><select id="landFilter"><option value="0">Any land share</option><option value="0.25">25% or more</option><option value="0.5">50% or more</option></select></label>
 
       <section class="timeline-control" aria-labelledby="timelineTitle">
@@ -106,6 +107,7 @@
         <article><span>Spatial-lag r</span><strong id="metricSpatial">—</strong><small>Outcome vs. neighbors’ comparison</small></article>
       </div>
 
+      <div id="operatorContext" class="operator-context" hidden></div>
       <div id="capacitySummary" aria-live="polite"></div>
 
       <article class="map-card">
@@ -178,8 +180,9 @@
   <script src="hex-data.js?v=2.0"></script>
   <script src="../facility-explorer.js?v=1"></script>
   <script src="../spatial-explorer.js?v=1"></script>
-  <script src="../area-facilities.js?v=3"></script>
-  <script src="app.js?v=2.1"></script>
+  <script src="../area-facilities.js?v=4"></script>
+  <script src="../operator-filter.js?v=1"></script>
+  <script src="app.js?v=2.2"></script>
   <script src="../layout.js?v=1"></script>
 </body>
 </html>

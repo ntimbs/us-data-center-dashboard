@@ -17,7 +17,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M14 13h36v38H14z' fill='none' stroke='%232dd4bf' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=3.3">
   <link rel="stylesheet" href="../layout.css?v=1">
-  <link rel="stylesheet" href="../spatial-explorer.css?v=4">
+  <link rel="stylesheet" href="../spatial-explorer.css?v=5">
 </head>
 <body>
   <header class="topbar">
@@ -44,6 +44,7 @@
       <label class="control"><span>Outcome</span><select id="outcomeSelect" aria-describedby="outcomeHelp"></select><small id="outcomeHelp" class="variable-help"></small></label>
       <label class="control"><span>Comparison variable</span><select id="compareSelect" aria-describedby="compareHelp"></select><small id="compareHelp" class="variable-help"></small></label>
       <label class="control county-picker"><span>Inspect a county or city</span><select id="countySelect"><option value="">Select a geography</option></select></label>
+      <div id="operatorFilterControl" class="operator-filter"></div>
 
       <section class="timeline-control" aria-labelledby="timelineTitle">
         <div class="timeline-heading"><div><span class="eyebrow">Timeline</span><h3 id="timelineTitle">Cumulative through <output id="timelineYearLabel" for="timelineRange">—</output></h3></div><button id="timelinePlay" class="timeline-play" type="button">Play</button></div>
@@ -76,6 +77,7 @@
         <article><span>Spatial-lag r</span><strong id="metricSpatial">—</strong><small>Outcome vs. neighbors’ comparison</small></article>
       </div>
 
+      <div id="operatorContext" class="operator-context" hidden></div>
       <div id="capacitySummary" aria-live="polite"></div>
 
       <article class="map-card">
@@ -129,8 +131,9 @@
   <script src="county-data.js?v=1.8"></script>
   <script src="../facility-explorer.js?v=1"></script>
   <script src="../spatial-explorer.js?v=1"></script>
-  <script src="../area-facilities.js?v=3"></script>
-  <script src="app.js?v=1.7"></script>
+  <script src="../area-facilities.js?v=4"></script>
+  <script src="../operator-filter.js?v=1"></script>
+  <script src="app.js?v=1.8"></script>
   <script src="../layout.js?v=1"></script>
 </body>
 </html>
