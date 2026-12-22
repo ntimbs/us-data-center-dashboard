@@ -17,7 +17,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M14 13h36v38H14z' fill='none' stroke='%232dd4bf' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=3.3">
   <link rel="stylesheet" href="../layout.css?v=1">
-  <link rel="stylesheet" href="../spatial-explorer.css?v=5">
+  <link rel="stylesheet" href="../spatial-explorer.css?v=6">
 </head>
 <body>
   <header class="topbar">
@@ -70,18 +70,10 @@
     </aside>
 
     <section class="main-stage">
-      <div class="metrics" aria-label="Spatial statistics" aria-live="polite">
-        <article><span>County equivalents</span><strong id="metricHexes">—</strong><small>Counties and independent cities</small></article>
-        <article><span>Occupied counties</span><strong id="metricOccupied">—</strong><small>At least one data center</small></article>
-        <article><span>Outcome Moran’s I</span><strong id="metricMoran">—</strong><small>Queen-contiguity clustering</small></article>
-        <article><span>Spatial-lag r</span><strong id="metricSpatial">—</strong><small>Outcome vs. neighbors’ comparison</small></article>
-      </div>
-
-      <div id="operatorContext" class="operator-context" hidden></div>
-      <div id="capacitySummary" aria-live="polite"></div>
+      <section id="activeFilterBar" class="active-filter-bar" aria-label="Active map filters" tabindex="-1"></section>
 
       <article class="map-card">
-        <header><div><span class="eyebrow">Virginia counties</span><h2 id="mapTitle">Data-center count</h2></div></header>
+        <header><div><span class="eyebrow">Virginia counties</span><h2 id="mapTitle">Data-center count</h2><p id="mapScope" class="map-scope" aria-live="polite"></p></div></header>
         <div id="mapShell" class="map-shell">
           <div class="map-actions"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomReset" type="button">Reset view</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button></div>
           <svg id="map" viewBox="0 0 1000 600" role="img" aria-label="County map of Virginia">
@@ -93,10 +85,23 @@
         </div>
       </article>
 
-      <div class="analysis-row">
-        <article class="scatter-card"><header><div><span class="eyebrow">County-level relationship</span><h2 id="scatterTitle">—</h2></div><strong id="pearsonStat">r = —</strong></header><svg id="scatterplot" viewBox="0 0 560 215" role="img" aria-label="Scatterplot of selected county variables"></svg></article>
-        <article class="read-card"><span class="eyebrow">Interpretation</span><h2 id="interpretTitle">Read the measures together</h2><p id="interpretText"></p><dl><div><dt>County equivalents</dt><dd id="cellArea">133</dd></div><div><dt>Complete pairs</dt><dd id="pairCount">—</dd></div><div><dt>Adjacency</dt><dd>Queen</dd></div></dl></article>
-      </div>
+      <div id="capacitySummary" aria-live="polite"></div>
+
+      <details id="analysisDetails" class="spatial-analysis">
+        <summary>Analysis &amp; interpretation<span>Spatial statistics and comparisons</span></summary>
+        <div class="spatial-analysis-content">
+          <div class="metrics" aria-label="Spatial statistics" aria-live="polite">
+            <article><span>County equivalents</span><strong id="metricHexes">—</strong><small>Counties and independent cities</small></article>
+            <article><span>Occupied counties</span><strong id="metricOccupied">—</strong><small>At least one data center</small></article>
+            <article><span>Outcome Moran’s I</span><strong id="metricMoran">—</strong><small>Queen-contiguity clustering</small></article>
+            <article><span>Spatial-lag r</span><strong id="metricSpatial">—</strong><small>Outcome vs. neighbors’ comparison</small></article>
+          </div>
+          <div class="analysis-row">
+            <article class="scatter-card"><header><div><span class="eyebrow">County-level relationship</span><h2 id="scatterTitle">—</h2></div><strong id="pearsonStat">r = —</strong></header><svg id="scatterplot" viewBox="0 0 560 215" role="img" aria-label="Scatterplot of selected county variables"></svg></article>
+            <article class="read-card"><span class="eyebrow">Interpretation</span><h2 id="interpretTitle">Read the measures together</h2><p id="interpretText"></p><dl><div><dt>County equivalents</dt><dd id="cellArea">133</dd></div><div><dt>Complete pairs</dt><dd id="pairCount">—</dd></div><div><dt>Adjacency</dt><dd>Queen</dd></div></dl></article>
+          </div>
+        </div>
+      </details>
     </section>
 
     <aside id="detailPanel" class="detail-panel" aria-label="Selected county details"><div class="detail-empty"><span class="detail-hex county-detail-mark"></span><h2>Select a county</h2><p>Choose a county or independent city to inspect its data centers, power context, resources, and neighboring geographies.</p></div></aside>
@@ -132,8 +137,9 @@
   <script src="../facility-explorer.js?v=1"></script>
   <script src="../spatial-explorer.js?v=1"></script>
   <script src="../area-facilities.js?v=4"></script>
-  <script src="../operator-filter.js?v=1"></script>
-  <script src="app.js?v=1.8"></script>
+  <script src="../operator-filter.js?v=2"></script>
+  <script src="../view-filters.js?v=1"></script>
+  <script src="app.js?v=1.9"></script>
   <script src="../layout.js?v=1"></script>
 </body>
 </html>

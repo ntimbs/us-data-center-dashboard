@@ -28,7 +28,7 @@
     "interpretTitle","interpretText","cellArea","pairCount","detailPanel","resetButton","outcomeHelp","compareHelp",
     "guideButton","guideModal","guideClose","guideNav","guideContent","statusChecks","activityChecks","capacityChecks","powerChecks",
     "statusSelection","activitySelection","capacitySelection","powerSelection","timelineBasis","timelineRange",
-    "timelineYearLabel","timelineMin","timelineMax","timelineCoverage","timelinePlay","capacitySummary","operatorFilterControl","operatorContext"
+    "timelineYearLabel","timelineMin","timelineMax","timelineCoverage","timelinePlay","capacitySummary","operatorFilterControl","activeFilterBar","mapScope"
   ].map(id => [id, document.getElementById(id)]));
   let outcome = "facilityCount";
   let comparison = "hvLineKm";
@@ -44,10 +44,12 @@
   let timelineYear = 0;
   let timelineTimer = null;
   let sharing = null;
+  let activeFilters = null;
+  const viewFilters = window.ViewFilters;
   const areaTable = window.AreaFacilities;
   const facilityTable = areaTable.createTable(() => sharing?.sync());
   const operatorModel = window.OperatorFilter;
-  const operatorFilter = operatorModel.createFilter(els.operatorFilterControl, els.operatorContext, allFacilities, () => {
+  const operatorFilter = operatorModel.createFilter(els.operatorFilterControl, allFacilities, () => {
     stopTimeline(); renderTimelineCoverage(); update({reaggregate:true});
   });
 
@@ -209,6 +211,20 @@
     }
   }
 
+  function clearViewFilter(key) {
+    stopTimeline();
+    const next = viewFilters.resetFilterState(viewState(), viewDefaults, key);
+    operatorFilter.setValue(next.operator);
+    els.stateFilter.value = next.state;
+    els.landFilter.value = next.land;
+    Object.keys(filterGroups).forEach(name => setGroupSelection(name, next[name]));
+    timelineMode = els.timelineBasis.value = next.basis;
+    timelineYear = next.year;
+    configureTimeline();
+    update({reaggregate:true});
+  }
+  activeFilters = viewFilters.createChips(els.activeFilterBar, { read:viewState, defaults:viewDefaults, onClear:clearViewFilter });
+
   function groupId(group) { return `guide-${group.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`; }
   function renderGuide() {
     const groups = {};
@@ -309,6 +325,7 @@
   }
   function renderMap() {
     sharing?.sync();
+    activeFilters?.render();
     const selectedSet = new Set(filtered.map(c => c.id));
     const key = display === "comparison" ? comparison : outcome;
     const breaks = breaksFor(key);
@@ -356,7 +373,7 @@
     const sampleFacilities=selectedFacilities.filter(f=>visibleIds.has(f.hexId));
     const visibleFacilities=sampleFacilities.length;
     spatial.renderCapacity(els.capacitySummary, sampleFacilities, "Capacity across visible hexagons");
-    operatorFilter.renderContext(sampleFacilities.length);
+    els.mapScope.textContent = `${fmt.format(sampleFacilities.length)} matching facilities · ${fmt.format(occupied)} occupied hexagons`;
     els.sampleCount.textContent=`${fmt.format(filtered.length)} hexagons`;
     els.coverageText.textContent=`${fmt.format(visibleFacilities)} selected facilities · ${fmt.format(occupied)} occupied · ${fmt.format(stats.pairs)} areas with both measures`;
     els.metricHexes.textContent=fmt.format(filtered.length);

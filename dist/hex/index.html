@@ -17,7 +17,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M32 9l19 11v22L32 53 13 42V20z' fill='none' stroke='%232dd4bf' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=3.3">
   <link rel="stylesheet" href="../layout.css?v=1">
-  <link rel="stylesheet" href="../spatial-explorer.css?v=5">
+  <link rel="stylesheet" href="../spatial-explorer.css?v=6">
 </head>
 <body>
   <header class="topbar">
@@ -100,19 +100,11 @@
     </aside>
 
     <section class="main-panel">
-      <div class="metric-strip" aria-label="Spatial statistics" aria-live="polite">
-        <article><span>Hexagons</span><strong id="metricHexes">—</strong><small>Cells in current sample</small></article>
-        <article><span>Occupied cells</span><strong id="metricOccupied">—</strong><small>At least one data center</small></article>
-        <article><span>Outcome Moran’s I</span><strong id="metricMoran">—</strong><small>Queen-contiguity clustering</small></article>
-        <article><span>Spatial-lag r</span><strong id="metricSpatial">—</strong><small>Outcome vs. neighbors’ comparison</small></article>
-      </div>
-
-      <div id="operatorContext" class="operator-context" hidden></div>
-      <div id="capacitySummary" aria-live="polite"></div>
+      <section id="activeFilterBar" class="active-filter-bar" aria-label="Active map filters" tabindex="-1"></section>
 
       <article class="map-card">
         <div class="map-toolbar">
-          <div><span class="eyebrow">Equal-area grid</span><h2 id="mapTitle">Data-center count</h2></div>
+          <div><span class="eyebrow">Equal-area grid</span><h2 id="mapTitle">Data-center count</h2><p id="mapScope" class="map-scope" aria-live="polite"></p></div>
         </div>
         <div id="mapShell" class="map-shell">
           <div class="map-actions"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomReset" type="button">Reset view</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button></div>
@@ -125,18 +117,31 @@
         </div>
       </article>
 
-      <div class="analysis-row">
-        <article class="summary-card">
-          <div class="card-heading"><div><span class="eyebrow">At a glance</span><h2 id="summaryTitle">What stands out in this view</h2></div></div>
-          <div id="plainSummary" class="plain-summary" aria-live="polite"></div>
-        </article>
-        <article class="read-card">
-          <span class="eyebrow">How to read this</span>
-          <h2 id="interpretTitle">About the selected comparison</h2>
-          <p id="interpretText">Use the map and summary together to spot broad patterns. The figures describe the current selection; they do not show that one factor caused another.</p>
-          <dl><div><dt>Typical cell area</dt><dd id="cellArea">—</dd></div><div><dt>Areas with both measures</dt><dd id="pairCount">—</dd></div><div><dt>Neighbor rule</dt><dd>Touching cells</dd></div></dl>
-        </article>
-      </div>
+      <div id="capacitySummary" aria-live="polite"></div>
+
+      <details id="analysisDetails" class="spatial-analysis">
+        <summary>Analysis &amp; interpretation<span>Spatial statistics and comparisons</span></summary>
+        <div class="spatial-analysis-content">
+          <div class="metric-strip" aria-label="Spatial statistics" aria-live="polite">
+            <article><span>Hexagons</span><strong id="metricHexes">—</strong><small>Cells in current sample</small></article>
+            <article><span>Occupied cells</span><strong id="metricOccupied">—</strong><small>At least one data center</small></article>
+            <article><span>Outcome Moran’s I</span><strong id="metricMoran">—</strong><small>Queen-contiguity clustering</small></article>
+            <article><span>Spatial-lag r</span><strong id="metricSpatial">—</strong><small>Outcome vs. neighbors’ comparison</small></article>
+          </div>
+          <div class="analysis-row">
+            <article class="summary-card">
+              <div class="card-heading"><div><span class="eyebrow">At a glance</span><h2 id="summaryTitle">What stands out in this view</h2></div></div>
+              <div id="plainSummary" class="plain-summary" aria-live="polite"></div>
+            </article>
+            <article class="read-card">
+              <span class="eyebrow">How to read this</span>
+              <h2 id="interpretTitle">About the selected comparison</h2>
+              <p id="interpretText">Use the map and summary together to spot broad patterns. The figures describe the current selection; they do not show that one factor caused another.</p>
+              <dl><div><dt>Typical cell area</dt><dd id="cellArea">—</dd></div><div><dt>Areas with both measures</dt><dd id="pairCount">—</dd></div><div><dt>Neighbor rule</dt><dd>Touching cells</dd></div></dl>
+            </article>
+          </div>
+        </div>
+      </details>
     </section>
 
     <aside id="detailPanel" class="detail-panel" aria-label="Selected hexagon details">
@@ -181,8 +186,9 @@
   <script src="../facility-explorer.js?v=1"></script>
   <script src="../spatial-explorer.js?v=1"></script>
   <script src="../area-facilities.js?v=4"></script>
-  <script src="../operator-filter.js?v=1"></script>
-  <script src="app.js?v=2.2"></script>
+  <script src="../operator-filter.js?v=2"></script>
+  <script src="../view-filters.js?v=1"></script>
+  <script src="app.js?v=2.3"></script>
   <script src="../layout.js?v=1"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
     "facilityLayer","tooltip","legend","zoomOut","zoomReset","zoomIn","scatterplot","scatterTitle","pearsonStat",
     "interpretTitle","interpretText","cellArea","pairCount","detailPanel","resetButton","outcomeHelp","compareHelp",
     "guideButton","guideModal","guideClose","guideNav","guideContent","policySummary","timelineBasis","timelineRange",
-    "timelineYearLabel","timelineMin","timelineMax","timelineCoverage","timelinePlay","capacitySummary","operatorFilterControl","operatorContext"
+    "timelineYearLabel","timelineMin","timelineMax","timelineCoverage","timelinePlay","capacitySummary","operatorFilterControl","activeFilterBar","mapScope"
   ].map(id => [id, document.getElementById(id)]));
 
   let outcome = "facilityCount";
@@ -32,10 +32,12 @@
   let timelineYear = 0;
   let timelineTimer = null;
   let sharing = null;
+  let activeFilters = null;
+  const viewFilters = window.ViewFilters;
   const areaTable = window.AreaFacilities;
   const facilityTable = areaTable.createTable(() => sharing?.sync());
   const operatorModel = window.OperatorFilter;
-  const operatorFilter = operatorModel.createFilter(els.operatorFilterControl, els.operatorContext, facilities, () => {
+  const operatorFilter = operatorModel.createFilter(els.operatorFilterControl, facilities, () => {
     stopTimeline(); renderTimelineCoverage(); update();
   });
 
@@ -144,6 +146,18 @@
     }
   }
 
+  function clearViewFilter(key) {
+    stopTimeline();
+    const next = viewFilters.resetFilterState(viewState(), viewDefaults, key);
+    operatorFilter.setValue(next.operator);
+
+    timelineMode = els.timelineBasis.value = next.basis;
+    timelineYear = next.year;
+    configureTimeline();
+    update();
+  }
+  activeFilters = viewFilters.createChips(els.activeFilterBar, { read:viewState, defaults:viewDefaults, onClear:clearViewFilter });
+
   function groupId(group) { return `guide-${group.toLowerCase().replace(/[^a-z0-9]+/g,"-")}`; }
   function renderGuide() {
     const groups = {};
@@ -223,6 +237,7 @@
   }
   function renderMap() {
     sharing?.sync();
+    activeFilters?.render();
     const key = display === "comparison" ? comparison : outcome;
     const breaks = breaksFor(key);
     const outVals = cells.map(c=>c[outcome]).filter(Number.isFinite), compVals=cells.map(c=>c[comparison]).filter(Number.isFinite);
@@ -263,7 +278,7 @@
 
   function renderSummary() {
     spatial.renderCapacity(els.capacitySummary, visibleFacilities, "Virginia capacity · current selection");
-    operatorFilter.renderContext(visibleFacilities.length);
+    els.mapScope.textContent = `${fmt.format(visibleFacilities.length)} matching facilities · ${fmt.format(cells.filter(c=>c.facilityCount>0).length)} occupied counties or cities`;
     stats=computeStats();
     const occupied=cells.filter(c=>c.facilityCount>0).length;
     els.sampleCount.textContent=`${fmt.format(cells.length)} county equivalents`;
