@@ -187,3 +187,9 @@ dialog::backdrop { background:rgba(0,6,15,.8); backdrop-filter:blur(3px); }
   .map-switch button { padding:7px 5px; line-height:1.4; }
   .map-options { margin-left:0; }
 }
+
+#shareView { flex-shrink:0; color:#bfe9e4; }
+#shareStatus { flex-basis:100%; color:var(--teal); font-size:.8125rem; }
+#shareStatus:empty { display:none; }
+#shareLink { flex-basis:100%; min-width:0; }
+@media(max-width:600px) { #shareView { margin-left:auto; } }

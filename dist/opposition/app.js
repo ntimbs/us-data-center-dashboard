@@ -80,7 +80,13 @@
     if (mapMode === "counties" && $("mapColor").value !== "status") params.set("color", $("mapColor").value);
     if (mapMode === "counties" && !$("status").value) params.set("status", "");
     if ($("sort").value !== "newest") params.set("sort", $("sort").value);
-    history.replaceState(null, "", location.pathname + (params.size ? "?" + params : ""));
+    if (page > 0) params.set("page", String(page + 1));
+    const next = location.pathname + (params.size ? "?" + params : "");
+    if (location.pathname + location.search !== next) {
+      history.replaceState(null, "", next);
+      $("shareStatus").textContent = "";
+      $("shareLink").hidden = true;
+    }
   }
   const map = window.createOppositionMap({ svg: $("coverageMap"), geography, states, facilities, pipelineCounties, topics,
     onCounty(county) { facility = null; $("state").value = county.state; updateCounties(); $("county").value = `${county.state}:${county.key}`; render(); },
@@ -194,6 +200,23 @@
     writeUrl();
   }
   $("recordDialog").addEventListener("close", () => { activeEvent = null; writeUrl(); });
+  $("shareView").addEventListener("click", async () => {
+    writeUrl();
+    const link = location.href;
+    try {
+      await navigator.clipboard.writeText(link);
+      if (location.href !== link) return;
+      $("shareStatus").textContent = "View link copied";
+      $("shareLink").hidden = true;
+    } catch {
+      if (location.href !== link) return;
+      $("shareLink").hidden = false;
+      $("shareLink").value = link;
+      $("shareLink").focus();
+      $("shareLink").select();
+      $("shareStatus").textContent = "Copy the link below";
+    }
+  });
   form.addEventListener("submit", e => e.preventDefault());
   form.addEventListener("input", e => { if (e.target.id === "state") { $("county").value = ""; updateCounties(); } render(); });
   $("sort").addEventListener("change", () => render());
@@ -235,8 +258,10 @@
   if (params.get("color") === "scope") $("mapColor").value = "scope";
   $("undated").checked = params.get("undated") !== "0";
   facility = facilities[params.get("facility")] || null;
+  const savedPage = Number(params.get("page"));
+  page = Number.isSafeInteger(savedPage) && savedPage > 0 ? savedPage - 1 : 0;
   $("loadStatus").hidden = true;
   $("explorer").hidden = false;
-  render();
+  render(false);
   if (params.has("event")) openRecord(params.get("event"));
 })();
