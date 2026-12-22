@@ -17,7 +17,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M14 13h36v38H14z' fill='none' stroke='%232dd4bf' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=3.3">
   <link rel="stylesheet" href="../layout.css?v=1">
-  <link rel="stylesheet" href="../spatial-explorer.css?v=6">
+  <link rel="stylesheet" href="../spatial-explorer.css?v=7">
+  <link rel="stylesheet" href="../view-filters.css?v=1">
 </head>
 <body>
   <header class="topbar">
@@ -87,9 +88,9 @@
 
       <div id="capacitySummary" aria-live="polite"></div>
 
-      <details id="analysisDetails" class="spatial-analysis">
+      <details id="analysisDetails" class="view-analysis">
         <summary>Analysis &amp; interpretation<span>Spatial statistics and comparisons</span></summary>
-        <div class="spatial-analysis-content">
+        <div class="view-analysis-content">
           <div class="metrics" aria-label="Spatial statistics" aria-live="polite">
             <article><span>County equivalents</span><strong id="metricHexes">—</strong><small>Counties and independent cities</small></article>
             <article><span>Occupied counties</span><strong id="metricOccupied">—</strong><small>At least one data center</small></article>
@@ -138,7 +139,7 @@
   <script src="../spatial-explorer.js?v=1"></script>
   <script src="../area-facilities.js?v=4"></script>
   <script src="../operator-filter.js?v=2"></script>
-  <script src="../view-filters.js?v=1"></script>
+  <script src="../view-filters.js?v=2"></script>
   <script src="app.js?v=1.9"></script>
   <script src="../layout.js?v=1"></script>
 </body>

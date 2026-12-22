@@ -54,3 +54,27 @@ test('chip markup escapes operator names and includes descriptive keyboard-acces
   assert.match(html, /aria-label="Clear operator filter:/);
   assert.match(filters.chipsMarkup([]), /No active filters/);
 });
+
+test('national search and layer filters have clear labels and reset independently', () => {
+  const national = { ...defaults, q: '', topic: '', billStatus: ['Active', 'Pass', 'Fail', 'Veto'], generation: '', view: 'status', hazard: 'risk', opposition: 'evidence', transmission: false, facility: '' };
+  const policy = { ...national, q: 'Microsoft', view: 'policy', topic: 'Water', billStatus: ['Pass', 'Veto'] };
+  assert.deepEqual(filters.describeFilters(policy, national).map(c => c.label), ['Search: Microsoft', 'Bill status: Passed, Vetoed', 'Bill topic: Water']);
+  assert.deepEqual(filters.resetFilterState(policy, national, 'q'), { ...policy, q: '' });
+  assert.deepEqual(filters.resetFilterState(policy, national, 'topic'), { ...policy, topic: '' });
+  assert.deepEqual(filters.resetFilterState(policy, national, 'billStatus'), { ...policy, billStatus: national.billStatus });
+  const generation = { ...national, view: 'generation', generation: 'Natural gas', transmission: true };
+  assert.equal(filters.describeFilters(generation, national)[0].label, 'Plant source: Natural gas');
+  assert.deepEqual(filters.resetFilterState(generation, national, 'generation'), { ...generation, generation: '' });
+});
+
+test('national clear filters resets search and layer restrictions while preserving the view and facility', () => {
+  const national = { ...defaults, q: '', topic: '', billStatus: ['Active', 'Pass', 'Fail', 'Veto'], generation: '', view: 'status', hazard: 'risk', opposition: 'evidence', transmission: false, facility: '' };
+  const state = { ...national, q: 'Microsoft', state: 'VA', status: ['Operating'], basis: 'online', year: 2025,
+    topic: 'Water', billStatus: [], generation: 'Natural gas', view: 'generation', hazard: 'heat', opposition: 'house2026', transmission: true, facility: 'DC_1', sort: 'mw', direction: 'desc' };
+  const cleared = filters.resetFilterState(state, national, 'all');
+  assert.deepEqual(filters.describeFilters(cleared, national), []);
+  for (const key of ['view', 'hazard', 'opposition', 'transmission', 'facility', 'sort', 'direction']) assert.equal(cleared[key], state[key]);
+  assert.deepEqual(core.readState(core.writeState(state, national), national), state);
+  assert.deepEqual(core.readState(core.writeState(cleared, national), national), cleared);
+  assert.doesNotMatch(filters.chipsMarkup(filters.describeFilters({ ...national, q: '"><img src=x>' }, national)), /<img/);
+});

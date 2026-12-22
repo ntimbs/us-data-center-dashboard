@@ -45,3 +45,6 @@
   .facility-table-card > .table-scroll { max-height:400px; }
   .capacity-explainer summary span:last-child { display:block; margin:4px 0 0 16px; }
 }
+
+.map-toolbar:has(.view-switcher) :is(.policy-controls,.generation-controls,.hazard-controls,.opposition-controls) { grid-row:auto; }
+.map-toolbar > .map-scope { margin:0; }

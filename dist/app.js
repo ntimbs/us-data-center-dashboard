@@ -150,7 +150,7 @@
   };
 
   const els = Object.fromEntries([
-    "searchInput", "stateFilter",
+    "searchInput", "stateFilter", "activeFilterBar", "mapScope",
     "statusChecks", "activityChecks", "capacityChecks", "powerChecks", "statusSelection", "activitySelection", "capacitySelection", "powerSelection",
     "resetFilters", "selectionCount", "exportButton", "metricFacilities", "metricShare", "metricMw", "metricPipelineMw", "metricOpposition",
     "operatingCoverage", "pipelineCoverage", "capacityCoverage", "capacityBreakdown", "facilityRows", "tableCount", "tablePage", "tablePrevious", "tableNext", "tableExport", "shareView", "shareStatus", "shareLink",
@@ -750,6 +750,32 @@
       sort: tableSort, direction: tableDirection, page: tablePage
     };
   }
+  const viewFilters = window.ViewFilters;
+  const activeFilters = viewFilters.createChips(els.activeFilterBar, { read: viewState, defaults: viewDefaults, onClear: clearViewFilter });
+  function clearViewFilter(key) {
+    stopTimeline();
+    const previousState = els.stateFilter.value;
+    const next = viewFilters.resetFilterState(viewState(), viewDefaults, key);
+    els.searchInput.value = next.q;
+    els.stateFilter.value = next.state;
+    Object.keys(filterGroups).forEach(name => setGroupSelection(name, next[name]));
+    timelineMode = els.timelineBasis.value = next.basis;
+    timelineYear = next.year;
+    configureTimeline();
+    if (currentView === "policy") {
+      policyTopic = els.policyTopic.value = next.topic;
+      policyStatuses = new Set(next.billStatus);
+      policyStatusChecks().forEach(input => { input.checked = policyStatuses.has(input.value); });
+    }
+    if (currentView === "generation") els.generationSource.value = next.generation;
+    applyFilters();
+    renderStates();
+    renderLegend();
+    if (votesActive() && previousState !== next.state) {
+      resetView();
+      renderVoteLayer();
+    }
+  }
   function writeViewUrl() {
     if (restoringView) return;
     const query = explorer.writeState(viewState(), viewDefaults);
@@ -1011,6 +1037,9 @@
 
   function renderSummary() {
     const count = filtered.length;
+    activeFilters.render();
+    els.mapScope.textContent = `${fmt.format(count)} matching ${count === 1 ? "facility" : "facilities"}`
+      + (currentView === "generation" ? ` · ${fmt.format(visiblePowerPlants().length)} power plants shown` : "");
     const capacity = explorer.capacitySummary(filtered);
     const opposition = filtered.filter(f => f.directOpposition === 1).length;
     els.selectionCount.textContent = `${fmt.format(count)} ${count === 1 ? "facility" : "facilities"}`;
@@ -1157,6 +1186,7 @@
   }
 
   function renderLegend() {
+    activeFilters.render();
     const cfg = activeConfig();
     if (votesActive() && els.legend.parentElement === els.mapShell) els.mapShell.insertAdjacentElement("afterend", els.legend);
     if (!votesActive() && els.legend.parentElement !== els.mapShell) els.mapShell.append(els.legend);
@@ -1444,17 +1474,7 @@
     group.container.querySelectorAll("input").forEach(input => { input.checked = button.dataset.filterAction === "all"; });
     applyFilters();
   }));
-  els.resetFilters.addEventListener("click", () => {
-    stopTimeline();
-    [els.searchInput, els.stateFilter].forEach(el => el.value = "");
-    Object.keys(filterGroups).forEach(name => setGroupSelection(name, filterGroups[name].categories.map(([label]) => label)));
-    timelineMode = "inventory";
-    els.timelineBasis.value = timelineMode;
-    configureTimeline(true);
-    if (votesActive()) resetView();
-    applyFilters();
-    if (votesActive()) renderVoteLayer();
-  });
+  els.resetFilters.addEventListener("click", () => clearViewFilter("all"));
   els.exportButton.addEventListener("click", exportCsv);
   els.tableExport.addEventListener("click", exportCsv);
   document.querySelector(".table-jump").addEventListener("click", event => {
