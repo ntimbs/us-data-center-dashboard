@@ -51,7 +51,7 @@
   const operatorModel = window.OperatorFilter;
   const operatorFilter = operatorModel.createFilter(els.operatorFilterControl, allFacilities, () => {
     stopTimeline(); renderTimelineCoverage(); update({reaggregate:true});
-  });
+  }, new URLSearchParams(location.search).get("operator") || "");
 
   function inventoryAddedYear(f) {
     const match=String(f.dateCreated||"").match(/^(\d{4})/);

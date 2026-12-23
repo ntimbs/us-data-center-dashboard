@@ -87,7 +87,12 @@
       $("shareStatus").textContent = "";
       $("shareLink").hidden = true;
     }
+    window.ViewNavigation.sync();
   }
+  window.ViewNavigation.configure(() => {
+    const county = geography?.counties.find(row => `${row.state}:${row.key}` === $("county").value);
+    return county ? { countyFips:county.id, countyKey:county.key, countyName:county.name } : {};
+  });
   const map = window.createOppositionMap({ svg: $("coverageMap"), geography, states, facilities, pipelineCounties, topics,
     onCounty(county) { facility = null; $("state").value = county.state; updateCounties(); $("county").value = `${county.state}:${county.key}`; render(); },
     onState(state) { facility = null; $("state").value = $("state").value === state ? "" : state; $("county").value = ""; updateCounties(); render(); },

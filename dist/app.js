@@ -150,7 +150,7 @@
   };
 
   const els = Object.fromEntries([
-    "searchInput", "stateFilter", "activeFilterBar", "mapScope",
+    "searchInput", "stateFilter", "activeFilterBar", "mapScope", "operatorFilterControl",
     "statusChecks", "activityChecks", "capacityChecks", "powerChecks", "statusSelection", "activitySelection", "capacitySelection", "powerSelection",
     "resetFilters", "selectionCount", "exportButton", "metricFacilities", "metricShare", "metricMw", "metricPipelineMw", "metricOpposition",
     "operatingCoverage", "pipelineCoverage", "capacityCoverage", "capacityBreakdown", "facilityRows", "tableCount", "tablePage", "tablePrevious", "tableNext", "tableExport", "shareView", "shareStatus", "shareLink",
@@ -196,6 +196,8 @@
   let restoringView = true;
   let restoreVersion = 0;
   let urlUpdateQueued = false;
+  const operatorModel = window.OperatorFilter;
+  const operatorFilter = operatorModel.createFilter(els.operatorFilterControl, facilities, () => { stopTimeline(); applyFilters(); }, new URLSearchParams(location.search).get("operator") || "");
   const stateByAbbr = new Map(states.map(state => [state.abbr, state]));
   const precinctActive = () => currentView === "opposition" && oppositionMeasure === "votes";
   const districtActive = () => currentView === "opposition" && ["districts", "house2026"].includes(oppositionMeasure);
@@ -734,20 +736,20 @@
 
   const explorer = window.FacilityExplorer;
   const viewDefaults = {
-    q: "", state: "", view: "status", basis: "inventory", year: timelineBounds("inventory").max,
+    q: "", state: "", operator: "", view: "status", basis: "inventory", year: timelineBounds("inventory").max,
     ...Object.fromEntries(Object.entries(filterGroups).map(([name, group]) => [name, group.categories.map(([label]) => label)])),
     hazard: "risk", opposition: "evidence", topic: "", billStatus: ["Active", "Pass", "Fail", "Veto"],
     generation: "", transmission: false, facility: "", sort: "name", direction: "asc", page: 1
   };
   const viewChoices = {
-    state: ["", ...unique("state")], view: Object.keys(config), basis: ["inventory", "online"],
+    operator: operatorFilter.values, state: ["", ...unique("state")], view: Object.keys(config), basis: ["inventory", "online"],
     hazard: Object.keys(hazardMeasures), opposition: ["evidence", "votes", "districts", "house2026"],
     topic: ["", ...policyTypes], generation: ["", ...config.generation.categories.map(([label]) => label)],
     facility: ["", ...facilities.map(f => f.id)], sort: explorer.sortKeys, direction: ["asc", "desc"]
   };
   function viewState() {
     return {
-      q: els.searchInput.value.trim(), state: els.stateFilter.value, view: currentView, basis: timelineMode, year: timelineYear,
+      q: els.searchInput.value.trim(), state: els.stateFilter.value, operator: operatorFilter.getValue(), view: currentView, basis: timelineMode, year: timelineYear,
       ...Object.fromEntries(Object.keys(filterGroups).map(name => [name, selectedValues(name)])),
       hazard: currentView === "hazard" ? currentHazardMeasure : viewDefaults.hazard,
       opposition: currentView === "opposition" ? oppositionMeasure : viewDefaults.opposition,
@@ -764,6 +766,7 @@
     const previousState = els.stateFilter.value;
     const next = viewFilters.resetFilterState(viewState(), viewDefaults, key);
     els.searchInput.value = next.q;
+    operatorFilter.setValue(next.operator);
     els.stateFilter.value = next.state;
     Object.keys(filterGroups).forEach(name => setGroupSelection(name, next[name]));
     timelineMode = els.timelineBasis.value = next.basis;
@@ -791,6 +794,7 @@
       els.shareStatus.textContent = "";
       els.shareLink.hidden = true;
     }
+    window.ViewNavigation.sync();
   }
   function queueViewUrl() {
     if (restoringView || urlUpdateQueued) return;
@@ -806,6 +810,7 @@
     // Preserve links published before complete view state was introduced.
     if (!params.has("v") && saved.facility && !params.has("state")) saved.state = facilities.find(f => f.id === saved.facility).state;
     els.searchInput.value = saved.q;
+    operatorFilter.setValue(saved.operator);
     els.stateFilter.value = saved.state;
     Object.keys(filterGroups).forEach(name => setGroupSelection(name, saved[name]));
     timelineMode = saved.basis;
@@ -999,7 +1004,7 @@
 
   function currentFilters() {
     return {
-      query: els.searchInput.value.trim().toLowerCase(), state: els.stateFilter.value,
+      query: els.searchInput.value.trim().toLowerCase(), state: els.stateFilter.value, operator: operatorFilter.getValue(),
       statuses: selectedValues("status"), activities: selectedValues("activity"), capacities: selectedValues("capacity"),
       powerSources: selectedValues("power"), timelineBasis: timelineMode, throughYear: timelineYear
     };
@@ -1007,6 +1012,7 @@
 
   function matchesFilters(f, q, omitGroup = null) {
     const haystack = [f.name, f.operator, f.city, f.county, f.state, window.FacilityReview?.searchText(f)].filter(Boolean).join(" ").toLowerCase();
+    if (!operatorModel.matchesOperator(f, q.operator)) return false;
     if (q.query && !haystack.includes(q.query)) return false;
     if (q.state && f.state !== q.state) return false;
     if (!matchesTimeline(f)) return false;
@@ -1715,13 +1721,15 @@
     const context = document.modelContext;
     if (!context?.registerTool) return;
     const register = tool => { try { Promise.resolve(context.registerTool(tool)).catch(() => {}); } catch (_) {} };
-    register({ name: "filter_facilities", title: "Filter facilities", description: "Apply visible dashboard filters, including the cumulative facility timeline.", inputSchema: { type: "object", properties: { state: { type: "string" }, phase: { type: "string" }, query: { type: "string" }, timelineBasis: { type: "string", enum: ["inventory", "online"] }, throughYear: { type: "integer" }, statuses: { type: "array", items: { type: "string" } }, activities: { type: "array", items: { type: "string" } }, capacities: { type: "array", items: { type: "string" } }, powerSources: { type: "array", items: { type: "string" } } }, additionalProperties: false }, annotations: { readOnlyHint: false, untrustedContentHint: false }, execute(input) {
+    register({ name: "filter_facilities", title: "Filter facilities", description: "Apply visible dashboard filters, including the cumulative facility timeline.", inputSchema: { type: "object", properties: { operator: { type: "string" }, state: { type: "string" }, phase: { type: "string" }, query: { type: "string" }, timelineBasis: { type: "string", enum: ["inventory", "online"] }, throughYear: { type: "integer" }, statuses: { type: "array", items: { type: "string" } }, activities: { type: "array", items: { type: "string" } }, capacities: { type: "array", items: { type: "string" } }, powerSources: { type: "array", items: { type: "string" } } }, additionalProperties: false }, annotations: { readOnlyHint: false, untrustedContentHint: false }, execute(input) {
       if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Input must be an object");
-      const allowed = new Set(["state", "phase", "query", "timelineBasis", "throughYear", "statuses", "activities", "capacities", "powerSources"]);
+      const allowed = new Set(["operator", "state", "phase", "query", "timelineBasis", "throughYear", "statuses", "activities", "capacities", "powerSources"]);
       if (Object.keys(input).some(key => !allowed.has(key))) throw new Error("Unsupported filter field");
-      if (["state", "phase", "query"].some(key => input[key] !== undefined && typeof input[key] !== "string")) throw new Error("State, phase, and query must be strings");
+      if (["operator", "state", "phase", "query"].some(key => input[key] !== undefined && typeof input[key] !== "string")) throw new Error("Operator, state, phase, and query must be strings");
       if (["statuses", "activities", "capacities", "powerSources"].some(key => input[key] !== undefined && (!Array.isArray(input[key]) || input[key].some(value => typeof value !== "string")))) throw new Error("Category filters must be arrays of strings");
+      if (input.operator !== undefined && !operatorFilter.values.includes(input.operator)) throw new Error("Choose a listed operator");
       if (input.state !== undefined) els.stateFilter.value = input.state;
+      if (input.operator !== undefined) operatorFilter.setValue(input.operator);
       if (input.query !== undefined) els.searchInput.value = input.query;
       if (input.timelineBasis !== undefined) { stopTimeline(); timelineMode = input.timelineBasis; els.timelineBasis.value = timelineMode; configureTimeline(true); }
       if (Number.isInteger(input.throughYear)) { const bounds = timelineBounds(); timelineYear = Math.max(bounds.min, Math.min(bounds.max, input.throughYear)); els.timelineRange.value = timelineYear; renderTimelineCoverage(); }

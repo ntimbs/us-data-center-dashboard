@@ -87,6 +87,7 @@
         status.textContent = "";
         field.hidden = true;
       }
+      environment.ViewNavigation?.sync();
     }
     function sync() {
       if (restoring || queued) return;

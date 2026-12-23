@@ -1,0 +1,8 @@
+.operator-filter { display:grid; gap:7px; margin:18px 0; }
+.operator-filter label { color:var(--muted); font-size:.875rem; font-weight:600; }
+.operator-filter input,.operator-filter select { width:100%; min-width:0; padding:10px 12px; border:1px solid var(--line); border-radius:7px; background:#091420; color:var(--text); font:inherit; }
+.operator-filter input { font-size:1rem; }
+.operator-filter input::placeholder { color:var(--muted); font-size:.875rem; }
+.operator-filter small { color:var(--muted); font-size:.75rem; line-height:1.5; }
+.operator-filter [role=status]:empty { display:none; }
+.operator-filter input:focus-visible,.operator-filter select:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }

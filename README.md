@@ -15,6 +15,8 @@ The UVA National Security Institute’s U.S. Data Center Ecosystem Tracker maps 
 3. **[Explore local opposition](https://ntimbs.github.io/us-data-center-dashboard/opposition/).** Map reported moratoria by county, select a county for its supporting records, and follow original sources. Use six clear moratorium statuses, or open [Main topics](https://ntimbs.github.io/us-data-center-dashboard/opposition/?map=topics) to map energy, land use, costs, environment and government-process themes. County panels show source records and facility context.
 4. **[Check the sources](https://ntimbs.github.io/us-data-center-dashboard/sources/).** Review snapshot dates, definitions, and limitations before interpreting or sharing results.
 
+Header links keep compatible filters when switching views. The national and U.S. hex maps share state, exact operator, timeline, status, activity, capacity category, and power-source filters. Virginia keeps operator and timeline; leaving it carries Virginia as the state. Local opposition shares state, plus selected Virginia counties with the county explorer. Other filters stay specific to their view, with a dismissible notice when they cannot carry over. A visit to Sources retains the originating view’s settings. Share links remain self-contained; there is no hidden saved-filter state. The hex map’s state filter uses each cell’s assigned state, so border-cell counts can differ from the facility map.
+
 The tracker is designed to evolve with research and community feedback, and to support future comparative analysis of U.S. and Chinese capabilities.
 
 ## Dashboard views

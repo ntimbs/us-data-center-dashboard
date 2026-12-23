@@ -126,7 +126,8 @@ def main():
 {favicon}
   <link rel="stylesheet" href="../styles.css?v=3.3">
   <link rel="stylesheet" href="styles.css?v=1">
-  <link rel="stylesheet" href="../dashboard-header.css?v=1">
+  <link rel="stylesheet" href="../dashboard-header.css?v=2">
+  <script src="../view-navigation.js?v=1" defer></script>
   <script src="app.js?v=1" defer></script>
   <script src="../dashboard-header.js?v=1" defer></script>
 </head>

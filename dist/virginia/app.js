@@ -39,7 +39,7 @@
   const operatorModel = window.OperatorFilter;
   const operatorFilter = operatorModel.createFilter(els.operatorFilterControl, facilities, () => {
     stopTimeline(); renderTimelineCoverage(); update();
-  });
+  }, new URLSearchParams(location.search).get("operator") || "");
 
   function inventoryAddedYear(f) {
     const match=String(f.dateCreated||"").match(/^(\d{4})/);
@@ -108,6 +108,11 @@
   els.cellArea.textContent = fmt.format(meta.countyCount);
   els.policySummary.textContent = `${fmt.format(meta.policy.totalBills)} tracked data-center bills, ${fmt.format(meta.policy.billsPassed)} passed bills, ${meta.policy.incentive === 1 ? "a dedicated incentive" : "no dedicated incentive"}, ${meta.policy.electricityTax === 1 ? "an electricity-tax incentive" : "no electricity-tax incentive"}, and ${fmt.format(meta.policy.moratoriumRecords)} moratorium-tracker record.`;
   configureTimeline(true);
+
+  window.ViewNavigation.configure(() => {
+    const county = byId.get(selectedId);
+    return county ? { countyFips:county.id, countyKey:window.ViewNavigation.countyKey(county.countyName), countyName:county.countyName } : {};
+  });
 
   const viewDefaults = {
     ...areaTable.defaults,

@@ -19,10 +19,11 @@
   <link rel="stylesheet" href="layout.css?v=3">
   <link rel="stylesheet" href="facility-explorer.css?v=2">
   <link rel="stylesheet" href="view-filters.css?v=1">
-  <link rel="stylesheet" href="dashboard-header.css?v=1">
+  <link rel="stylesheet" href="dashboard-header.css?v=2">
   <link rel="stylesheet" href="map-selection.css?v=1">
   <script src="dashboard-header.js?v=1" defer></script>
   <link rel="stylesheet" href="map-guide.css?v=1">
+  <link rel="stylesheet" href="operator-filter.css?v=1">
 </head>
 <body>
   <header class="tracker-header">
@@ -51,6 +52,8 @@
       </label>
 
       <label class="field"><span>State</span><select id="stateFilter"><option value="">All states</option></select></label>
+
+      <div id="operatorFilterControl" class="operator-filter"></div>
 
       <section class="timeline-control" aria-labelledby="timelineTitle">
         <div class="timeline-heading"><div><span class="eyebrow">Timeline</span><h3 id="timelineTitle">Cumulative through <output id="timelineYearLabel" for="timelineRange">—</output></h3></div><button id="timelinePlay" class="timeline-play" type="button">Play</button></div>
@@ -237,10 +240,12 @@
   <script src="opposition/facility-evidence.js?v=3"></script>
   <script src="facility-review.js?v=1"></script>
   <script src="facility-explorer.js?v=1"></script>
+  <script src="operator-filter.js?v=3"></script>
   <script src="view-filters.js?v=3"></script>
   <script src="selected-summary.js?v=1"></script>
   <script src="map-guide.js?v=1"></script>
-  <script src="app.js?v=4.2"></script>
+  <script src="view-navigation.js?v=1"></script>
+  <script src="app.js?v=4.3"></script>
   <script src="layout.js?v=1"></script>
 </body>
 </html>

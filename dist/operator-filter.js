@@ -24,15 +24,17 @@
     if (typeof value === "string" && (/^\s*[=+@-]/.test(text) || /^[\t\r\n]/.test(text))) text = `'${text}`;
     return `"${text.replaceAll('"', '""')}"`;
   }
-  function createFilter(container, records, onChange) {
+  function createFilter(container, records, onChange, retainedOperator = "") {
     const values = choices(records);
+    // A carried operator with no records in this geography must produce an empty selection, not all operators.
+    if (typeof retainedOperator === "string" && retainedOperator.length <= 2000 && !values.includes(retainedOperator)) values.push(retainedOperator);
     let selected = "";
     container.innerHTML = `<label for="operatorFilter">Operator</label><input id="operatorSearch" type="search" aria-label="Search operator list" placeholder="Find an operator…" autocomplete="off" aria-controls="operatorFilter"><select id="operatorFilter" aria-describedby="operatorHelp"></select><small id="operatorMatches" role="status"></small><small id="operatorHelp">Choose a listed operator to filter the map. Related companies and tenants are separate.</small>`;
     const search = container.querySelector("input"), select = container.querySelector("select"), status = container.querySelector("[role=status]");
     function renderOptions() {
       select.innerHTML = optionsMarkup(values, selected, search.value);
       const count = searchChoices(values, search.value).length;
-      status.textContent = search.value.trim() ? `${count} operator${count === 1 ? "" : "s"} found. Choose an operator to apply.` : "";
+      status.textContent = search.value.trim() ? `${count} operator${count === 1 ? "" : "s"} found. Choose an operator to apply.` : selected && !records.some(record => matchesOperator(record, selected)) ? "No facilities for this operator in this view." : "";
     }
     function setValue(value) {
       selected = values.includes(value) ? value : "";
