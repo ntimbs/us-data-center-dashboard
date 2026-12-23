@@ -155,7 +155,7 @@
     "resetFilters", "selectionCount", "exportButton", "metricFacilities", "metricShare", "metricMw", "metricPipelineMw", "metricOpposition",
     "operatingCoverage", "pipelineCoverage", "capacityCoverage", "capacityBreakdown", "facilityRows", "tableCount", "tablePage", "tablePrevious", "tableNext", "tableExport", "shareView", "shareStatus", "shareLink",
     "stateLayer", "transmissionLayer", "plantLayer", "facilityLayer", "map", "mapShell", "tooltip", "legend", "viewTitle", "statusChart", "chartTotal", "insightTitle", "insightText", "insightSource",
-    "coverageLine", "detailPanel", "zoomIn", "zoomOut", "zoomReset", "policyControls", "policyTopic", "policyStatusGroup", "generationControls", "generationSource", "transmissionToggle", "transmissionStatus", "hazardControls", "hazardMeasure",
+    "coverageLine", "detailPanel", "zoomIn", "zoomOut", "zoomReset", "zoomResults", "zoomResultsStatus", "policyControls", "policyTopic", "policyStatusGroup", "generationControls", "generationSource", "transmissionToggle", "transmissionStatus", "hazardControls", "hazardMeasure",
     "profileEyebrow", "profileTitle", "timelineBasis", "timelineRange", "timelineYearLabel", "timelineMin", "timelineMax", "timelineCoverage", "timelinePlay",
     "oppositionControls", "oppositionMeasure", "voteStatus", "voteLayer"
   ].map(id => [id, document.getElementById(id)]));
@@ -184,6 +184,11 @@
   let selectedDistrict = null;
   let transform = { x: 0, y: 0, scale: 1 };
   const mapZoom = window.MapZoom;
+  const zoomResults = mapZoom.bindResults({
+    button:els.zoomResults, status:els.zoomResultsStatus,
+    read:() => filtered,
+    apply:next => { transform = next; updateTransform(); els.tooltip.hidden = true; }
+  });
   let timelineMode = "inventory";
   let timelineYear = 0;
   let timelineTimer = null;
@@ -953,6 +958,7 @@
   }
 
   function renderFacilities() {
+    zoomResults.update();
     syncTableSelection();
     queueViewUrl();
     const selected = selectedId;

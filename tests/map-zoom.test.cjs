@@ -3,6 +3,48 @@ const assert = require('node:assert/strict');
 const zoom = require('../dist/map-zoom.js');
 const close = (a,b) => assert.ok(Math.abs(a-b) < 1e-9, `${a} != ${b}`);
 
+test('fit results centers every valid location with room for controls and marker edges', () => {
+  for (const records of [
+    [{x:730,y:210},{x:780,y:250}],
+    [{x:100,y:300},{x:900,y:300}],
+    [{x:500,y:120},{x:500,y:500}]
+  ]) {
+    const snapshot=structuredClone(records),view=zoom.fitPoints(records);
+    for (const point of records) {
+      const x=point.x*view.scale+view.x,y=point.y*view.scale+view.y;
+      assert.ok(x>=60-1e-9 && x<=940+1e-9);
+      assert.ok(y>=120-1e-9 && y<=540+1e-9);
+    }
+    assert.deepEqual(records,snapshot);
+  }
+});
+
+test('single sites and coincident sites use a bounded zoom; empty and invalid coordinates do not move the map', () => {
+  const single=zoom.fitPoints([{x:760,y:240}]);
+  assert.equal(single.scale,24);
+  close(single.x+760*single.scale,500);close(single.y+240*single.scale,330);
+  assert.deepEqual(zoom.fitPoints([{x:760,y:240},{x:760,y:240}]),single);
+  assert.equal(zoom.fitPoints([{x:760,y:240},{x:760.2,y:240.3}]).scale,64);
+  assert.deepEqual(zoom.fitPoints([{x:760,y:240},{x:null,y:200},{x:NaN,y:20}]),single);
+  assert.equal(zoom.fitPoints([]),null);
+  assert.equal(zoom.fitPoints([{x:null,y:200},{x:10,y:Infinity}]),null);
+  assert.deepEqual(zoom.fitPoints([{x:30,y:25},{x:970,y:575}]),{x:0,y:0,scale:1});
+});
+
+test('the results button reads the latest filters, handles zero results, and restores availability', () => {
+  let click,applied=null,records=[{x:700,y:250},{x:780,y:290}];
+  const button={addEventListener(type,fn){assert.equal(type,'click');click=fn;}};
+  const status={textContent:''};
+  const control=zoom.bindResults({button,status,read:()=>records,apply:next=>{applied=next;}});
+  control.update();assert.equal(button.disabled,false);
+  click();assert.deepEqual(applied,zoom.fitPoints(records));assert.match(status.textContent,/2 matching facilities/);
+  const previous={...applied};records=[];
+  control.update();assert.equal(button.disabled,true);assert.match(button.title,/No matching facilities/);
+  click();assert.deepEqual(applied,previous);
+  records=[{x:500,y:200}];control.update();assert.equal(button.disabled,false);
+  click();assert.deepEqual(applied,zoom.fitPoints(records));assert.match(status.textContent,/1 matching facility\./);
+});
+
 test('zoom reaches 64× and keeps the location under the pointer fixed, including at the limits', () => {
   const anchor = {x:782,y:244};
   let view = {x:0,y:0,scale:1};

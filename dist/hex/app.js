@@ -24,7 +24,7 @@
   const els = Object.fromEntries([
     "outcomeSelect","compareSelect","stateFilter","landFilter","pointToggle","sampleCount","coverageText","exportButton",
     "metricHexes","metricOccupied","metricMoran","metricSpatial","mapTitle","mapShell","map","mapViewport","stateLayer",
-    "hexLayer","facilityLayer","outlineLayer","tooltip","legend","zoomOut","zoomReset","zoomIn","summaryTitle","plainSummary",
+    "hexLayer","facilityLayer","outlineLayer","tooltip","legend","zoomOut","zoomReset","zoomIn","zoomResults","zoomResultsStatus","summaryTitle","plainSummary",
     "interpretTitle","interpretText","cellArea","pairCount","detailPanel","resetButton","outcomeHelp","compareHelp",
     "guideButton","guideModal","guideClose","guideNav","guideContent","statusChecks","activityChecks","capacityChecks","powerChecks",
     "statusSelection","activitySelection","capacitySelection","powerSelection","timelineBasis","timelineRange",
@@ -38,6 +38,11 @@
   let selectedId = null;
   let transform = { x:0, y:0, scale:1 };
   const mapZoom = window.MapZoom;
+  const zoomResults = mapZoom.bindResults({
+    button:els.zoomResults, status:els.zoomResultsStatus,
+    read:() => matchingMapFacilities(),
+    apply:next => { transform = next; updateTransform(); els.tooltip.hidden = true; }
+  });
   let stats = {};
   let timelineMode = "inventory";
   let timelineYear = 0;
@@ -264,6 +269,10 @@
   }
   renderGuide();
 
+  function matchingMapFacilities() {
+    const ids = new Set(filtered.map(cell => cell.id));
+    return selectedFacilities.filter(facility => ids.has(facility.hexId));
+  }
   function currentCells() {
     const state = els.stateFilter.value;
     const minLand = Number(els.landFilter.value);
@@ -346,7 +355,7 @@
       path.addEventListener("click", e => { e.stopPropagation(); selectCell(path.dataset.id); });
       path.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();selectCell(path.dataset.id);} });
     });
-    els.facilityLayer.innerHTML = els.pointToggle.checked ? selectedFacilities.filter(f=>selectedSet.has(f.hexId)).map(f => `<circle class="facility-point" cx="${f.x}" cy="${f.y}" data-map-radius="1.6" r="${mapZoom.markerRadius(1.6, transform.scale)}"><title>${escapeHtml(f.name)}</title></circle>`).join("") : "";
+    els.facilityLayer.innerHTML = els.pointToggle.checked ? matchingMapFacilities().map(f => `<circle class="facility-point" cx="${f.x}" cy="${f.y}" data-map-radius="1.6" r="${mapZoom.markerRadius(1.6, transform.scale)}"><title>${escapeHtml(f.name)}</title></circle>`).join("") : "";
     renderLegend(key, breaks);
   }
   function renderLegend(key, breaks) {
@@ -366,11 +375,11 @@
   }
   function positionTooltip(event) { const r=els.mapShell.getBoundingClientRect(); els.tooltip.style.left=`${Math.min(event.clientX-r.left+13,r.width-290)}px`; els.tooltip.style.top=`${Math.max(8,event.clientY-r.top-72)}px`; }
   function renderSummary() {
+    zoomResults.update();
     stats=computeStats();
     const occupiedCells=filtered.filter(c=>c.facilityCount>0);
     const occupied=occupiedCells.length;
-    const visibleIds=new Set(filtered.map(c=>c.id));
-    const sampleFacilities=selectedFacilities.filter(f=>visibleIds.has(f.hexId));
+    const sampleFacilities=matchingMapFacilities();
     const visibleFacilities=sampleFacilities.length;
     spatial.renderCapacity(els.capacitySummary, sampleFacilities, "Capacity across visible hexagons");
     els.mapScope.textContent = `${fmt.format(sampleFacilities.length)} matching facilities · ${fmt.format(occupied)} occupied hexagons`;

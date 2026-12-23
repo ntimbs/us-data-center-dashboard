@@ -24,6 +24,7 @@
   <script src="../dashboard-header.js?v=1" defer></script>
   <link rel="stylesheet" href="../map-guide.css?v=1">
   <link rel="stylesheet" href="../operator-filter.css?v=1">
+  <link rel="stylesheet" href="../map-zoom.css?v=1">
 </head>
 <body>
   <header class="tracker-header">
@@ -112,7 +113,8 @@
           <div><span class="eyebrow">Equal-area grid</span><h2 id="mapTitle">Data-center count</h2><p id="mapScope" class="map-scope" aria-live="polite"></p></div>
         </div>
         <div id="mapShell" class="map-shell">
-          <div class="map-actions"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomReset" type="button">Reset view</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button></div>
+          <div class="map-actions"><button id="zoomResults" type="button" aria-describedby="zoomResultsStatus" disabled>Zoom to results</button><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="zoomReset" type="button">Reset view</button><button id="zoomIn" type="button" aria-label="Zoom in">+</button></div>
+          <span id="zoomResultsStatus" class="zoom-results-status" role="status" aria-atomic="true"></span>
           <svg id="map" viewBox="0 0 1000 600" role="img" aria-label="Hexagonal grid map of the United States">
             <g id="mapViewport"><g id="stateLayer"></g><g id="hexLayer"></g><g id="facilityLayer"></g><g id="outlineLayer"></g></g>
           </svg>
@@ -196,8 +198,8 @@
   <script src="../selected-summary.js?v=1"></script>
   <script src="../map-guide.js?v=1"></script>
   <script src="../view-navigation.js?v=1"></script>
-  <script src="../map-zoom.js?v=1"></script>
-  <script src="app.js?v=2.7"></script>
+  <script src="../map-zoom.js?v=2"></script>
+  <script src="app.js?v=2.8"></script>
   <script src="../layout.js?v=1"></script>
 </body>
 </html>

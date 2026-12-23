@@ -8,6 +8,33 @@
     return { x:x - (x - view.x) * ratio, y:y - (y - view.y) * ratio, scale };
   }
   const markerRadius = (radius, scale) => radius / scale;
+  const located = records => records.filter(record => Number.isFinite(record.x) && Number.isFinite(record.y));
+  function fitPoints(records) {
+    const points = located(records);
+    if (!points.length) return null;
+    const xs = points.map(point => point.x), ys = points.map(point => point.y);
+    const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
+    // Keep results clear of map controls; a single coordinate gets some geographic context.
+    const limit = left === right && top === bottom ? 24 : maxScale;
+    const scale = Math.min(limit, 880 / Math.max(right - left, 1), 420 / Math.max(bottom - top, 1));
+    if (scale < 1) return { x:0, y:0, scale:1 };
+    return { x:500 - (left + right) / 2 * scale, y:330 - (top + bottom) / 2 * scale, scale };
+  }
+  function bindResults({ button, status, read, apply }) {
+    function update() {
+      const count = located(read()).length;
+      button.disabled = !count;
+      button.title = count ? `Focus on ${count.toLocaleString("en-US")} facilities matching the map filters` : "No matching facilities to zoom to";
+      status.textContent = count ? "" : "No matching facilities to zoom to.";
+    }
+    button.addEventListener("click", () => {
+      const records = located(read()), view = fitPoints(records);
+      if (!view) { update(); return; }
+      apply(view);
+      status.textContent = `Map focused on ${records.length.toLocaleString("en-US")} matching ${records.length === 1 ? "facility" : "facilities"}.`;
+    });
+    return { update };
+  }
   function point(svg, event) {
     const position = svg.createSVGPoint();
     position.x = event.clientX; position.y = event.clientY;
@@ -60,7 +87,7 @@
     }, true);
     return { isDragging:() => !!drag };
   }
-  const api = { maxScale, zoomAt, markerRadius, point, render, bindPan };
+  const api = { maxScale, zoomAt, markerRadius, fitPoints, bindResults, point, render, bindPan };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MapZoom = api;
 })(typeof window !== "undefined" ? window : globalThis);

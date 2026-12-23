@@ -13,7 +13,7 @@
   const els = Object.fromEntries([
     "outcomeSelect","compareSelect","countySelect","pointToggle","sampleCount","coverageText","exportButton","metricHexes",
     "metricOccupied","metricMoran","metricSpatial","mapTitle","mapShell","map","mapViewport","countyLayer",
-    "facilityLayer","tooltip","legend","zoomOut","zoomReset","zoomIn","scatterplot","scatterTitle","pearsonStat",
+    "facilityLayer","tooltip","legend","zoomOut","zoomReset","zoomIn","zoomResults","zoomResultsStatus","scatterplot","scatterTitle","pearsonStat",
     "interpretTitle","interpretText","cellArea","pairCount","detailPanel","resetButton","outcomeHelp","compareHelp",
     "guideButton","guideModal","guideClose","guideNav","guideContent","policySummary","timelineBasis","timelineRange",
     "timelineYearLabel","timelineMin","timelineMax","timelineCoverage","timelinePlay","capacitySummary","operatorFilterControl","activeFilterBar","mapScope"
@@ -25,6 +25,11 @@
   let selectedId = null;
   let transform = { x:0, y:0, scale:1 };
   const mapZoom = window.MapZoom;
+  const zoomResults = mapZoom.bindResults({
+    button:els.zoomResults, status:els.zoomResultsStatus,
+    read:() => visibleFacilities,
+    apply:next => { transform = next; updateTransform(); els.tooltip.hidden = true; }
+  });
   let stats = {};
   let visibleFacilities = facilities;
   let timelineMode = "inventory";
@@ -282,6 +287,7 @@
   function positionTooltip(event) { const r=els.mapShell.getBoundingClientRect(); els.tooltip.style.left=`${Math.min(event.clientX-r.left+13,r.width-290)}px`; els.tooltip.style.top=`${Math.max(8,event.clientY-r.top-72)}px`; }
 
   function renderSummary() {
+    zoomResults.update();
     spatial.renderCapacity(els.capacitySummary, visibleFacilities, "Virginia capacity · current selection");
     els.mapScope.textContent = `${fmt.format(visibleFacilities.length)} matching facilities · ${fmt.format(cells.filter(c=>c.facilityCount>0).length)} occupied counties or cities`;
     stats=computeStats();
