@@ -48,7 +48,7 @@ p { margin:8px 0 16px; }
 .map-switch button[aria-pressed="true"] { background:#17443f; border-color:#54bcaa; }
 .map-controls label { display:grid; gap:4px; color:var(--muted); font-size:.8125rem; flex:1 1 180px; min-width:0; }
 .map-controls select { min-height:40px; padding:7px 30px 7px 10px; }
-.map-zoom { position:absolute; bottom:9px; right:9px; display:flex; gap:4px; padding:4px; background:rgba(7,16,27,.92); border-radius:8px; }
+.map-zoom { flex-wrap:wrap; justify-content:flex-end; max-width:calc(100% - 18px); position:absolute; bottom:9px; right:9px; display:flex; gap:4px; padding:4px; background:rgba(7,16,27,.92); border-radius:8px; }
 .map-zoom button { min-width:34px; min-height:34px; padding:4px 8px; }
 .map-hover { position:absolute; z-index:2; max-width:250px; padding:9px 12px; color:#edf9ff; background:#142c3e; border:1px solid #4c7086; border-radius:6px; font-size:.8125rem; pointer-events:none; }
 .map-help { font-size:.8125rem; color:var(--muted); margin-bottom:0; }
@@ -193,3 +193,13 @@ dialog::backdrop { background:rgba(0,6,15,.8); backdrop-filter:blur(3px); }
 #shareStatus:empty { display:none; }
 #shareLink { flex-basis:100%; min-width:0; }
 @media(max-width:600px) { #shareView { margin-left:auto; } }
+
+.map-zoom-status { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+@media(max-width:600px) {
+  .map-canvas { display:flex; flex-direction:column; }
+  .map-zoom { position:static; order:-1; align-self:flex-end; margin:8px; }
+}
+@media(max-width:380px) {
+  .map-zoom { display:grid; grid-template-columns:34px minmax(0,1fr) 34px; width:calc(100% - 16px); max-width:calc(100% - 16px); }
+  #mapZoomResults { grid-column:1 / -1; }
+}

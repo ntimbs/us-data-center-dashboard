@@ -1,4 +1,16 @@
 (() => {
+  const validBounds = box => Array.isArray(box) && box.length === 4 && box.every(Number.isFinite) && box[2] >= box[0] && box[3] >= box[1];
+  const matchingCounties = (counties, summary) => counties.filter(county => summary.counties.has(county.id) && validBounds(county.bbox));
+  function fitBounds(bounds) {
+    const boxes = bounds.filter(validBounds);
+    if (!boxes.length) return null;
+    const left = Math.min(...boxes.map(box => box[0])), top = Math.min(...boxes.map(box => box[1]));
+    const right = Math.max(...boxes.map(box => box[2])), bottom = Math.max(...boxes.map(box => box[3]));
+    // Fit complete polygons, with extra space below them for the desktop zoom controls.
+    const width = Math.max((right - left) / .84, (bottom - top) / .70 * 5 / 3, 25), height = width * 3 / 5;
+    return [(left + right - width) / 2, (top + bottom) / 2 - height * .42, width, height];
+  }
+  if (typeof module !== "undefined" && module.exports) { module.exports = { matchingCounties, fitBounds }; return; }
   const NS = "http://www.w3.org/2000/svg";
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const swatch = (color, text) => `<span><i style="--swatch:${color}"></i>${text}</span>`;
@@ -25,6 +37,29 @@
     svg.append(countyLayer, stateLayer);
     let mode = "counties", summary = { counties: new Map() }, stateCounts = new Map(), currentState = "", lastFit = "", view = [0, 0, 1000, 600], drag = null, moved = false;
     const hover = document.getElementById("mapHover");
+    const resultsButton = document.getElementById("mapZoomResults"), resultsStatus = document.getElementById("mapZoomResultsStatus");
+    let resultsView = null, resultsCount = 0;
+    function updateResults() {
+      const stateMode = mode === "states";
+      const boxes = stateMode ? [...statePaths].filter(([id]) => stateCounts.has(id)).map(([, path]) => {
+        const box = path.getBBox();
+        return [box.x, box.y, box.x + box.width, box.y + box.height];
+      }) : matchingCounties(counties, summary).map(county => county.bbox);
+      resultsView = fitBounds(boxes);
+      resultsCount = boxes.length;
+      resultsButton.disabled = !resultsView;
+      const noun = stateMode ? "states" : "counties";
+      const label = resultsCount === 1 ? (stateMode ? "state" : "county") : noun;
+      resultsButton.title = resultsView ? `Focus on ${resultsCount} ${label} with matching records` : `No matching ${noun} with mapped records`;
+      resultsStatus.textContent = resultsView ? "" : `No matching ${noun} with mapped records.`;
+    }
+    resultsButton.addEventListener("click", () => {
+      if (!resultsView) return;
+      setView([...resultsView]);
+      hover.hidden = true;
+      const noun = mode === "states" ? (resultsCount === 1 ? "state" : "states") : (resultsCount === 1 ? "county" : "counties");
+      resultsStatus.textContent = `Map focused on ${resultsCount} matching ${noun}.`;
+    });
     function path(d, kind, id) {
       const el = document.createElementNS(NS, "path");
       el.setAttribute("d", d); el.dataset[kind] = id;
@@ -97,6 +132,7 @@
         svg.setAttribute("aria-label", isTopic ? "Opposition topics by county; select a county for records" : isCounty ? "Moratorium status by county; select a county for records" : "Research coverage by state");
         summary = isTopic ? model.topicSummary(filtered, geography?.eventAssociations || {}, topicBasis) : model.countySummary(filtered, geography?.eventAssociations || {});
         stateCounts = new Map(); filtered.forEach(e => stateCounts.set(e.state, (stateCounts.get(e.state) || 0) + 1));
+        updateResults();
         for (const county of counties) {
           const el = countyPaths.get(county.id), value = summary.counties.get(county.id);
           let fill = noRecord, detail = "No matching record", opacity = 1;
