@@ -125,6 +125,7 @@
           el.setAttribute("tabindex", !isCounty ? "0" : "-1");
           el.setAttribute("aria-hidden", String(isCounty));
         }
+        for (const layer of [countyLayer, stateLayer]) layer.querySelectorAll('[aria-pressed="true"]').forEach(path => layer.append(path));
         const currentTopic = topicById.get(selectedTopic);
         document.getElementById("mapTitle").textContent = isTopic ? currentTopic?.label || "Main opposition topics" : isCounty ? "Moratorium status" : "Research coverage by state";
         document.getElementById("mapLegend").innerHTML = isTopic ? (currentTopic ? [1, 2, 5].map((count, i) => `<span><i style="--swatch:${currentTopic.color};opacity:${topicOpacity(count)}"></i>${["1 record", "2–4 records", "5+ records"][i]}</span>`).join("") : topics.map(t => swatch(t.color, t.label)).join("") + swatch("#c7d1da", "Mixed topics (tie)")) + swatch(noRecord, "No matching record") : isCounty ? (colorBy === "scope" ? swatch("#48c6ae", "County government") + swatch("#d6ad65", "City, town or utility only") : model.statusCategories.map(c => swatch(c.color, c.label)).join("")) + swatch(noRecord, "No matching record") : [["#12354a","1–9"],["#1d6572","10–29"],["#24998e","30–59"],["#56d9ba","60+"],[noRecord,"No matching records"]].map(([c,t]) => swatch(c,t)).join("");

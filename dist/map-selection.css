@@ -1,0 +1,17 @@
+/* Selection uses the same outline in every map; thematic fills stay intact. */
+#map :is(.state,.facility,.power-plant,.vote-precinct,.vote-district,.hex-cell,.county-cell).selected,
+#coverageMap path[aria-pressed="true"] {
+  stroke:#fbbf24;
+  stroke-width:3;
+  stroke-linejoin:round;
+  vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 1px #07121c) drop-shadow(0 0 2px #07121c);
+  opacity:1;
+}
+#map :is(.facility,.power-plant).selected { stroke-width:3.5; }
+#map :is(#stateLayer,#voteLayer,#countyLayer):has(> .selected) > :not(.selected):not(:hover):not(:focus-visible),
+#map #hexLayer:has(> .selected) > .hex-cell:not(.selected):not([aria-disabled="true"]):not(:hover):not(:focus-visible),
+#coverageMap :is(#countyLayer,#stateLayer):has(> [aria-pressed="true"]) > path:not([aria-pressed="true"]):not(:hover):not(:focus-visible) { opacity:.65; }
+#map :is(#facilityLayer,#plantLayer):has(> .selected) > :not(.selected):not(:hover):not(:focus-visible) { opacity:.38; }
+#map :is(.state,.facility,.power-plant,.vote-precinct,.vote-district,.hex-cell,.county-cell):focus-visible,
+#coverageMap path:focus-visible { outline:none; stroke:#fff; stroke-width:3; vector-effect:non-scaling-stroke; }

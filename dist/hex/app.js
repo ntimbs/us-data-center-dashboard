@@ -337,8 +337,9 @@
       if (visible && display === "bivariate") {
         if (Number.isFinite(c[outcome]) && Number.isFinite(c[comparison])) fill=bivar[`${c[outcome]>=outMean?"H":"L"}${c[comparison]>=compMean?"H":"L"}`]; else fill=bivar.missing;
       } else if (visible) fill=binColor(c[key],breaks);
-      return `<path class="hex-cell${c.id===selectedId?" selected":""}" data-id="${c.id}" d="${c.path}" fill="${fill}" opacity="${visible?.9:.08}" role="button" tabindex="${visible?0:-1}" aria-disabled="${!visible}" aria-label="Inspect ${escapeHtml(c.id)}"></path>`;
+      return `<path class="hex-cell${c.id===selectedId?" selected":""}" data-id="${c.id}" d="${c.path}" fill="${fill}" opacity="${visible?.9:.08}" role="button" tabindex="${visible?0:-1}" aria-disabled="${!visible}" aria-pressed="${c.id===selectedId}" aria-label="Inspect ${escapeHtml(c.id)}"></path>`;
     }).join("");
+    els.hexLayer.querySelectorAll(".selected").forEach(path => els.hexLayer.append(path));
     els.hexLayer.querySelectorAll(".hex-cell").forEach(path => {
       path.addEventListener("pointerenter", e => showTooltip(e, byId.get(path.dataset.id)));
       path.addEventListener("pointermove", positionTooltip);

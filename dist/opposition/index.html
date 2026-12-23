@@ -10,21 +10,31 @@
   <link rel="stylesheet" href="../view-filters.css?v=1">
   <link rel="stylesheet" href="styles.css?v=7">
   <script src="model.js?v=7" defer></script>
-  <script src="county-map.js?v=4" defer></script>
+  <script src="county-map.js?v=5" defer></script>
   <script src="../view-filters.js?v=3" defer></script>
   <script src="filter-state.js?v=1" defer></script>
   <script src="app.js?v=27" defer></script>
+  <link rel="stylesheet" href="../dashboard-header.css?v=1">
+  <link rel="stylesheet" href="../map-selection.css?v=1">
+  <script src="../dashboard-header.js?v=1" defer></script>
 </head>
 <body class="opposition-page">
   <a class="skip-link" href="#main">Skip to research</a>
-  <header class="topbar">
-    <div class="brand"><div class="brand-mark" aria-hidden="true"><span></span><span></span></div><div><p class="brand-title">U.S. Data Center Ecosystem Tracker</p><p>Community evidence & local policy</p></div></div>
-    <nav aria-label="Dashboard views"><a href="../">Facilities</a><a href="../hex/">U.S. hex view</a><a href="../virginia/">Virginia counties</a><a href="./" aria-current="page">Local opposition</a><a href="../sources/">Sources</a></nav>
+  <header class="tracker-header">
+    <div class="tracker-brand"><p class="tracker-title">U.S. Data Center Ecosystem Tracker</p><p class="tracker-context">Community evidence &amp; local policy</p></div>
+    <nav class="tracker-nav" aria-label="Dashboard views">
+      <a href="../">Facilities</a>
+      <a href="../hex/">U.S. hex view</a>
+      <a href="../virginia/">Virginia counties</a>
+      <a href="../opposition/" aria-current="page">Local opposition</a>
+      <a href="../sources/">Sources</a>
+    </nav>
+    <div class="tracker-logos" aria-label="University of Virginia National Security Institute and Special Competitive Studies Project"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
   </header>
   <main id="main">
     <div class="intro">
       <div><p class="eyebrow">NSI opposition research</p><h1>Local opposition & restrictions</h1><p class="lede">Explore the decisions, concerns, and source material behind local data-center debates.</p></div>
-      <div class="institutional-logos"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
+
     </div>
     <div id="loadStatus" class="load-status" role="status">Loading research records…</div>
     <div id="explorer" hidden>

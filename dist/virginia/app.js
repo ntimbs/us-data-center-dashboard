@@ -247,8 +247,9 @@
       if (display === "bivariate") {
         fill = Number.isFinite(c[outcome]) && Number.isFinite(c[comparison]) ? bivar[`${c[outcome]>=outMean?"H":"L"}${c[comparison]>=compMean?"H":"L"}`] : bivar.missing;
       } else fill=binColor(c[key],breaks);
-      return `<path class="county-cell${c.id===selectedId?" selected":""}" data-id="${c.id}" d="${c.path}" fill="${fill}" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(c.countyName)}"></path>`;
+      return `<path class="county-cell${c.id===selectedId?" selected":""}" data-id="${c.id}" d="${c.path}" fill="${fill}" tabindex="0" role="button" aria-pressed="${c.id===selectedId}" aria-label="Inspect ${escapeHtml(c.countyName)}"></path>`;
     }).join("");
+    els.countyLayer.querySelectorAll(".selected").forEach(path => els.countyLayer.append(path));
     els.countyLayer.querySelectorAll(".county-cell").forEach(path => {
       path.addEventListener("pointerenter", e => showTooltip(e, byId.get(path.dataset.id)));
       path.addEventListener("pointermove", positionTooltip);

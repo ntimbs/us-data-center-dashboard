@@ -414,6 +414,8 @@
     els.detailPanel.querySelector(".close-detail")?.addEventListener("click", clearSelection);
     els.voteLayer.querySelector(".vote-district.selected")?.classList.remove("selected");
     els.voteLayer.querySelector(`.vote-district[data-district="${id}"]`)?.classList.add("selected");
+    els.voteLayer.querySelectorAll(".selected").forEach(node => els.voteLayer.append(node));
+    renderFacilities();
   }
   async function renderDistrictLayer(version) {
     els.voteStatus.textContent = "Loading congressional districts…";
@@ -659,6 +661,8 @@
     els.detailPanel.querySelector(".close-detail")?.addEventListener("click", clearSelection);
     els.voteLayer.querySelector(".vote-precinct.selected")?.classList.remove("selected");
     if (voteDisplayState === state) els.voteLayer.querySelector(`.vote-precinct[data-index="${index}"]`)?.classList.add("selected");
+    els.voteLayer.querySelectorAll(".selected").forEach(node => els.voteLayer.append(node));
+    renderFacilities();
   }
 
   const statusLabels = { Active: "Active", Pass: "Passed", Fail: "Failed", Veto: "Vetoed" };
@@ -873,6 +877,7 @@
 
   function renderStates() {
     els.stateLayer.innerHTML = states.map(s => `<path class="state${s.abbr === selectedStateAbbr || votesActive() && s.abbr === els.stateFilter.value ? " selected" : ""}" data-state="${s.abbr}" d="${s.path}" style="fill:${stateFill(s)}" ${stateIsInteractive() ? `role="button" tabindex="0" aria-label="${votesActive() ? "Show" : "Open"} ${escapeHtml(s.name)} ${precinctActive() ? "precinct vote share and data centers" : districtActive() ? "congressional district vote share and data centers" : currentView === "cost" ? "electricity-price details" : "legislation details"}"` : ""}><title>${escapeHtml(s.name)}</title></path>`).join("");
+    els.stateLayer.querySelectorAll(".selected").forEach(node => els.stateLayer.append(node));
     els.stateLayer.querySelectorAll(".state").forEach(path => {
       const state = states.find(item => item.abbr === path.dataset.state);
       path.addEventListener("pointerenter", event => showStateTooltip(event, state));
@@ -938,6 +943,7 @@
       return;
     }
     els.plantLayer.innerHTML = visiblePowerPlants().map(plant => `<circle class="power-plant${plant.id === selectedPlantId ? " selected" : ""}" data-id="${escapeHtml(plant.id)}" cx="${plant.x}" cy="${plant.y}" r="${plantRadius(plant)}" fill="${plantColor(plant)}"><title>${escapeHtml(plant.name)}</title></circle>`).join("");
+    els.plantLayer.querySelectorAll(".selected").forEach(node => els.plantLayer.append(node));
   }
 
   function renderFacilities() {
@@ -945,6 +951,7 @@
     queueViewUrl();
     const selected = selectedId;
     els.facilityLayer.innerHTML = filtered.map(f => `<circle class="facility${f.id === selected ? " selected" : ""}" data-id="${escapeHtml(f.id)}" cx="${f.x}" cy="${f.y}" r="${radiusFor(f)}" fill="${colorFor(f)}"><title>${escapeHtml(f.name)}</title></circle>`).join("");
+    els.facilityLayer.querySelectorAll(".selected").forEach(node => els.facilityLayer.append(node));
     els.facilityLayer.querySelectorAll(".facility").forEach(circle => {
       circle.addEventListener("pointerenter", event => showTooltip(event, facilities.find(f => f.id === circle.dataset.id)));
       circle.addEventListener("pointermove", positionTooltip);
@@ -1311,7 +1318,8 @@
     selectedPlantId = null;
     selectedStateAbbr = null;
     selectedDistrict = null;
-    els.voteLayer.querySelector(".vote-district.selected")?.classList.remove("selected");
+    selectedPrecinct = null;
+    els.voteLayer.querySelectorAll(".selected").forEach(node => node.classList.remove("selected"));
     const f = facilities.find(item => item.id === id);
     if (!f) return;
     const statePrice = stateByAbbr.get(f.state)?.electricityPrice;

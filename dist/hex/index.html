@@ -16,22 +16,24 @@
   <title>U.S. Data Center Ecosystem Tracker | Hexagon Spatial Explorer</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23091420'/%3E%3Cpath d='M32 9l19 11v22L32 53 13 42V20z' fill='none' stroke='%232dd4bf' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=3.3">
-  <link rel="stylesheet" href="../layout.css?v=1">
+  <link rel="stylesheet" href="../layout.css?v=3">
   <link rel="stylesheet" href="../spatial-explorer.css?v=7">
   <link rel="stylesheet" href="../view-filters.css?v=1">
+  <link rel="stylesheet" href="../dashboard-header.css?v=1">
+  <link rel="stylesheet" href="../map-selection.css?v=1">
+  <script src="../dashboard-header.js?v=1" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="hex-mark" aria-hidden="true"></div>
-      <div><h1>U.S. Data Center Ecosystem Tracker</h1><p>U.S. hexagon spatial explorer · 50 km equal-area cells</p></div>
-    </div>
-    <div class="header-actions"><nav class="dashboard-nav" aria-label="Dashboard views">
+  <header class="tracker-header">
+    <div class="tracker-brand"><h1 class="tracker-title">U.S. Data Center Ecosystem Tracker</h1><p class="tracker-context">50 km hexagons · Inventory retrieved 10 Dec 2026</p></div>
+    <nav class="tracker-nav" aria-label="Dashboard views">
+      <a href="../">Facilities</a>
+      <a href="../hex/" aria-current="page">U.S. hex view</a>
       <a href="../virginia/">Virginia counties</a>
-      <a href="../index.html">Facility view</a>
-      <a href="../opposition/">Local opposition</a><a href="../sources/">Sources</a></nav><div class="institutional-logos" aria-label="University of Virginia National Security Institute and Special Competitive Studies Project"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
-      <div class="snapshot"><span>Base inventory retrieved</span><strong>10 Dec 2026</strong></div>
-    </div>
+      <a href="../opposition/">Local opposition</a>
+      <a href="../sources/">Sources</a>
+    </nav>
+    <div class="tracker-logos" aria-label="University of Virginia National Security Institute and Special Competitive Studies Project"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
   </header>
 
   <main class="workspace">
@@ -189,7 +191,7 @@
   <script src="../area-facilities.js?v=4"></script>
   <script src="../operator-filter.js?v=2"></script>
   <script src="../view-filters.js?v=3"></script>
-  <script src="app.js?v=2.3"></script>
+  <script src="app.js?v=2.4"></script>
   <script src="../layout.js?v=1"></script>
 </body>
 </html>

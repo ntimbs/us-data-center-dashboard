@@ -126,20 +126,27 @@ def main():
 {favicon}
   <link rel="stylesheet" href="../styles.css?v=3.3">
   <link rel="stylesheet" href="styles.css?v=1">
+  <link rel="stylesheet" href="../dashboard-header.css?v=1">
   <script src="app.js?v=1" defer></script>
+  <script src="../dashboard-header.js?v=1" defer></script>
 </head>
 <body class="sources-page">
   <a class="skip-link" href="#main">Skip to sources</a>
-  <header class="topbar">
-    <div class="brand"><div class="brand-mark" aria-hidden="true"><span></span><span></span></div><div><p class="brand-title">U.S. Data Center Ecosystem Tracker</p><p>Sources &amp; provenance</p></div></div>
-    <nav class="header-actions" aria-label="Dashboard views">
-      <a href="../">Facility view</a><a href="../hex/">U.S. hex view</a><a href="../virginia/">Virginia counties</a><a href="../opposition/">Local opposition</a><a href="./" aria-current="page">Sources</a>
+  <header class="tracker-header">
+    <div class="tracker-brand"><p class="tracker-title">U.S. Data Center Ecosystem Tracker</p><p class="tracker-context">Sources &amp; provenance</p></div>
+    <nav class="tracker-nav" aria-label="Dashboard views">
+      <a href="../">Facilities</a>
+      <a href="../hex/">U.S. hex view</a>
+      <a href="../virginia/">Virginia counties</a>
+      <a href="../opposition/">Local opposition</a>
+      <a href="../sources/" aria-current="page">Sources</a>
     </nav>
+    <div class="tracker-logos" aria-label="University of Virginia National Security Institute and Special Competitive Studies Project"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
   </header>
   <main id="main" class="sources-main">
     <div class="sources-intro">
       <div><p class="eyebrow">Data &amp; documentation</p><h1>Sources behind the tracker</h1><p class="lede">Explore the datasets used across the national facility, U.S. hexagon, Virginia county, and local opposition views. Each entry explains what it contributes, the snapshot used, and where to find the original source.</p></div>
-      <div class="institutional-logos"><img src="../assets/uva-nsi-logo.png" alt="University of Virginia National Security Institute"><img src="../assets/scsp-logo.webp" alt="Special Competitive Studies Project"></div>
+
     </div>
     <div class="snapshot-grid" aria-label="Data snapshots">
       <div><span>Facility inventory retrieved</span><strong>{escape(dashboard['meta']['facilitySnapshot'])}</strong></div><div><span>Spatial &amp; policy context reviewed</span><strong>{escape(dashboard['meta']['contextSnapshot'])}</strong></div><div><span>2026 House results</span><strong>{escape(house['meta']['snapshot'])} · preliminary</strong></div>
