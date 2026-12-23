@@ -183,9 +183,7 @@
   let house2026LoadPromise = null;
   let selectedDistrict = null;
   let transform = { x: 0, y: 0, scale: 1 };
-  let dragging = false;
-  let dragStart = null;
-  let dragMoved = false;
+  const mapZoom = window.MapZoom;
   let timelineMode = "inventory";
   let timelineYear = 0;
   let timelineTimer = null;
@@ -913,7 +911,7 @@
   }
 
   function radiusFor(f) {
-    if (votesActive()) return 6 / transform.scale;
+    if (votesActive()) return 6;
     if (!f.mw) return 2.7;
     return Math.max(3, Math.min(8.5, 2.6 + Math.log10(f.mw + 1) * 1.8));
   }
@@ -950,7 +948,7 @@
       els.plantLayer.innerHTML = "";
       return;
     }
-    els.plantLayer.innerHTML = visiblePowerPlants().map(plant => `<circle class="power-plant${plant.id === selectedPlantId ? " selected" : ""}" data-id="${escapeHtml(plant.id)}" cx="${plant.x}" cy="${plant.y}" r="${plantRadius(plant)}" fill="${plantColor(plant)}"><title>${escapeHtml(plant.name)}</title></circle>`).join("");
+    els.plantLayer.innerHTML = visiblePowerPlants().map(plant => `<circle class="power-plant${plant.id === selectedPlantId ? " selected" : ""}" data-id="${escapeHtml(plant.id)}" cx="${plant.x}" cy="${plant.y}" data-map-radius="${plantRadius(plant)}" r="${mapZoom.markerRadius(plantRadius(plant), transform.scale)}" fill="${plantColor(plant)}"><title>${escapeHtml(plant.name)}</title></circle>`).join("");
     els.plantLayer.querySelectorAll(".selected").forEach(node => els.plantLayer.append(node));
   }
 
@@ -958,7 +956,7 @@
     syncTableSelection();
     queueViewUrl();
     const selected = selectedId;
-    els.facilityLayer.innerHTML = filtered.map(f => `<circle class="facility${f.id === selected ? " selected" : ""}" data-id="${escapeHtml(f.id)}" cx="${f.x}" cy="${f.y}" r="${radiusFor(f)}" fill="${colorFor(f)}"><title>${escapeHtml(f.name)}</title></circle>`).join("");
+    els.facilityLayer.innerHTML = filtered.map(f => `<circle class="facility${f.id === selected ? " selected" : ""}" data-id="${escapeHtml(f.id)}" cx="${f.x}" cy="${f.y}" data-map-radius="${radiusFor(f)}" r="${mapZoom.markerRadius(radiusFor(f), transform.scale)}" fill="${colorFor(f)}"><title>${escapeHtml(f.name)}</title></circle>`).join("");
     els.facilityLayer.querySelectorAll(".selected").forEach(node => els.facilityLayer.append(node));
     els.facilityLayer.querySelectorAll(".facility").forEach(circle => {
       circle.addEventListener("pointerenter", event => showTooltip(event, facilities.find(f => f.id === circle.dataset.id)));
@@ -1494,17 +1492,13 @@
   }
 
   function updateTransform() {
-    document.getElementById("mapViewport").setAttribute("transform", `translate(${transform.x} ${transform.y}) scale(${transform.scale})`);
+    mapZoom.render(els.map, document.getElementById("mapViewport"), transform);
   }
   function zoom(factor, cx = 500, cy = 300) {
-    const old = transform.scale;
-    const next = Math.max(1, Math.min(votesActive() ? 30 : 6, old * factor));
-    transform.x = cx - (cx - transform.x) * next / old;
-    transform.y = cy - (cy - transform.y) * next / old;
-    transform.scale = next; updateTransform();
-    if (votesActive()) renderFacilities();
+    transform = mapZoom.zoomAt(transform, factor, cx, cy);
+    updateTransform();
   }
-  function resetView() { transform = { x: 0, y: 0, scale: 1 }; updateTransform(); if (votesActive()) renderFacilities(); }
+  function resetView() { transform = { x: 0, y: 0, scale: 1 }; updateTransform(); }
 
   function exportCsv() {
     const headers = ["facility_id", "facility_name", "city", "state", "county", "project_phase", "date_added_to_inventory", "date_last_updated_in_inventory", "reported_expected_online_year", "mw_mid", "capacity_class", "power_source", "state_industrial_price_2024_cents_kwh", "water_scarcity", "aware_factor", "overall_hazard", "drought_hazard", "riverine_flood_hazard", "heat_wave_hazard", "wildfire_hazard", "state_incentive", "moratorium_tracker_count", "opposition_evidence", "latitude", "longitude"];
@@ -1644,27 +1638,18 @@
   });
   document.querySelectorAll(".view-button").forEach(button => button.addEventListener("click", () => setView(button.dataset.view)));
   els.zoomIn.addEventListener("click", () => zoom(1.35)); els.zoomOut.addEventListener("click", () => zoom(1/1.35)); els.zoomReset.addEventListener("click", resetView);
-  els.map.addEventListener("wheel", event => { event.preventDefault(); const rect = els.map.getBoundingClientRect(); zoom(event.deltaY < 0 ? 1.18 : 1/1.18, (event.clientX-rect.left)/rect.width*1000, (event.clientY-rect.top)/rect.height*600); }, { passive: false });
-  els.map.addEventListener("pointerdown", event => {
-    if (event.target.classList.contains("facility") || event.target.classList.contains("power-plant") || (stateIsInteractive() && event.target.classList.contains("state"))) return;
-    dragging = true;
-    dragMoved = false;
-    dragStart = { x:event.clientX, y:event.clientY, tx:transform.x, ty:transform.y };
-    els.map.classList.add("dragging");
-    (event.target.classList.contains("vote-precinct") || event.target.classList.contains("vote-district") ? event.target : els.map).setPointerCapture(event.pointerId);
+  els.map.addEventListener("wheel", event => {
+    event.preventDefault();
+    const anchor = mapZoom.point(els.map, event);
+    zoom(event.deltaY < 0 ? 1.18 : 1/1.18, anchor.x, anchor.y);
+  }, { passive: false });
+  const mapPan = mapZoom.bindPan(els.map, {
+    read:() => transform,
+    apply:next => { transform = next; updateTransform(); },
+    hideTooltip
   });
   els.map.addEventListener("pointermove", event => {
-    if (dragging) {
-      const dx = event.clientX - dragStart.x, dy = event.clientY - dragStart.y;
-      if (Math.hypot(dx, dy) > 3) dragMoved = true;
-      if (dragMoved) {
-        const rect = els.map.getBoundingClientRect();
-        transform.x = dragStart.tx + dx / rect.width * 1000;
-        transform.y = dragStart.ty + dy / rect.height * 600;
-        updateTransform();
-      }
-      return;
-    }
+    if (mapPan.isDragging()) return;
     if (!votesActive() || event.target.classList.contains("facility")) return;
     if (districtActive()) {
       const district = event.target.closest?.(".vote-district");
@@ -1691,10 +1676,8 @@
     els.tooltip.hidden = false;
     positionTooltip(event);
   });
-  els.map.addEventListener("pointerup", () => { dragging = false; els.map.classList.remove("dragging"); });
   els.map.addEventListener("pointerleave", hideTooltip);
   els.map.addEventListener("click", event => {
-    if (dragMoved) { dragMoved = false; return; }
     if (votesActive()) {
       if (districtActive()) {
         const district = event.target.closest?.(".vote-district");

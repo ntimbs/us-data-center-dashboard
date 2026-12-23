@@ -24,8 +24,7 @@
   let display = "outcome";
   let selectedId = null;
   let transform = { x:0, y:0, scale:1 };
-  let dragging = false;
-  let dragStart = null;
+  const mapZoom = window.MapZoom;
   let stats = {};
   let visibleFacilities = facilities;
   let timelineMode = "inventory";
@@ -262,7 +261,7 @@
       path.addEventListener("click", e => { e.stopPropagation(); selectCounty(path.dataset.id); });
       path.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();selectCounty(path.dataset.id);} });
     });
-    els.facilityLayer.innerHTML = els.pointToggle.checked ? visibleFacilities.map(f => `<circle class="facility-point" cx="${f.x}" cy="${f.y}" r="2.2" data-county="${f.countyId}"><title>${escapeHtml(f.name)} · ${escapeHtml(f.phase || "Status unknown")}${Number.isFinite(f.mw) ? ` · ${number(f.mw,"MW")}` : ""}</title></circle>`).join("") : "";
+    els.facilityLayer.innerHTML = els.pointToggle.checked ? visibleFacilities.map(f => `<circle class="facility-point" cx="${f.x}" cy="${f.y}" data-map-radius="2.2" r="${mapZoom.markerRadius(2.2, transform.scale)}" data-county="${f.countyId}"><title>${escapeHtml(f.name)} · ${escapeHtml(f.phase || "Status unknown")}${Number.isFinite(f.mw) ? ` · ${number(f.mw,"MW")}` : ""}</title></circle>`).join("") : "";
     els.facilityLayer.querySelectorAll(".facility-point").forEach(point => point.addEventListener("click", e => { e.stopPropagation(); selectCounty(point.dataset.county); }));
     renderLegend(key, breaks);
   }
@@ -338,8 +337,8 @@
     els.detailPanel.classList.add("open"); renderMap(); renderScatter();
   }
   function update() { reaggregateFacilities(); renderSummary(); renderMap(); renderScatter(); if(selectedId)selectCounty(selectedId); }
-  function updateTransform(){els.mapViewport.setAttribute("transform",`translate(${transform.x} ${transform.y}) scale(${transform.scale})`);}
-  function zoom(factor,cx=500,cy=300){const old=transform.scale,next=Math.max(1,Math.min(8,old*factor));transform.x=cx-(cx-transform.x)*(next/old);transform.y=cy-(cy-transform.y)*(next/old);transform.scale=next;updateTransform();}
+  function updateTransform(){mapZoom.render(els.map,els.mapViewport,transform);}
+  function zoom(factor,cx=500,cy=300){transform=mapZoom.zoomAt(transform,factor,cx,cy);updateTransform();}
   function resetView(){transform={x:0,y:0,scale:1};updateTransform();}
   function exportCsv(){
     const keys=["id","countyName","shortName","lon","lat","landAreaSqKm","facilityCount","reportedMw","knownMwCount","operatingCount","pipelineCount","directOppositionCount","plantCount","plantOperatingMw","plantNameplateMw","hvLineKm","queueActiveMw","waterFactor","waterClass","waterWithdrawalMgd","riskScore","droughtScore","wildfireScore","floodScore","heatScore","cbpEstablishments","localActionCount","neighbors"];
@@ -362,10 +361,12 @@
   els.guideButton.addEventListener("click",openGuide); els.guideClose.addEventListener("click",closeGuide);
   els.guideModal.addEventListener("click",event=>{if(event.target===els.guideModal)closeGuide();});
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!els.guideModal.hidden)closeGuide();});
-  els.map.addEventListener("wheel",e=>{e.preventDefault();const r=els.map.getBoundingClientRect();zoom(e.deltaY<0?1.18:1/1.18,(e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.height*600);},{passive:false});
-  els.map.addEventListener("pointerdown",e=>{if(e.target.classList.contains("county-cell")||e.target.classList.contains("facility-point"))return;dragging=true;dragStart={x:e.clientX,y:e.clientY,tx:transform.x,ty:transform.y};els.map.classList.add("dragging");els.map.setPointerCapture(e.pointerId);});
-  els.map.addEventListener("pointermove",e=>{if(!dragging)return;const r=els.map.getBoundingClientRect();transform.x=dragStart.tx+(e.clientX-dragStart.x)/r.width*1000;transform.y=dragStart.ty+(e.clientY-dragStart.y)/r.height*600;updateTransform();});
-  els.map.addEventListener("pointerup",()=>{dragging=false;els.map.classList.remove("dragging");});
+  els.map.addEventListener("wheel",e=>{e.preventDefault();const anchor=mapZoom.point(els.map,e);zoom(e.deltaY<0?1.18:1/1.18,anchor.x,anchor.y);},{passive:false});
+  mapZoom.bindPan(els.map, {
+    read:() => transform,
+    apply:next => { transform = next; updateTransform(); },
+    hideTooltip:() => { els.tooltip.hidden = true; }
+  });
 
   function registerWebMcp(){
     const context=document.modelContext;if(!context?.registerTool)return;

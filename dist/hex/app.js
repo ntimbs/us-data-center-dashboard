@@ -37,8 +37,7 @@
   let selectedFacilities = allFacilities;
   let selectedId = null;
   let transform = { x:0, y:0, scale:1 };
-  let dragging = false;
-  let dragStart = null;
+  const mapZoom = window.MapZoom;
   let stats = {};
   let timelineMode = "inventory";
   let timelineYear = 0;
@@ -347,7 +346,7 @@
       path.addEventListener("click", e => { e.stopPropagation(); selectCell(path.dataset.id); });
       path.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();selectCell(path.dataset.id);} });
     });
-    els.facilityLayer.innerHTML = els.pointToggle.checked ? selectedFacilities.filter(f=>selectedSet.has(f.hexId)).map(f => `<circle class="facility-point" cx="${f.x}" cy="${f.y}" r="1.6"><title>${escapeHtml(f.name)}</title></circle>`).join("") : "";
+    els.facilityLayer.innerHTML = els.pointToggle.checked ? selectedFacilities.filter(f=>selectedSet.has(f.hexId)).map(f => `<circle class="facility-point" cx="${f.x}" cy="${f.y}" data-map-radius="1.6" r="${mapZoom.markerRadius(1.6, transform.scale)}"><title>${escapeHtml(f.name)}</title></circle>`).join("") : "";
     renderLegend(key, breaks);
   }
   function renderLegend(key, breaks) {
@@ -433,8 +432,8 @@
     renderSummary();renderMap();
     if(selectedId)selectCell(selectedId);
   }
-  function updateTransform(){els.mapViewport.setAttribute("transform",`translate(${transform.x} ${transform.y}) scale(${transform.scale})`);}
-  function zoom(factor,cx=500,cy=300){const old=transform.scale,next=Math.max(1,Math.min(6,old*factor));transform.x=cx-(cx-transform.x)*(next/old);transform.y=cy-(cy-transform.y)*(next/old);transform.scale=next;updateTransform();}
+  function updateTransform(){mapZoom.render(els.map,els.mapViewport,transform);}
+  function zoom(factor,cx=500,cy=300){transform=mapZoom.zoomAt(transform,factor,cx,cy);updateTransform();}
   function resetView(){transform={x:0,y:0,scale:1};updateTransform();}
   function exportCsv(){
     const keys=["id","region","state","countyFips","countyName","xAea","yAea","lon","lat","landFraction","facilityCount","reportedMw","knownMwCount","operatingCount","pipelineCount","directOppositionCount","plantCount","plantOperatingMw","plantNameplateMw","hvLineKm","queueActiveMw","industrialPrice2024","industrialPriceReal2020","industrialPriceVariance","waterFactor","waterClass","waterWithdrawalMgd","riskScore","droughtScore","wildfireScore","floodScore","heatScore","cbpEstablishments","incentive","electricityTax","moratoriums","policyBills","policyPassed","localActionCount","neighbors"];
@@ -460,10 +459,12 @@
   els.guideButton.addEventListener("click",openGuide); els.guideClose.addEventListener("click",closeGuide);
   els.guideModal.addEventListener("click",event=>{if(event.target===els.guideModal)closeGuide();});
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!els.guideModal.hidden)closeGuide();});
-  els.map.addEventListener("wheel",e=>{e.preventDefault();const r=els.map.getBoundingClientRect();zoom(e.deltaY<0?1.18:1/1.18,(e.clientX-r.left)/r.width*1000,(e.clientY-r.top)/r.height*600);},{passive:false});
-  els.map.addEventListener("pointerdown",e=>{if(e.target.classList.contains("hex-cell"))return;dragging=true;dragStart={x:e.clientX,y:e.clientY,tx:transform.x,ty:transform.y};els.map.classList.add("dragging");els.map.setPointerCapture(e.pointerId);});
-  els.map.addEventListener("pointermove",e=>{if(!dragging)return;const r=els.map.getBoundingClientRect();transform.x=dragStart.tx+(e.clientX-dragStart.x)/r.width*1000;transform.y=dragStart.ty+(e.clientY-dragStart.y)/r.height*600;updateTransform();});
-  els.map.addEventListener("pointerup",()=>{dragging=false;els.map.classList.remove("dragging");});
+  els.map.addEventListener("wheel",e=>{e.preventDefault();const anchor=mapZoom.point(els.map,e);zoom(e.deltaY<0?1.18:1/1.18,anchor.x,anchor.y);},{passive:false});
+  mapZoom.bindPan(els.map, {
+    read:() => transform,
+    apply:next => { transform = next; updateTransform(); },
+    hideTooltip:() => { els.tooltip.hidden = true; }
+  });
 
   function registerWebMcp(){
     const context=document.modelContext;if(!context?.registerTool)return;
