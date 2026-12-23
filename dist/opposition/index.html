@@ -9,14 +9,17 @@
   <link rel="stylesheet" href="../styles.css?v=3.3">
   <link rel="stylesheet" href="../view-filters.css?v=1">
   <link rel="stylesheet" href="styles.css?v=7">
+  <script src="../selected-summary.js?v=1" defer></script>
+  <script src="../map-guide.js?v=1" defer></script>
   <script src="model.js?v=7" defer></script>
-  <script src="county-map.js?v=5" defer></script>
+  <script src="county-map.js?v=6" defer></script>
   <script src="../view-filters.js?v=3" defer></script>
   <script src="filter-state.js?v=1" defer></script>
   <script src="app.js?v=27" defer></script>
   <link rel="stylesheet" href="../dashboard-header.css?v=1">
   <link rel="stylesheet" href="../map-selection.css?v=1">
   <script src="../dashboard-header.js?v=1" defer></script>
+  <link rel="stylesheet" href="../map-guide.css?v=1">
 </head>
 <body class="opposition-page">
   <a class="skip-link" href="#main">Skip to research</a>
@@ -64,7 +67,8 @@
           <div class="section-heading"><div><p class="eyebrow">Geography of local restrictions</p><h2 id="mapTitle">County moratoria</h2><p id="mapScope" class="map-scope" aria-live="polite"></p></div></div>
           <div class="map-controls"><div class="map-switch" role="group" aria-label="Geographic view"><button id="countyView" type="button" aria-pressed="true">County moratoria</button><button id="topicView" type="button" aria-pressed="false">Main topics</button><button id="stateView" type="button" aria-pressed="false">State coverage</button></div><details class="map-options"><summary>Map options</summary><div class="map-filters"><label>Zoom to state <select id="mapState" aria-label="Map state"></select></label><label id="mapStatusControl">Status <select id="mapStatus" aria-label="Moratorium status"></select></label><label id="mapTopicBasisControl" hidden>Topic evidence <select id="mapTopicBasis"><option value="reviewed">Source-supported topics</option><option value="workbook">Original workbook tags</option></select></label><label id="mapTopicControl" hidden>Topic <select id="mapTopic" aria-label="Opposition topic"></select></label><label id="mapColorControl">Color counties by <select id="mapColor"><option value="status">Status</option><option value="scope">Jurisdiction type</option></select></label></div></details><button id="shareView" type="button">Copy view link</button><span id="shareStatus" role="status" aria-atomic="true"></span><input id="shareLink" aria-label="Link to this opposition view" readonly hidden></div>
           <div class="map-canvas"><svg id="coverageMap" viewBox="0 0 1000 600" role="group" aria-label="Select a county to explore its moratorium records"></svg><div class="map-zoom" role="group" aria-label="Map zoom"><button id="mapZoomOut" type="button" aria-label="Zoom out">−</button><button id="mapZoomReset" type="button">Fit view</button><button id="mapZoomIn" type="button" aria-label="Zoom in">+</button></div><div id="mapHover" class="map-hover" hidden></div></div>
-          <div id="mapLegend" class="map-key"></div>
+          <details class="map-legend" data-heading="mapTitle" open><summary><strong>Map legend</strong><span class="legend-context"></span><span class="legend-action" aria-hidden="true"></span></summary><div id="mapLegend" class="map-key"></div></details>
+          <div id="selectedAreaSummary" class="selected-area-banner" aria-live="polite" hidden></div>
           <p id="mapSummary" class="secondary" aria-live="polite"></p>
           <p id="mapNote" class="secondary">Reported enactments include historical records; current effect is not confirmed. Local or utility actions may cover only part of a county.</p>
           <p class="map-help">Choose a state to zoom in · select a county for evidence · use +/− to zoom and drag to pan.</p>

@@ -410,6 +410,7 @@
       <p class="policy-note">Results: <a href="${districtConfig.sourceUrl}" target="_blank" rel="noopener">2024 Pres by CD</a> · Boundaries: <a href="https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.119th_Congress.html" target="_blank" rel="noopener">U.S. Census Bureau</a>.</p>
     </div>`;
     }
+    renderSelectedSummary();
     els.detailPanel.classList.add("open");
     els.detailPanel.querySelector(".close-detail")?.addEventListener("click", clearSelection);
     els.voteLayer.querySelector(".vote-district.selected")?.classList.remove("selected");
@@ -571,6 +572,7 @@
         <section class="detail-section"><h3>Data centers by district vote share</h3><div class="vote-breakdown">${categories.map(([label, color], index) => `<div><span><i style="background:${color}"></i>${escapeHtml(label)}</span><strong>${fmt.format(counts[index])}</strong></div>`).join("")}${house2026Active() ? `<div><span><i style="background:#64748b"></i>District without reported votes</span><strong>${fmt.format(unreported)}</strong></div>` : ""}<div><span><i style="background:#475569"></i>Outside mapped district</span><strong>${fmt.format(unmatched)}</strong></div></div></section>
         ${source}
       </div>`;
+      renderSelectedSummary();
       els.detailPanel.classList.add("open");
       els.detailPanel.querySelector(".close-detail")?.addEventListener("click", clearSelection);
       return;
@@ -579,6 +581,7 @@
     if (!summary) {
       if (!voteManifest || voteManifest.states[state.abbr]) return;
       els.detailPanel.innerHTML = `<div class="detail-content"><div class="detail-top"><div><span class="eyebrow">2024 presidential vote · ${escapeHtml(state.abbr)}</span><h2>${escapeHtml(state.name)}</h2></div><button class="close-detail" type="button" aria-label="Close state vote details">×</button></div><p class="policy-note">The New York Times source has no mapped precinct results for this state, so its ${fmt.format(filtered.length)} selected data centers cannot be assigned to vote-share categories.</p></div>`;
+      renderSelectedSummary();
       els.detailPanel.classList.add("open");
       els.detailPanel.querySelector(".close-detail")?.addEventListener("click", clearSelection);
       return;
@@ -590,6 +593,7 @@
       <p class="policy-note">Counts reflect the current facility filters. Each facility point is assigned to one mapped precinct; unmatched points are listed separately. The categories show the Harris–Trump vote margin as a share of all presidential votes, not views about data centers.</p>
       <p class="policy-note">Source: <a href="${voteConfig.sourceUrl}" target="_blank" rel="noopener">The New York Times 2024 precinct map</a>.</p>
     </div>`;
+    renderSelectedSummary();
     els.detailPanel.classList.add("open");
     els.detailPanel.querySelector(".close-detail")?.addEventListener("click", clearSelection);
   }
@@ -650,13 +654,12 @@
     selectedId = selectedPlantId = selectedStateAbbr = null;
     selectedPrecinct = { state, index };
     const [geoid, dem, rep, total, margin, official] = row;
-    const lead = margin >= 0 ? "Harris" : "Trump";
     els.detailPanel.innerHTML = `<div class="detail-content">
       <div class="detail-top"><div><span class="eyebrow">2024 presidential precinct · ${escapeHtml(state)}</span><h2>${escapeHtml(geoid)}</h2><p class="detail-location">The New York Times precinct results</p></div><button class="close-detail" type="button" aria-label="Close precinct details">×</button></div>
-      <span class="phase-pill">${lead} +${(Math.abs(margin) * 100).toFixed(1)} points</span>
       ${detailSection("Presidential votes", [detailItem("Kamala Harris", dem), detailItem("Donald Trump", rep), detailItem("All candidates", total), detailItem("Boundary", official ? "Official" : "Estimated")])}
       <section class="detail-section"><h3>How to use this layer</h3><p class="policy-note">The margin divides the Harris–Trump vote difference by votes for all candidates. Vote results are community context, not evidence of a position on data centers. Boundaries and results have coverage limits.</p><p class="policy-note"><a href="https://www.nytimes.com/interactive/2025/us/elections/2024-election-map-precinct-results.html" target="_blank" rel="noopener">The New York Times 2024 precinct map</a> · <a href="https://github.com/nytimes/presidential-precinct-map-2024/blob/main/LICENSE" target="_blank" rel="noopener">Data terms</a></p></section>
     </div>`;
+    renderSelectedSummary();
     els.detailPanel.classList.add("open");
     els.detailPanel.querySelector(".close-detail")?.addEventListener("click", clearSelection);
     els.voteLayer.querySelector(".vote-precinct.selected")?.classList.remove("selected");
@@ -1037,6 +1040,7 @@
     renderSummary();
     if (votesActive() && selectedStateAbbr && stateByAbbr.has(selectedStateAbbr)) showVoteStateDetails(stateByAbbr.get(selectedStateAbbr));
     if (districtActive() && selectedDistrict) showDistrictDetails(selectedDistrict);
+    renderSelectedSummary();
     updateCheckboxCounts(q);
     tablePage = 1;
     renderFacilityTable();
@@ -1195,8 +1199,6 @@
   function renderLegend() {
     activeFilters.render();
     const cfg = activeConfig();
-    if (votesActive() && els.legend.parentElement === els.mapShell) els.mapShell.insertAdjacentElement("afterend", els.legend);
-    if (!votesActive() && els.legend.parentElement !== els.mapShell) els.mapShell.append(els.legend);
     els.legend.classList.toggle("vote-legend", votesActive());
     els.viewTitle.textContent = cfg.title;
     els.insightTitle.textContent = cfg.insight[0];
@@ -1233,6 +1235,50 @@
     }
   }
 
+  function renderSelectedSummary() {
+    const top = els.detailPanel.querySelector(".detail-top");
+    if (!top) return;
+    const prior = els.detailPanel.querySelector(".selected-summary");
+    const expanded = prior?.querySelector("details")?.open;
+    prior?.remove();
+    const summaries = window.SelectedSummary;
+    let markup = "";
+    if (selectedId) {
+      const facility = facilities.find(row => row.id === selectedId);
+      if (!facility) return;
+      markup = summaries.metricsMarkup({ title:"Facility at a glance", items:[
+        { label:"Operator", value:facility.operator || "Unknown" },
+        { label:"Project status", value:facility.phase || "Unknown" },
+        { label:"Reported capacity", value:Number.isFinite(facility.mw) && facility.mw >= 0 ? `${fmt.format(facility.mw)} MW` : "Unknown" }
+      ], note:"Reported facility or campus MW; not measured electricity use. Range values use their midpoint." });
+    } else if (selectedPlantId) {
+      const plant = plantById.get(selectedPlantId);
+      if (!plant) return;
+      markup = summaries.metricsMarkup({ title:"Power plant at a glance", items:[
+        { label:"Operator", value:plant.operator || "Unknown" },
+        { label:"Primary source", value:plant.fuel || "Unknown" },
+        { label:"Nameplate capacity", value:Number.isFinite(plant.capacityMw) ? `${fmt.format(plant.capacityMw)} MW` : "Unknown" }
+      ], note:"Power-generation capacity, separate from data-center capacity." });
+    } else if (selectedDistrict) {
+      const assignments = activeDistrictData()?.facilities || {};
+      markup = summaries.capacityMarkup(explorer.capacitySummary(filtered.filter(row => assignments[row.id] === selectedDistrict)), "Facilities in this district");
+    } else if (selectedPrecinct) {
+      const row = voteStateRows.get(selectedPrecinct.state)?.[selectedPrecinct.index];
+      if (!row) return;
+      markup = summaries.metricsMarkup({ title:"Precinct at a glance", items:[
+        { label:"Leading candidate", value:row[4] === 0 ? "Tie" : row[4] > 0 ? "Kamala Harris" : "Donald Trump" },
+        { label:"All presidential votes", value:fmt.format(row[3]) },
+        { label:"Vote margin", value:`${fmt.format(Math.abs(row[4]) * 100)} points` }
+      ], note:`${row[5] ? "Official" : "Estimated"} precinct boundary. Voting does not indicate a position on data centers.` });
+    } else if (selectedStateAbbr) {
+      markup = summaries.capacityMarkup(explorer.capacitySummary(filtered.filter(row => row.state === selectedStateAbbr)), "Facilities in this state");
+    }
+    if (!markup) return;
+    top.insertAdjacentHTML("afterend", markup);
+    const disclosure = els.detailPanel.querySelector(".selected-summary details");
+    if (expanded && disclosure) disclosure.open = true;
+  }
+
   function detailItem(label, val) { return `<div class="detail-item"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value(val))}</strong></div>`; }
   function detailSection(title, items) { return `<section class="detail-section"><h3>${escapeHtml(title)}</h3><div class="detail-grid">${items.join("")}</div></section>`; }
 
@@ -1257,6 +1303,7 @@
       ${detailSection("Dataset context", [detailItem("Latest year", String(price.year)), detailItem("Historical variance", fmt.format(price.industrialVariance)), detailItem("Coverage", "Contiguous 48 states"), detailItem("Measure", "State industrial average")])}` : `<section class="detail-section"><p class="detail-location">This source does not provide an electricity-price value for ${escapeHtml(state.name)}.</p></section>`}
       <p class="policy-note">This state average is broad market context. It is not a utility tariff, demand charge, negotiated data-center contract, or estimate of a facility’s electricity bill.</p>
     </div>`;
+    renderSelectedSummary();
     els.detailPanel.classList.add("open");
     els.detailPanel.querySelector(".close-detail")?.addEventListener("click", clearSelection);
     renderStates();
@@ -1289,6 +1336,7 @@
       <section class="detail-section"><h3>Tracked bills</h3><div class="bill-list">${bills.length ? bills.slice(0, 10).map(bill => `<article class="bill-card"><div class="bill-card-top">${bill.sourceUrl ? `<a href="${escapeHtml(bill.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(bill.bill)} · ${escapeHtml(bill.year)}</a>` : `<strong>${escapeHtml(bill.bill)} · ${escapeHtml(bill.year)}</strong>`}<span class="bill-status">${escapeHtml(bill.status)}</span></div><p>${escapeHtml(bill.title)}</p><div class="bill-types">${escapeHtml((bill.types || []).join(" · ") || "No type recorded")}${bill.lastActionDate ? ` · Last action ${escapeHtml(bill.lastActionDate)}` : ""}</div></article>`).join("") : `<p class="detail-location">No tracked bills for this state.</p>`}</div>${bills.length > 10 ? `<p class="policy-note">Showing 10 of ${fmt.format(bills.length)} bills. Export the state file for the full list.</p>` : ""}<button id="exportStateBills" class="secondary-button state-export" type="button" ${bills.length ? "" : "disabled"}>Export ${escapeHtml(state.abbr)} bills CSV</button></section>
       ${detailSection("Other policy context", [detailItem("Dedicated incentive", state.incentive ? "Yes" : "No"), detailItem("Electricity-tax incentive", state.electricityTax ? "Yes" : "No"), detailItem("Moratorium tracker entries", state.moratoriumCount)])}
     </div>`;
+    renderSelectedSummary();
     els.detailPanel.classList.add("open");
     els.detailPanel.querySelector(".close-detail")?.addEventListener("click", clearSelection);
     els.detailPanel.querySelector("#exportStateBills")?.addEventListener("click", () => exportStateBills(state));
@@ -1325,10 +1373,9 @@
     const statePrice = stateByAbbr.get(f.state)?.electricityPrice;
     els.detailPanel.innerHTML = `<div class="detail-content">
       <div class="detail-top"><div><span class="eyebrow">${escapeHtml(f.id)}</span><h2>${escapeHtml(f.name)}</h2><p class="detail-location">${escapeHtml([f.city, f.county, f.state].filter(Boolean).join(" · "))}</p></div><button class="close-detail" type="button" aria-label="Close facility details">×</button></div>
-      <span class="phase-pill">${escapeHtml(f.phase || "Unknown status")}</span>
       ${f.address ? `<p class="detail-location">${escapeHtml(f.address)}</p>` : ""}
       ${window.FacilityReview?.render(f) || ""}
-      ${detailSection("Facility", [detailItem("Operator", f.operator), detailItem("Purpose", f.purpose), detailItem("Reported capacity", f.mw == null ? "Unknown" : `${fmt.format(f.mw)} MW`), detailItem("Capacity class", f.capacity), detailItem("Power source", f.power), detailItem("Reported acreage", f.acres == null ? f.acreageClass : `${fmt.format(f.acres)} acres`), detailItem("Added to inventory", f.dateCreated), detailItem("Last updated in inventory", f.dateUpdated), detailItem("Reported/expected online", f.onlineYear == null ? null : String(f.onlineYear))])}
+      ${detailSection("Facility", [detailItem("Purpose", f.purpose), detailItem("Capacity class", f.capacity), detailItem("Power source", f.power), detailItem("Reported acreage", f.acres == null ? f.acreageClass : `${fmt.format(f.acres)} acres`), detailItem("Added to inventory", f.dateCreated), detailItem("Last updated in inventory", f.dateUpdated), detailItem("Reported/expected online", f.onlineYear == null ? null : String(f.onlineYear))])}
       <p class="policy-note">Reported facility or campus MW; ranges use their midpoint. This is not measured electricity use. Expansion figures may include existing capacity.</p>
       ${detailSection("Power and grid", [detailItem("Candidate utility", f.utility), detailItem("Utility match", f.utilityMatch), detailItem("eGRID subregion", f.subregion), detailItem("State industrial price", statePrice ? `${priceFmt.format(statePrice.industrial)} ¢/kWh (${statePrice.year})` : "Unknown"), detailItem("200+ kV line", f.txKm == null ? "Unknown" : `${fmt.format(f.txKm)} km`), detailItem("Nearest substation", f.substationKm == null ? "Unknown" : `${fmt.format(f.substationKm)} km`), detailItem("Active queue MW", f.queueActiveMw == null ? "Unknown" : `${fmt.format(f.queueActiveMw)} MW`)])}
       ${detailSection("Water", [detailItem("Water scarcity", f.waterClass), detailItem("AWARE factor", f.waterFactor)])}
@@ -1337,6 +1384,7 @@
       <section id="facilityOppositionEvidence" class="detail-section facility-research" aria-live="polite"></section>
       ${detailSection("Evidence", [detailItem("Location confidence", f.locationConfidence), detailItem("Inventory source", f.source)])}
     </div>`;
+    renderSelectedSummary();
     els.detailPanel.classList.add("open");
     els.detailPanel.querySelector(".close-detail")?.addEventListener("click", clearSelection);
     window.FacilityEvidence?.mount(f, document.getElementById("facilityOppositionEvidence"));
@@ -1356,11 +1404,11 @@
     const capacityFactor = Number.isFinite(plant.capacityFactor) ? `${fmt.format(plant.capacityFactor * 100)}%` : "Unknown";
     els.detailPanel.innerHTML = `<div class="detail-content">
       <div class="detail-top"><div><span class="eyebrow">eGRID plant ${escapeHtml(plant.id)}</span><h2>${escapeHtml(plant.name)}</h2><p class="detail-location">${escapeHtml([plant.county, plant.state].filter(Boolean).join(" · "))}</p></div><button class="close-detail" type="button" aria-label="Close power plant details">×</button></div>
-      <span class="phase-pill plant-source-pill">${escapeHtml(plant.fuel || "Unknown source")}</span>
-      ${detailSection("Generation", [detailItem("Primary source", plant.fuel), detailItem("Nameplate capacity", plant.capacityMw == null ? "Unknown" : `${fmt.format(plant.capacityMw)} MW`), detailItem("Annual net generation", plant.generationMwh == null ? "Unknown" : `${fmt.format(plant.generationMwh)} MWh`), detailItem("Capacity factor", capacityFactor), detailItem("Generating units", plant.units), detailItem("Generators", plant.generators)])}
-      ${detailSection("Ownership and grid", [detailItem("Operator", plant.operator), detailItem("Utility service", plant.utility), detailItem("Sector", plant.sector), detailItem("eGRID subregion", plant.subregion), detailItem("Generator status codes", plant.statusCodes)])}
+      ${detailSection("Generation", [detailItem("Annual net generation", plant.generationMwh == null ? "Unknown" : `${fmt.format(plant.generationMwh)} MWh`), detailItem("Capacity factor", capacityFactor), detailItem("Generating units", plant.units), detailItem("Generators", plant.generators)])}
+      ${detailSection("Ownership and grid", [detailItem("Utility service", plant.utility), detailItem("Sector", plant.sector), detailItem("eGRID subregion", plant.subregion), detailItem("Generator status codes", plant.statusCodes)])}
       ${detailSection("Evidence", [detailItem("Data year", meta.powerPlantYear || 2024), detailItem("Dataset status", window.POWER_PLANT_DATA?.datasetStatus), detailItem("Latitude", plant.lat), detailItem("Longitude", plant.lon)])}
     </div>`;
+    renderSelectedSummary();
     els.detailPanel.classList.add("open");
     els.detailPanel.querySelector(".close-detail")?.addEventListener("click", clearSelection);
     renderFacilities();

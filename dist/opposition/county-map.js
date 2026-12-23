@@ -133,6 +133,30 @@
         document.getElementById("mapNote").textContent = isTopic ? (currentTopic ? "Shading counts records tagged with this topic. " : "Color shows the most common specific topic in each county. Ties show Mixed topics; General rules means no specific topic was tagged. ") + (topicBasis === "reviewed" ? "Only source-supported topics from dated reviews are shown. These describe reported concerns or regulatory themes, not proven impacts. " : "Workbook classifications are not independently verified. ") + "Records can have several topics; counts do not measure public opinion." : isCounty ? (colorBy === "scope" ? "Color identifies the level of government. County actions may cover only unincorporated land. " : "Where statuses overlap, color prioritizes Active, then Status unclear, Scheduled, Proposed, Ended and Not adopted. ") + "Open a county for the full mix. A color does not mean every facility in the county is covered." : "Record counts describe research coverage, not public sentiment.";
         const selected = counties.find(c => `${c.state}:${c.key}` === selectedCounty);
         const panel = document.getElementById("mapEvidence");
+        const selectedSummary = document.getElementById("selectedAreaSummary");
+        selectedSummary.hidden = !(selectedState || selectedCounty);
+        if (isCounty && selected) {
+          const value = summary.counties.get(selected.id);
+          const pipelineCount = (pipelineCounties?.[`${selected.state}:${selected.key}`] || []).length;
+          selectedSummary.innerHTML = window.SelectedSummary.metricsMarkup({
+            title:`${selected.name}, ${stateNames.get(selected.state) || selected.state}`,
+            items:[
+              { label:"Matching records", value:value?.ids.length || 0 },
+              { label:isTopic ? "Mapped topic" : "Map status", value:!value ? "No matching record" : isTopic ? (currentTopic || topicStyle(model.leadingTopic(value))).label : statusById.get(model.countyStatus(value)).label,
+                detail:isTopic ? topicBasis === "reviewed" ? "Source-supported topics" : "Workbook tags" : "Full status mix in county evidence" },
+              { label:"Proposed / development facilities", value:pipelineCount, detail:"County inventory context" }
+            ],
+            note:"Record counts follow the current filters. Facility totals are county context; a county match does not establish that an action applies to a facility. No matching record means coverage is unknown."
+          }) + '<a href="#recordsTitle">View matching records</a>';
+        } else if (selectedState) {
+          selectedSummary.innerHTML = window.SelectedSummary.metricsMarkup({
+            title:`${stateNames.get(selectedState) || selectedState} · selection`,
+            items:[{ label:"Matching records", value:filtered.length }, { label:"Mapped counties with records", value:summary.counties.size }],
+            note:"Counts follow the current record filters. Statewide records and unresolved county locations are not included in the county count. Research coverage does not measure public sentiment."
+          }) + '<a href="#recordsTitle">View matching records</a>';
+        } else {
+          selectedSummary.innerHTML = "";
+        }
         if (isCounty && selected) {
           const value = summary.counties.get(selected.id), ids = value?.ids || [];
           const pipeline = (pipelineCounties?.[`${selected.state}:${selected.key}`] || []).map(id => facilities[id]);

@@ -1,0 +1,49 @@
+/* Legends remain outside the map at every size. */
+.map-legend { min-width:0; border-top:1px solid var(--line); background:#0b1926; }
+.map-legend > summary { display:flex; align-items:center; gap:8px 12px; min-height:44px; padding:10px 14px; color:#e4eff5; cursor:pointer; font-size:.8125rem; list-style:none; }
+.map-legend > summary::-webkit-details-marker { display:none; }
+.map-legend > summary::before { content:"▸"; color:#8edecf; }
+.map-legend[open] > summary::before { content:"▾"; }
+.map-legend > summary > strong { flex-shrink:0; font-weight:650; }
+.legend-context { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); }
+.legend-action { margin-left:auto; flex-shrink:0; color:#91eddf; }
+.legend-action::after { content:"Show"; }
+.map-legend[open] .legend-action::after { content:"Hide"; }
+.map-legend > :is(.legend,.map-key) { position:static; display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; width:auto; margin:0; padding:0 14px 12px; border:0; border-radius:0; background:transparent; pointer-events:auto; }
+.map-legend .legend-title { display:none; }
+.map-legend .legend-item { margin:0; font-size:.8125rem; line-height:1.45; }
+.map-legend .legend-note { flex:1 1 100%; margin:2px 0 0; padding-top:8px; font-size:.75rem; line-height:1.5; }
+.map-legend .legend-swatch { width:11px; height:11px; flex-shrink:0; }
+.map-legend .map-key > span { display:inline-flex; align-items:center; gap:6px; line-height:1.45; }
+.map-legend .map-key i { flex-shrink:0; margin:0; }
+.map-caption { max-width:calc(100% - 24px); }
+.opposition-page .map-legend { border:1px solid var(--line); border-radius:8px; }
+/* Selection facts precede tables, supporting evidence, and analysis. */
+.selected-summary { margin:16px 0; padding:14px; border:1px solid #355469; border-radius:8px; background:#102332; }
+.selected-summary h3 { margin:0 0 12px; color:#edf5fa; font-size:.875rem; line-height:1.45; }
+.selected-summary-values { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 12px; margin:0; }
+.selected-summary-values > div:first-child:nth-last-child(3) { grid-column:1 / -1; }
+.selected-summary-values dt { margin:0; color:#b6c8d6; font-size:.75rem; line-height:1.4; font-weight:400; }
+.selected-summary-values dd { margin:4px 0 0; color:#f2f7fa; font-size:1.125rem; line-height:1.3; font-weight:650; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.selected-summary-values small { display:block; margin-top:4px; color:#b6c8d6; font-size:.75rem; line-height:1.45; font-weight:400; }
+.selected-summary .selected-summary-note { margin:12px 0 0; color:#b6c8d6; font-size:.75rem; line-height:1.5; }
+.selected-summary-explainer { margin-top:12px; border-top:1px solid #355469; font-size:.75rem; color:#b6c8d6; line-height:1.5; }
+.selected-summary-explainer > summary { padding-top:10px; color:#91eddf; cursor:pointer; }
+.selected-summary-explainer p { margin:10px 0; }
+.selected-summary-table { overflow-x:auto; }
+.selected-summary-table table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.selected-summary-table caption { text-align:left; font-weight:650; padding-bottom:6px; }
+.selected-summary-table :is(th,td) { padding:6px; border-bottom:1px solid #355469; text-align:left; }
+.selected-summary-table td { white-space:nowrap; }
+.map-legend > summary:focus-visible,.selected-summary-explainer > summary:focus-visible,.selected-summary-table:focus-visible { outline:2px solid #91eddf; outline-offset:-2px; }
+.opposition-page .selected-area-banner { margin-top:14px; }
+.selected-area-banner .selected-summary-values { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.selected-area-banner .selected-summary-values > div { grid-column:auto; }
+.selected-area-banner .selected-summary { margin:0 0 16px; }
+.selected-area-banner a { display:inline-block; margin:0 0 16px; color:#91eddf; font-size:.875rem; }
+@media(max-width:600px) {
+  .map-legend > summary { gap:8px; padding:10px 12px; }
+  .map-legend > :is(.legend,.map-key) { padding:0 12px 12px; gap:8px 14px; }
+  .selected-area-banner .selected-summary-values { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .selected-area-banner .selected-summary-values > div:first-child:nth-last-child(3) { grid-column:1 / -1; }
+}

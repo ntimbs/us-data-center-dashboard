@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="../dashboard-header.css?v=1">
   <link rel="stylesheet" href="../map-selection.css?v=1">
   <script src="../dashboard-header.js?v=1" defer></script>
+  <link rel="stylesheet" href="../map-guide.css?v=1">
 </head>
 <body>
   <header class="tracker-header">
@@ -116,8 +117,8 @@
           </svg>
           <div id="tooltip" class="tooltip" hidden></div>
           <div class="map-caption"><span>Equal-area</span><span>50 km cell width · drag to pan · scroll to zoom</span></div>
-          <div id="legend" class="legend" aria-label="Map legend"></div>
         </div>
+        <details class="map-legend" data-heading="mapTitle" open><summary><strong>Map legend</strong><span class="legend-context"></span><span class="legend-action" aria-hidden="true"></span></summary><div id="legend" class="legend" aria-label="Map legend"></div></details>
       </article>
 
       <div id="capacitySummary" aria-live="polite"></div>
@@ -191,7 +192,9 @@
   <script src="../area-facilities.js?v=4"></script>
   <script src="../operator-filter.js?v=2"></script>
   <script src="../view-filters.js?v=3"></script>
-  <script src="app.js?v=2.4"></script>
+  <script src="../selected-summary.js?v=1"></script>
+  <script src="../map-guide.js?v=1"></script>
+  <script src="app.js?v=2.5"></script>
   <script src="../layout.js?v=1"></script>
 </body>
 </html>
